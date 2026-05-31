@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>F1 Drivers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/drivers.css') }}">
+
+</head>
+<body>
+    
+    <h1>F1 Drivers</h1>
+    <section class="race-section">
+
+    <h1>Drivers</h1>
+<div style="border:1px solid black; margin:10px; padding:10px;">
+ {% for driver in drivers %}
+<a href="{{ url_for('driver', driver_id=driver.id) }}">
+    <h2>{{ driver.name }}</h2>
+ </a>
+    {% endfor %}
+
+</div>
+
+       
+
+</body>
+</html>

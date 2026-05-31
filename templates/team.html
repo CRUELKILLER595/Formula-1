@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ team.name }}</title>
+</head>
+
+<body>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/team.css') }}">
+<h1>{{ team.name }}</h1>
+  <img src="{{ team.carImageUrl }}" alt="{{ team.name }} logo" style="width:500px;height:auto;">
+
+<p>Base: {{ team.base }}</p>                             
+<p>Championships: {{ team.championships }}</p>
+
+<p>Race Wins: {{ team.raceWins }}</p>
+
+<p>Team Principal: {{ team.teamPrincipal }}</p>
+ 
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>{{ driver.name }}</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static',
+      filename='css/driver.css') }}">
+
+</head>
+
+<body>
+
+<!-- Hero Section -->
+
+<div class="driver-header">
+
+    <img src="{{ driver.imageurl}}"
+         width="400px" height="auto" alt="{{ driver.name }}">
+         </img>
+
+    <div class="driver-overlay">
+
+        <div class="driver-name">
+
+            {{ driver.name }}
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="driver-content">
+
+    <!-- Driver Details -->
+
+    <div class="driver-grid">
+
+        <div class="driver-card">
+
+            <h3>Nationality</h3>
+
+            <p>{{ driver.nationality }}</p>
+
+        </div>
+
+        <div class="driver-card">
+
+            <h3>Team</h3>
+
+            <p>{{ driver.team }}</p>
+
+        </div>
+
+        <div class="driver-card">
+
+            <h3>Championships</h3>
+
+            <p>{{ driver.championships }}</p>
+
+        </div>
+
+        <div class="driver-card">
+
+            <h3>Current Number</h3>
+
+            <p>{{ driver.number }}</p>
+
+        </div>
+
+    </div>
+
+    <!-- ELO Rating -->
+
+    <div class="elo-box">
+
+        <h2>Driver Rating</h2>
+
+        <div class="elo-rating">
+
+            {{ driver.elo }}
+
+        </div>
+
+        <div class="peak-rating">
+
+            Peak ELO:
+            {{ driver.peak_elo }}
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="stats-grid">
+
+        <div class="stat-box">
+
+            <h3>{{ driver.wins }}</h3>
+
+            <p>Wins</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h3>{{ driver.podiums }}</h3>
+
+            <p>Podiums</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h3>{{ driver.poles }}</h3>
+
+            <p>Pole Positions</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h3>{{ driver.fastestLaps }}</h3>
+
+            <p>Fastest Laps</p>
+
+        </div>
+
+    </div>
+
+    <!-- Graph -->
+
+    <div class="graph-section">
+
+        <h2>ELO History</h2>
+
+        <img src="{{ url_for(
+        'static',
+        filename='graphs/' +
+        driver_id +
+        '.png') }}">
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

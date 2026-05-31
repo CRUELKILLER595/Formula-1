@@ -1,0 +1,40 @@
+<section class="race-section">
+
+    <h1>F1 Circuits</h1>
+
+    <div class="race-container">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/circuits.css') }}">
+        {% for circuit in circuits %}
+
+        <a href="/circuits/{{ circuit.id }}"
+           class="race-card">
+
+            <img src="{{ circuit.imageUrl }}"
+                 alt="{{ circuit.name }}">
+        </img>
+                 <h2>{{ circuit.name }}</h2>
+        </a>
+
+            <div class="overlay">
+
+                <p class="round">
+
+                    {{ circuit.country }}
+
+                </p>
+
+                <h2>
+
+                    {{ circuit.name }}
+
+                </h2>
+
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>

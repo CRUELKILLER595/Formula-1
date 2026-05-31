@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <title>F1 Teams</title>
+</head>
+<body>
+    {% for team in teams %}
+
+<div style="border:1px solid black; margin:10px; padding:10px;">
+<a href="/teams/{{ team.id }}">
+    <image src="{{ team.logoUrl }}" alt="{{ team.name }}" style="width:100px;height:auto;">
+    <h2>{{ team.name }}</h2>
+</a>
+    
+
+</div>
+
+{% endfor %}
+</body>
+</html>

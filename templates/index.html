@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>F1 Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/main.css') }}">
+
+</head>
+
+<body>
+<section class="welcome section">
+    <div style="border:1px solid black; margin:10px; padding:10px;" font-family="Times New Roman";font-color="white";>
+    <h1>Welcome to the F1 Analytics Dashboard</h1>
+    <p>Explore comprehensive data and insights on Formula 1 drivers, teams, and circuits. Dive into the world of F1 with detailed statistics, performance analysis, and historical data to enhance your understanding of the sport.</p>
+</section>
+
+    <nav>
+
+        <div class="logo">
+
+            F1 Analytics
+
+        </div>
+
+       <nav>
+
+    
+
+    <ul>
+
+        <li><a href="{{ url_for('drivers') }}">Drivers</a></li>
+
+        <li><a href="{{ url_for('teams') }}">Teams</a></li>
+
+        <li><a href="{{ url_for('circuits') }}">Circuits</a></li>
+
+    </ul>
+
+</nav>
+
+ 
+</body>
+
+</html>

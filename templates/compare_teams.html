@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+
+Team Comparison
+
+</title>
+
+</head>
+
+<body>
+
+<h1>
+
+{{ team1.name }}
+
+vs
+
+{{ team2.name }}
+
+</h1>
+
+<table>
+
+<tr>
+
+<th>Statistic</th>
+
+<th>{{ team1.name }}</th>
+
+<th>{{ team2.name }}</th>
+
+</tr>
+
+<tr>
+
+<td>ELO</td>
+
+<td>{{ team1.elo }}</td>
+
+<td>{{ team2.elo }}</td>
+
+</tr>
+
+<tr>
+
+<td>Championships</td>
+
+<td>{{ team1.championships }}</td>
+
+<td>{{ team2.championships }}</td>
+
+</tr>
+
+<tr>
+
+<td>Race Wins</td>
+
+<td>{{ team1.raceWins }}</td>
+
+<td>{{ team2.raceWins }}</td>
+
+</tr>
+
+<tr>
+
+<td>Current Drivers</td>
+
+<td>
+
+{{ team1.currentDrivers|join(', ') }}
+
+</td>
+
+<td>
+
+{{ team2.currentDrivers|join(', ') }}
+
+</td>
+
+</tr>
+
+</table>
+
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/circuit.css') }}" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>{{ circuit.name }}</title>  
+    <section class="race-section">  
+    <h1>
+        {{ circuit.name }}
+    </h1>
+    </section>
+</head>
+<body>
+    <p>
+        Location:
+        {{ circuit.location }}
+    </p>
+
+    <p>
+        Length:
+        {{ circuit.length }}
+    </p>
+
+    <p>
+        Current Champion:
+        {{ circuit.currentChampion }}
+    </p>
+
+    <p>
+        Most Wins Driver:
+        {{ circuit.mostWinsDriver }}
+    </p>
+    </div>
+</body>
+</html>
+    
+    
+    
