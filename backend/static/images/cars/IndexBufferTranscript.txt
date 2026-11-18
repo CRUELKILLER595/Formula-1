@@ -1,0 +1,13 @@
+
+	There are a few more things that I want to show you in this tutorial. The first one is the index buffer. So remember when you were a child and you had those drawing books where you had numbered points and you had to join them together to create a drawing? Well, the index buffer is similar.
+
+Let's say we want to draw a square on the screen. And for this, we need two triangles. Now notice that two vertices are shared. So the idea is that instead of sending six vertices, we only send four, and we have a separate buffer that specifies how to join them. Ok, let's look at the code. So I modified the triangle data, and I also added some data for the indices. Fortunately, creating the index buffer is now very easy. It's actually the same as the vertex buffer, but now I am passing GL_ELEMENT_ARRAY_BUFFER instead of GL_ARRAY_BUFFER.
+
+Now, finally, to use the indices, we need to use another draw function. glDrawElements instead of glDrawArrays. So we want to draw triangles, and there are 6 indices to draw, so 2 triangles in total. Next,  we need to specify the data type of the indices, and we used unsigned shorts. Finally,  the last parameter can be 0.
+
+
+And here is the result. So we have these 4 vertices, and we have the index buffer that specifies the order to draw them in.
+
+So by looking at this, you might say that you don't really save much data by going through all this hustle, and you would be right. However, 3D models use indices, so you need to put this in your engine. Also, this optimization is not only about saving data. If you reuse vertices, the GPU can, in the best case, notice that and run that calculation only once for the shared vertices. But please, as a beginner, don't worry about optimizations on the GPU. This is a very hard topic, so please don't worry about it for now; you will do more harm.
+
+

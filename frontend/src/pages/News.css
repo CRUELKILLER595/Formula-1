@@ -1,0 +1,23 @@
+.news {
+
+    padding: 60px;
+
+}
+
+.news h1 {
+
+    text-align: center;
+    font-size: 60px;
+    margin-bottom: 50px;
+
+}
+
+.news-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+
+    gap: 40px;
+
+}
