@@ -1,160 +1,63 @@
+"""Validated semantic search over the project's ChromaDB collections."""
 from services.embedding_service import generate_embedding
-
 from ai.chromadb_manager import (
-    drivers_collection,
-    teams_collection,
-    circuits_collection,
-    news_collection,
-    schedule_collection
+    drivers_collection, teams_collection, circuits_collection,
+    news_collection, schedule_collection, race_results_collection,
 )
 
-
 COLLECTIONS = {
-
-    "drivers": drivers_collection,
-
-    "teams": teams_collection,
-
-    "circuits": circuits_collection,
-
-    "news": news_collection,
-
-    "schedule": schedule_collection
-
+    'drivers': drivers_collection,
+    'teams': teams_collection,
+    'circuits': circuits_collection,
+    'news': news_collection,
+    'schedule': schedule_collection,
+    'race_results': race_results_collection,
 }
 
 
-def semantic_search(
-    collection_name: str,
-    query: str,
-    n_results: int = 5
-):
-    """
-    Search a ChromaDB collection using semantic similarity.
-    """
-
+def semantic_search(collection_name: str, query: str, n_results: int = 5):
     if collection_name not in COLLECTIONS:
-
-        raise ValueError(
-            f"Unknown collection: {collection_name}"
-        )
+        raise ValueError(f'Unknown collection: {collection_name}')
+    query = str(query or '').strip()
+    if not query:
+        return []
+    try:
+        limit = max(1, min(int(n_results), 10))
+    except (TypeError, ValueError):
+        limit = 5
 
     collection = COLLECTIONS[collection_name]
-
-    query_embedding = generate_embedding(query)
+    if collection.count() == 0:
+        return []
 
     results = collection.query(
-
-        query_embeddings=[query_embedding],
-
-        n_results=n_results,
-
-        include=[
-            "documents",
-            "metadatas",
-            "distances"
-        ]
-
+        query_embeddings=[generate_embedding(query)],
+        n_results=min(limit, collection.count()),
+        include=['documents', 'metadatas', 'distances'],
     )
 
-    formatted_results = []
+    documents = (results.get('documents') or [[]])[0]
+    metadatas = (results.get('metadatas') or [[]])[0]
+    distances = (results.get('distances') or [[]])[0]
 
-    documents = results.get("documents", [[]])[0]
-    metadatas = results.get("metadatas", [[]])[0]
-    distances = results.get("distances", [[]])[0]
-
-    for document, metadata, distance in zip(
-        documents,
-        metadatas,
-        distances
-    ):
-
-        formatted_results.append({
-
-            "document": document,
-
-            "metadata": metadata,
-
-            "distance": distance
-
+    formatted = []
+    for document, metadata, distance in zip(documents, metadatas, distances):
+        formatted.append({
+            'collection': collection_name,
+            'document': document or '',
+            'metadata': metadata or {},
+            'distance': float(distance) if distance is not None else None,
         })
-
-    return formatted_results
-
-
-def search_drivers(query, limit=5):
-
-    return semantic_search(
-        "drivers",
-        query,
-        limit
-    )
+    return formatted
 
 
-def search_teams(query, limit=5):
-
-    return semantic_search(
-        "teams",
-        query,
-        limit
-    )
-
-
-def search_circuits(query, limit=5):
-
-    return semantic_search(
-        "circuits",
-        query,
-        limit
-    )
-
-
-def search_news(query, limit=5):
-
-    return semantic_search(
-        "news",
-        query,
-        limit
-    )
-
-
-def search_schedule(query, limit=5):
-
-    return semantic_search(
-        "schedule",
-        query,
-        limit
-    )
+def search_drivers(query, limit=5): return semantic_search('drivers', query, limit)
+def search_teams(query, limit=5): return semantic_search('teams', query, limit)
+def search_circuits(query, limit=5): return semantic_search('circuits', query, limit)
+def search_news(query, limit=5): return semantic_search('news', query, limit)
+def search_schedule(query, limit=5): return semantic_search('schedule', query, limit)
+def search_race_results(query, limit=5): return semantic_search('race_results', query, limit)
 
 
 def search_everything(query, limit=3):
-
-    return {
-
-        "drivers": search_drivers(query, limit),
-
-        "teams": search_teams(query, limit),
-
-        "circuits": search_circuits(query, limit),
-
-        "news": search_news(query, limit),
-
-        "schedule": search_schedule(query, limit)
-
-    }
-
-
-if __name__ == "__main__":
-    print(drivers_collection.count())
-
-    query = "Dutch Formula One World Champion"
-
-    results = search_drivers(query)
-
-    for result in results:
-
-        print(result["metadata"])
-
-        print(result["distance"])
-
-        
+    return {name: semantic_search(name, query, limit) for name in COLLECTIONS}

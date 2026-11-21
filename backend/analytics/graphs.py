@@ -1,9 +1,30 @@
+from pathlib import Path
+import re
+
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
-def generate_elo_graph(
-    history,
-    name,
-    filename
-):
+
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+
+GRAPH_DIR = BACKEND_DIR / "static" / "graphs"
+
+
+def generate_elo_graph(history, name, filename):
+
+    GRAPH_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    safe_filename = re.sub(
+        r"[^A-Za-z0-9_-]",
+        "_",
+        str(filename)
+    )
 
     years = sorted(
         history.keys(),
@@ -15,26 +36,33 @@ def generate_elo_graph(
         for year in years
     ]
 
-    plt.figure(figsize=(8,5))
+    fig, ax = plt.subplots(figsize=(8, 5))
 
-    plt.plot(
-        years,
-        ratings,
-        marker="o"
-    )
+    try:
 
-    plt.title(
-        f"Elo Rating History of {name}"
-    )
+        ax.plot(
+            years,
+            ratings,
+            marker="o"
+        )
 
-    plt.xlabel("Year")
+        ax.set_title(
+            f"ELO Rating History of {name}"
+        )
 
-    plt.ylabel("ELO Rating")
+        ax.set_xlabel("Year")
+        ax.set_ylabel("ELO Rating")
+        ax.grid(True, alpha=0.3)
 
-    plt.grid(True)
+        output_path = GRAPH_DIR / f"{safe_filename}.png"
 
-    plt.savefig(
-        f"static/graphs/{filename}.png"
-    )
+        fig.savefig(
+            output_path,
+            bbox_inches="tight"
+        )
 
-    plt.close()
+        return output_path
+
+    finally:
+
+        plt.close(fig)

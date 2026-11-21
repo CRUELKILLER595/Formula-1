@@ -1,18 +1,27 @@
-from flask import jsonify,Blueprint
+from flask import Blueprint, jsonify
+
 from services.firestore_services import db
-circuit_route=Blueprint("circuit",__name__)
+
+
+circuit_route = Blueprint("circuit", __name__)
+
+
 @circuit_route.route("/api/circuits/<circuit_id>")
 def circuit(circuit_id):
 
+    doc = db.collection(
+        "circuits"
+    ).document(circuit_id).get()
 
- doc = db.collection(
-    "circuits"
-).document(circuit_id).get()
+    if not doc.exists:
 
- if not doc.exists:
+        return jsonify({
+            "error": "Circuit not found",
+            "circuit_id": circuit_id
+        }), 404
 
-    return "Circuit not found", 404
+    circuit_data = doc.to_dict() or {}
 
- circuit = doc.to_dict()
+    circuit_data["id"] = doc.id
 
- return jsonify(circuit)
+    return jsonify(circuit_data)

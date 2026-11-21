@@ -1,0 +1,12 @@
+# Add these entries to the repository root .gitignore
+backend/.env
+backend/firebase_key.json
+backend/.venv/
+backend/venv/
+backend/.cache/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+*.log

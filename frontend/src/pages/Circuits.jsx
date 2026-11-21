@@ -1,102 +1,64 @@
-import "./Circuits.css"
+import "./Circuits.css";
+import CircuitCard from "../components/CircuitCard";
+import { getCircuits } from "../services/api";
+import { useEffect, useState } from "react";
 
-import CircuitCard
-from "../components/CircuitCard"
-import{
-    getCircuits
-}from "../services/api"
-import{
-    useEffect,
-    useState
-}from "react"
 function Circuits() {
-    const[search,setSearch]=useState("")
-   const[
-circuits,
-setCircuits
+    const [search, setSearch] = useState("");
+    const [circuits, setCircuits] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-]
+    useEffect(() => {
+        let cancelled = false;
 
-=
+        getCircuits()
+            .then((data) => {
+                if (!cancelled) setCircuits(Array.isArray(data) ? data : []);
+            })
+            .catch((err) => {
+                if (!cancelled) setError(err.message || "Unable to load circuits.");
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
 
-useState([])
+        return () => { cancelled = true; };
+    }, []);
 
-useEffect(()=>{
+    const filteredCircuits = circuits.filter((circuit) =>
+        String(circuit?.name || "").toLowerCase().includes(search.toLowerCase())
+    );
 
-getCircuits()
+    return (
+        <div className="circuits">
+            <h1>Circuits</h1>
+            <p className="subtitle">Explore the Formula One circuit database</p>
 
-.then((data)=>{
-    console.log(data)
+            <input
+                type="text"
+                placeholder="Search circuits"
+                className="search-bar"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+            />
 
-setCircuits(data)
+            {loading && <p className="page-status">Loading circuits...</p>}
+            {error && <p className="page-error" role="alert">{error}</p>}
+            {!loading && !error && filteredCircuits.length === 0 && (
+                <p className="page-status">No circuits found.</p>
+            )}
 
-})
-
-
-.catch((error)=>{
-console.error("Error fetching circuits:", error)
-})
-},[])
-
-return(
-
-<div
-className="circuits"
->
-
-<h1>
-
-Circuits
-
-</h1>
-
-<p
-className="subtitle"
->
-
-Circuits
-
-</p>
-<input
-type="text"
-placeholder="Search circuits"
-className="search-bar"
-value={search}
-onChange={(e)=> setSearch(e.target.value)}
-/>
-
-<div
-className="circuit-grid"
->
-
-{
-
-circuits
-.filter(circuit=>
-   circuit.name.toLowerCase().includes(search.toLowerCase())
-)
-.map(
-
-circuit=>(
-
-<CircuitCard
-
-key={circuit.id}
-
-circuit={circuit}
-
-/>
-
-)
-
-)
-
+            <div className="circuit-grid">
+                {filteredCircuits.map((circuit, index) => (
+                    <CircuitCard
+                        key={circuit.id || circuit.circuit_id || circuit.name || index}
+                        circuit={circuit}
+                    />
+                ))}
+            </div>
+        </div>
+    );
 }
 
-</div>
-
-</div>
-
-)
-
-}export default Circuits;
+export default Circuits;

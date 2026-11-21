@@ -1,33 +1,30 @@
-from flask import Blueprint,jsonify
-import requests
-driver_bp=Blueprint("driver",__name__)
+from flask import Blueprint, jsonify
+
 from services.firestore_services import db
-from analytics.graphs import generate_elo_graph
+
+
+driver_bp = Blueprint(
+    "driver",
+    __name__
+)
+
 
 @driver_bp.route("/api/drivers/<driver_id>")
 def driver(driver_id):
 
- doc = db.collection(
-    "drivers"
-).document(driver_id).get()
+    doc = db.collection(
+        "drivers"
+    ).document(driver_id).get()
 
- if not doc.exists:
+    if not doc.exists:
 
-    return "Driver not found", 404
+        return jsonify({
+            "error": "Driver not found",
+            "driver_id": driver_id
+        }), 404
 
- driver = doc.to_dict()
+    driver_data = doc.to_dict() or {}
 
- if "elo_history" in driver:
+    driver_data["id"] = doc.id
 
-    generate_elo_graph(
-
-        driver["elo_history"],
-
-        driver["name"],
-
-        driver_id
-
-    )
-
-
- return jsonify(driver)
+    return jsonify(driver_data)

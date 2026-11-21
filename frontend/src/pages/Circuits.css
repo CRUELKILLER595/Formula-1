@@ -1,131 +1,182 @@
-.circuits{
+/* TrackSide — Circuits listing page
+   All selectors are scoped to .circuits so other pages are unaffected. */
 
-padding:60px;
-
+.circuits {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 56px);
+    box-sizing: border-box;
+    color: #f5f7fa;
 }
 
-.circuits h1{
-
-font-size:84px;
-
-text-align:center;
-
-margin-bottom:100px;
-
+/* Page heading and subtitle: separate vertical rhythm prevents overlap. */
+.circuits > h1 {
+    margin: 0 0 8px;
+    padding: 0;
+    text-align: center;
+    font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+    line-height: 1.08;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    color: #f5f5f5;
 }
 
-.subtitle{
-
-text-align:center;
-
-font-size:24px;
-
-color:#999;
-
-margin-bottom:80px;
-
+.circuits > .subtitle {
+    margin: 0 auto 28px;
+    padding: 0 12px;
+    max-width: 760px;
+    text-align: center;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    line-height: 1.5;
+    color: #a7adb5;
 }
 
-.circuit-grid{
-
-display:grid;
-
-grid-template-columns:
-
-repeat(
-1,
-1fr
-);
-
-gap:40px;
-
+/* Search field stays centered and does not push the cards off-screen. */
+.circuits .search-bar {
+    display: block;
+    width: min(100%, 600px);
+    min-height: 48px;
+    margin: 0 auto 46px;
+    padding: 13px 20px;
+    box-sizing: border-box;
+    border: 1px solid #202a35;
+    border-radius: 999px;
+    outline: none;
+    background: #101820;
+    color: #f5f7fa;
+    font: inherit;
+    font-size: 1rem;
 }
 
-.circuit-link{
-
-text-decoration:none;
-
+.circuits .search-bar::placeholder {
+    color: #8b949e;
 }
 
-.circuit-card{
-
-background:
-
-#08111d;
-
-border-radius:30px;
-
-overflow:hidden;
-
-transition:.35s;
-
-cursor:pointer;
-min-height: 1000px;
-
+.circuits .search-bar:focus {
+    border-color: #e10600;
+    box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.14);
 }
 
-.circuit-card:hover{
-
-transform:
-
-translateY(-10px);
-
+/* Responsive circuit card grid. */
+.circuits .circuit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
 }
 
-.circuit-card img{
-
-width:100%;
-
-height:520px;
-
-object-fit:contain;
-
+.circuits .circuit-link {
+    display: block;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
 }
 
-.circuit-info{
-
-padding:24px;
-
+.circuits .circuit-card {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.035);
+    border-radius: 24px;
+    background: #08111d;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.circuit-info h2{
-
-font-size:34px;
-
-margin:0;
-
-color:white;
-
+.circuits .circuit-link:hover .circuit-card {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
 }
 
-.circuit-info p{
-
-color:#888;
-
-font-size:20px;
-
+/* Contain the whole track map rather than cropping its edges. */
+.circuits .circuit-card img {
+    display: block;
+    flex: 0 0 260px;
+    width: 100%;
+    max-width: 100%;
+    height: 260px;
+    min-height: 0;
+    margin: 0;
+    padding: 22px;
+    box-sizing: border-box;
+    object-fit: contain;
+    object-position: center;
+    background: #08111d;
 }
-.search-bar{
-width:60%;
-padding:14px 20px;
 
-margin:30px auto;
-
-display:block;
-
-border-radius:30px;
-
-border:none;
-
-font-size:18px;
-
-background:#101820;
-
-color:white;
-
-outline:none;
-
+.circuits .circuit-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 20px 24px;
+    text-align: center;
 }
-.search-bar::placeholder{
-    color:white
+
+.circuits .circuit-info h2 {
+    margin: 0;
+    color: #f5f7fa;
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.circuits .circuit-info p {
+    margin: 8px 0 0;
+    color: #a7adb5;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+/* Medium screens: two columns; small screens: one column. */
+@media (max-width: 900px) {
+    .circuits .circuit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .circuits .circuit-card img {
+        flex-basis: 230px;
+        height: 230px;
+    }
+}
+
+@media (max-width: 620px) {
+    .circuits {
+        padding: 28px 18px 40px;
+    }
+
+    .circuits > h1 {
+        font-size: clamp(2.35rem, 11vw, 3.4rem);
+    }
+
+    .circuits > .subtitle {
+        margin-bottom: 22px;
+    }
+
+    .circuits .search-bar {
+        margin-bottom: 30px;
+    }
+
+    .circuits .circuit-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .circuits .circuit-card img {
+        flex-basis: 250px;
+        height: 250px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circuits .circuit-card {
+        transition: none;
+    }
 }

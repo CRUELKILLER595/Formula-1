@@ -1,60 +1,31 @@
-import {Link} from "react-router-dom"
+import { Link } from "react-router-dom";
+import { resolveAssetUrl } from "../services/api";
 
-function CircuitCard({circuit}){
-    const url =
-`http://127.0.0.1:5000${circuit.imageUrl.trim()}`
+function CircuitCard({ circuit }) {
+    const circuitId = circuit?.id || circuit?.circuit_id || circuit?.circuitId;
+    const image = resolveAssetUrl(circuit?.imageUrl || circuit?.imageurl);
 
-    return(
-      <Link
-to={`/circuits/${circuit.id}`}
-className="circuit-link"
->
+    const content = (
+        <div className="circuit-card">
+            {image && (
+                <img
+                    src={image}
+                    alt={circuit?.name || "Formula One circuit"}
+                    onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                    }}
+                />
+            )}
+            <div className="circuit-info">
+                <h2>{circuit?.name || "Unknown circuit"}</h2>
+                <p>{circuit?.location || circuit?.country || ""}</p>
+            </div>
+        </div>
+    );
 
-<div className="circuit-card">
-
-<img
-
-src={url}
-
-alt={circuit.name}
-
-onError={(e)=>{
-
-console.log(
-
-"FAILED",
-
-circuit.name,
-
-url
-
-)
-
-}}
-
-></img>
-
-<div className="circuit-info">
-
-<h2>
-
-{circuit.name}
-
-</h2>
-
-<p>
- 
-
-</p>
-
-</div>
-
-</div>
-
-</Link>
-
-)
-
-    
+    return circuitId
+        ? <Link to={`/circuits/${encodeURIComponent(circuitId)}`} className="circuit-link">{content}</Link>
+        : content;
 }
- export default CircuitCard;
+
+export default CircuitCard;

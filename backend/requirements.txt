@@ -1,0 +1,11 @@
+Flask
+Flask-Cors
+firebase-admin
+python-dotenv
+requests
+pandas
+fastf1
+chromadb
+sentence-transformers
+matplotlib
+google-genai

@@ -1,16 +1,27 @@
-from flask import jsonify,Blueprint
+from flask import Blueprint, jsonify
+
 from services.firestore_services import db
-team_route=Blueprint("Team",__name__)
+
+
+team_route = Blueprint("Team", __name__)
+
+
 @team_route.route("/api/teams/<team_id>")
 def team(team_id):
- doc = db.collection(
-    "teams"
-).document(team_id).get()
 
- if not doc.exists:
+    doc = db.collection(
+        "teams"
+    ).document(team_id).get()
 
-    return "Team not found", 404
+    if not doc.exists:
 
- team = doc.to_dict()
+        return jsonify({
+            "error": "Team not found",
+            "team_id": team_id
+        }), 404
 
- return jsonify(team)
+    team_data = doc.to_dict() or {}
+
+    team_data["id"] = doc.id
+
+    return jsonify(team_data)

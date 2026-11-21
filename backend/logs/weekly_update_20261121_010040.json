@@ -1,0 +1,51 @@
+{
+  "run_id": "20261121_010040",
+  "started_at_local": "2026-11-21T01:01:05.360741+05:30",
+  "season": 2026,
+  "success_count": 4,
+  "failure_count": 0,
+  "skipped_count": 2,
+  "results": {
+    "reference_profiles": {
+      "status": "success",
+      "duration_seconds": 13.0,
+      "output": {
+        "drivers": 25,
+        "teams": 11,
+        "circuits": 24,
+        "year": 2026
+      }
+    },
+    "standings": {
+      "status": "success",
+      "duration_seconds": 5.51,
+      "output": {
+        "seasons": [
+          2025,
+          2026
+        ]
+      }
+    },
+    "schedule": {
+      "status": "success",
+      "duration_seconds": 1.69,
+      "output": {
+        "races_updated": 23,
+        "season": 2026
+      }
+    },
+    "news": {
+      "status": "success",
+      "duration_seconds": 4.27,
+      "output": 10
+    },
+    "elo": {
+      "status": "skipped",
+      "reason": "Phase 1 ELO data is manually authored; use race-result-based ELO in the analytics phase."
+    },
+    "embeddings": {
+      "status": "skipped",
+      "reason": "Legacy embedding rebuild clears collections; use the safe incremental indexer in the AI phase."
+    }
+  }
+}

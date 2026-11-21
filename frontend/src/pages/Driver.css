@@ -1,75 +1,108 @@
-.Driver{
-
-padding:60px;
-
+.driver-page {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
+    gap: 36px;
+    align-items: start;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 56px 32px;
+    color: #f5f5f5;
 }
 
-.Driver h1{
-
-font-size:84px;
-
-text-align:center;
-
-margin-bottom:50px;
-
+.driver-image {
+    display: block;
+    width: 100%;
+    max-height: 620px;
+    object-fit: contain;
+    background: #08111d;
+    border-radius: 24px;
 }
 
-.subtitle{
+.driver-content {
+    min-width: 0;
+    padding: 12px 0;
+}
 
-text-align:center;
+.driver-content h1 {
+    margin: 0 0 28px;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+}
 
-font-size:24px;
+.driver-summary,
+.driver-stats {
+    margin-bottom: 28px;
+}
 
-color:#999;
+.driver-summary h2,
+.graph-section h2 {
+    margin-bottom: 12px;
+}
 
-margin-bottom:80px;
+.driver-summary p,
+.driver-stats p {
+    color: #b9c0c8;
+    line-height: 1.65;
+}
 
+.driver-stats {
+    display: grid;
+    grid-template-columns: minmax(130px, 0.7fr) 1.3fr;
+    gap: 12px 20px;
+}
+
+.driver-stats h3,
+.driver-stats p {
+    margin: 0;
 }
 
 
+/* ELO graph layout */
 
+.graph-section {
+    display: block;
+    width: 100%;
+    max-width: 1400px;
+    box-sizing: border-box;
+    margin: 60px auto 40px;
+    padding: 30px clamp(16px, 4vw, 60px);
+}
 
+.graph-section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: white;
+}
 
-.driver-link{
+.Graph {
+    display: block;
+    width: 100%;
+    height: 560px;
+    min-width: 0;
+    margin: 0 auto;
+}
 
-text-decoration:none;
+@media (max-width: 768px) {
+    .graph-section {
+        padding: 20px 12px;
+    }
 
+    .Graph {
+        height: 420px;
+    }
+
+    .graph-section h2 {
+        font-size: 25px;
+    }
 }
 
 
+    .driver-stats {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
 
+    .driver-stats p {
+        margin-bottom: 12px;
+    }
 
-
-.Driver img{
-
-width:100%;
-
-max-height:300px;
-
-object-fit:cover;
-
-}
-
-.Driver-info{
-
-padding:24px;
-
-}
-
-.Driver-info h2{
-
-font-size:34px;
-
-margin:0;
-
-color:white;
-
-}
-
-.Driver p{
-
-color:#888;
-
-font-size:20px;
-
-}

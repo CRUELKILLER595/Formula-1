@@ -1,55 +1,21 @@
-import {Link} from "react-router-dom"
-function Navbar(){
+import { Link } from 'react-router-dom';
 
-return(
-
-<nav className="top-strip">
-
-<div className="tabs">
-
-
-    <Link to="/">
-    <span>Home
-</span>
-</Link>
-<Link to="/drivers">
-<span>Drivers
-</span>
-</Link>
-
-
- <Link to="/teams">
-<span>Teams
-</span>
-</Link>
-<Link to="/circuits">   
-<span>Circuits
-</span>
-</Link>
- <Link to="/compare">
-<span>Compare  
-</span>
-</Link>
-  <Link to="/schedule">
-<span>Schedule
-  
-</span>
-</Link>
-<Link to="/standings">
-<span>Standings
-</span>
-</Link>
-<Link to="/news">
-<span>News
-
-</span>
-</Link>
-</div>
-
-</nav>
-
-)
-
+function NavBar() {
+    return (
+        <nav className="top-strip">
+            <div className="tabs">
+                <Link to="/">Home</Link>
+                <Link to="/drivers">Drivers</Link>
+                <Link to="/teams">Teams</Link>
+                <Link to="/circuits">Circuits</Link>
+                <Link to="/compare">Compare</Link>
+                <Link to="/schedule">Schedule</Link>
+                <Link to="/standings">Standings</Link>
+                <Link to="/news">News</Link>
+                <Link to="/assistant">AI Assistant</Link>
+            </div>
+        </nav>
+    );
 }
 
-export default Navbar
+export default NavBar;

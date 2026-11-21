@@ -1,45 +1,16 @@
-def generate_driver_summary(
-    client,
-    driver
-):
+"""Compatibility wrapper for AI driver summaries."""
+from ai.llm import generate_text
+from ai.prompts import SYSTEM_INSTRUCTION
 
-    prompt = f"""
 
-You are an F1 analyst.
-
-Driver:
-{driver["name"]}
-
-Team:
-{driver["team"]}
-
-Nationality:
-{driver["nationality"]}
-
-Championships:
-{driver.get("championships",0)}
-
-Wins:
-{driver.get("wins",0)}
-
-Podiums:
-{driver.get("podiums",0)}
-
-ELO:
-{driver.get("elo",0)}
-
-Write:
-- short career overview
-- strengths
-- current performance
-
-Maximum 100 words.
-
-"""
-
-    response = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents=prompt
-)
-
-    return response.text
+def generate_driver_summary(client, driver):
+    facts = '\n'.join(
+        f'{key}: {driver.get(key, "")}'
+        for key in ['name', 'team', 'nationality', 'championships', 'wins', 'podiums', 'elo', 'elo_history']
+    )
+    prompt = (
+        'Write a short Formula 1 driver overview, strengths, and recent performance. '
+        'Use only the supplied facts; do not invent statistics. Maximum 120 words.\n\n'
+        + facts
+    )
+    return generate_text(prompt, SYSTEM_INSTRUCTION)

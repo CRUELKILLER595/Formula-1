@@ -1,0 +1,652 @@
+
+/* =====================================================
+   F1 ASSISTANT PAGE
+   ===================================================== */
+
+.assistant-page {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 42px 24px 60px;
+    color: #f5f5f5;
+    min-height: calc(100vh - 70px);
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.assistant-header {
+    margin-bottom: 30px;
+}
+
+.assistant-eyebrow {
+    color: #e10600 !important;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+}
+
+.assistant-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.assistant-page .assistant-header h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 850;
+    letter-spacing: -0.045em;
+    margin: 0 0 10px;
+    line-height: 1.1;
+}
+
+.assistant-subtitle {
+    color: #a5a5a5;
+    font-size: 0.96rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.assistant-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    background: #171d18;
+    border: 1px solid #29432e;
+    border-radius: 30px;
+    color: #a9dbb1;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.assistant-status-dot {
+    width: 8px;
+    height: 8px;
+    background: #55c975;
+    border-radius: 50%;
+}
+
+
+/* =====================================================
+   SUGGESTED QUESTIONS
+   ===================================================== */
+
+.assistant-suggestions {
+    margin-bottom: 22px;
+}
+
+.assistant-section-label {
+    color: #888;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+}
+
+.assistant-suggestion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.assistant-suggestion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    padding: 13px 15px;
+    border: 1px solid #343434;
+    background: #191919;
+    border-radius: 10px;
+    color: #d5d5d5;
+    text-align: left;
+    font-size: 0.81rem;
+    line-height: 1.45;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.assistant-suggestion:hover {
+    background: #252020;
+    border-color: #8b2925;
+    transform: translateY(-2px);
+}
+
+.assistant-suggestion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.suggestion-arrow {
+    color: #e10600;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   CHAT TRANSCRIPT
+   ===================================================== */
+
+.assistant-transcript {
+    min-height: 380px;
+    height: 52vh;
+    max-height: 620px;
+    overflow-y: auto;
+    background: #111111;
+    border: 1px solid #303030;
+    border-radius: 15px;
+    padding: 24px;
+    scroll-behavior: smooth;
+}
+
+.assistant-transcript::-webkit-scrollbar {
+    width: 7px;
+}
+
+.assistant-transcript::-webkit-scrollbar-track {
+    background: #171717;
+}
+
+.assistant-transcript::-webkit-scrollbar-thumb {
+    background: #454545;
+    border-radius: 10px;
+}
+
+.assistant-transcript-inner {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   MESSAGE LAYOUT
+   ===================================================== */
+
+.assistant-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.assistant-avatar {
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #292929;
+    border: 1px solid #414141;
+    font-size: 0.65rem;
+    font-weight: 900;
+    color: white;
+}
+
+.assistant-message.assistant .assistant-avatar {
+    background: #64110e;
+    border-color: #9e2923;
+}
+
+.assistant-message.user .assistant-avatar {
+    background: #303030;
+}
+
+.assistant-message-content {
+    flex: 1;
+    min-width: 0;
+    max-width: 850px;
+    padding: 3px 0;
+}
+
+.assistant-message-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+}
+
+.assistant-message-heading strong {
+    font-size: 0.84rem;
+    color: #f5f5f5;
+}
+
+.assistant-message-tag {
+    color: #ef7771;
+    background: #3b1a19;
+    border: 1px solid #632b29;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.assistant-user-text {
+    display: inline-block;
+    background: #3b1918;
+    border: 1px solid #652a28;
+    border-radius: 10px;
+    padding: 11px 15px;
+    color: #fff;
+    line-height: 1.6;
+    font-size: 0.92rem;
+    margin: 0;
+}
+
+
+/* =====================================================
+   MARKDOWN CONTENT
+   ===================================================== */
+
+.assistant-markdown {
+    color: #d6d6d6;
+    font-size: 0.91rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.assistant-markdown p {
+    margin: 0 0 13px;
+}
+
+.assistant-markdown h2,
+.assistant-markdown h3,
+.assistant-markdown h4 {
+    color: #fff;
+    font-weight: 750;
+    line-height: 1.35;
+    margin: 19px 0 10px;
+}
+
+.assistant-markdown h2 {
+    font-size: 1.25rem;
+}
+
+.assistant-markdown h3 {
+    font-size: 1.08rem;
+}
+
+.assistant-markdown h4 {
+    font-size: 0.98rem;
+}
+
+.assistant-markdown strong {
+    color: #fff;
+    font-weight: 750;
+}
+
+.assistant-markdown em {
+    color: #e4e4e4;
+}
+
+.assistant-markdown a {
+    color: #ff6961;
+    text-decoration: none;
+    border-bottom: 1px solid #83302c;
+}
+
+.assistant-markdown a:hover {
+    color: #fff;
+}
+
+.assistant-markdown ul,
+.assistant-markdown ol {
+    padding-left: 24px;
+    margin: 8px 0 16px;
+}
+
+.assistant-markdown li {
+    padding-left: 3px;
+    margin-bottom: 6px;
+}
+
+.assistant-markdown li::marker {
+    color: #e10600;
+}
+
+.assistant-markdown hr {
+    border: 0;
+    border-top: 1px solid #383838;
+    margin: 18px 0;
+}
+
+.assistant-markdown blockquote {
+    border-left: 3px solid #e10600;
+    padding: 8px 14px;
+    margin: 12px 0;
+    background: #1b1b1b;
+    color: #c5c5c5;
+}
+
+.assistant-markdown code {
+    font-family: Consolas, monospace;
+    background: #292929;
+    color: #ff9a93;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.86em;
+}
+
+.assistant-markdown pre {
+    overflow-x: auto;
+    background: #090909;
+    border: 1px solid #393939;
+    border-radius: 9px;
+    padding: 15px;
+    margin: 12px 0 17px;
+}
+
+.assistant-markdown pre code {
+    background: transparent;
+    color: #ddd;
+    padding: 0;
+}
+
+
+/* =====================================================
+   SOURCES
+   ===================================================== */
+
+.assistant-sources {
+    margin-top: 17px;
+    padding: 10px 13px;
+    background: #191919;
+    border: 1px solid #353535;
+    border-radius: 8px;
+}
+
+.assistant-sources summary {
+    color: #e2e2e2;
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.assistant-sources ul {
+    padding-left: 18px;
+    margin: 12px 0 2px;
+}
+
+.assistant-sources li {
+    margin-bottom: 10px;
+    color: #aaa;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.source-id {
+    color: #ef6b64;
+    font-weight: 800;
+    margin-right: 6px;
+}
+
+.source-description {
+    color: #d0d0d0;
+}
+
+.assistant-sources a {
+    display: inline-block;
+    margin-left: 9px;
+    color: #ff7770;
+    text-decoration: none;
+}
+
+.assistant-sources a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   LOADING INDICATOR
+   ===================================================== */
+
+.assistant-typing {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.assistant-typing span {
+    height: 7px;
+    width: 7px;
+    background: #e10600;
+    border-radius: 50%;
+    animation: assistant-pulse 1.1s infinite ease-in-out;
+}
+
+.assistant-typing span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.assistant-typing span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.assistant-typing small {
+    margin-left: 8px;
+    color: #999;
+    font-size: 0.78rem;
+}
+
+@keyframes assistant-pulse {
+    0%, 60%, 100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+
+/* =====================================================
+   ERROR PANEL
+   ===================================================== */
+
+.assistant-error {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 14px;
+    padding: 13px 16px;
+    background: #2b1616;
+    border: 1px solid #71302d;
+    border-radius: 10px;
+    color: #ffc5c1;
+}
+
+.assistant-error strong {
+    font-size: 0.86rem;
+}
+
+.assistant-error p {
+    color: #d6aaa7;
+    font-size: 0.8rem;
+    margin: 5px 0 0;
+}
+
+.assistant-error button {
+    flex-shrink: 0;
+    border: 1px solid #a33b35;
+    border-radius: 7px;
+    background: #6d1915;
+    color: white;
+    padding: 8px 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.assistant-error button:hover {
+    background: #951e19;
+}
+
+
+/* =====================================================
+   MESSAGE INPUT
+   ===================================================== */
+
+.assistant-input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+    padding: 8px 9px 8px 17px;
+    background: #181818;
+    border: 1px solid #3b3b3b;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.assistant-input-row:focus-within {
+    border-color: #9d3430;
+}
+
+.assistant-input-row input {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 0;
+    background: transparent;
+    color: #fff;
+    border: 0;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.assistant-input-row input::placeholder {
+    color: #777;
+}
+
+.assistant-input-row input:disabled {
+    opacity: 0.6;
+}
+
+.assistant-character-count {
+    color: #707070;
+    font-size: 0.67rem;
+    white-space: nowrap;
+}
+
+.assistant-input-row button {
+    min-width: 90px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #e10600;
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.assistant-input-row button:hover:not(:disabled) {
+    background: #b80500;
+}
+
+.assistant-input-row button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   DISCLAIMER
+   ===================================================== */
+
+.assistant-disclaimer {
+    text-align: center;
+    color: #777;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    margin: 14px 0;
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 850px) {
+
+    .assistant-suggestion-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .assistant-page {
+        padding-top: 30px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .assistant-page {
+        padding: 25px 14px 40px;
+    }
+
+    .assistant-title-row {
+        align-items: flex-start;
+    }
+
+    .assistant-status {
+        display: none;
+    }
+
+    .assistant-suggestion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .assistant-transcript {
+        height: 55vh;
+        min-height: 340px;
+        padding: 15px 12px;
+    }
+
+    .assistant-message {
+        gap: 9px;
+    }
+
+    .assistant-avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 0.57rem;
+    }
+
+    .assistant-markdown {
+        font-size: 0.85rem;
+    }
+
+    .assistant-error {
+        align-items: flex-start;
+    }
+
+    .assistant-input-row {
+        gap: 7px;
+        padding-left: 12px;
+    }
+
+    .assistant-character-count {
+        display: none;
+    }
+
+    .assistant-input-row button {
+        min-width: 75px;
+        padding: 12px 10px;
+    }
+}

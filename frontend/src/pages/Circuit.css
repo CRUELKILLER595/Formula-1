@@ -1,0 +1,230 @@
+/* Styles are intentionally scoped to the circuit detail page. */
+.circuit-detail-page,
+.circuit-detail-page * {
+    box-sizing: border-box;
+}
+
+.circuit-detail-page {
+    width: min(100% - 48px, 1380px);
+    margin: 0 auto;
+    padding: 38px 0 88px;
+    color: #f5f7fb;
+}
+
+.circuit-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 28px;
+    color: #c7d3e2;
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease, transform 160ms ease;
+}
+
+.circuit-back-link:hover {
+    color: #ffffff;
+    transform: translateX(-2px);
+}
+
+.circuit-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+    align-items: start;
+    gap: clamp(28px, 4vw, 64px);
+    width: 100%;
+}
+
+.circuit-visual-column,
+.circuit-information {
+    min-width: 0;
+}
+
+.circuit-image-frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 360px;
+    aspect-ratio: 1.2 / 1;
+    overflow: hidden;
+    padding: clamp(18px, 2.5vw, 34px);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 22px;
+    background: radial-gradient(circle at 50% 45%, #142235 0%, #08111d 72%);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
+}
+
+.circuit-detail-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
+    object-fit: contain;
+}
+
+.circuit-image-caption {
+    position: absolute;
+    right: 17px;
+    bottom: 15px;
+    color: #8796a9;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.circuit-image-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 280px;
+    color: #95a3b5;
+    font-size: 0.95rem;
+}
+
+.circuit-image-frame.image-unavailable::after {
+    content: 'Circuit layout could not be loaded';
+    color: #95a3b5;
+    font-size: 0.95rem;
+}
+
+.circuit-eyebrow {
+    margin: 4px 0 13px;
+    color: #e10600;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.circuit-detail-page .circuit-title {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 20px;
+    padding: 0;
+    color: #f7f8fa;
+    font-size: clamp(2.1rem, 4vw, 4.1rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+    text-align: left;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    transform: none;
+}
+
+.circuit-summary {
+    max-width: 68ch;
+    margin: 0 0 30px;
+    color: #c3cfdd;
+    font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+    font-weight: 400;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+.circuit-muted {
+    color: #8492a5;
+}
+
+.circuit-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 22px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.circuit-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 17px 0 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.circuit-fact-label {
+    color: #8fa0b5;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.circuit-fact-value {
+    color: #f2f5f9;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.circuit-state-page {
+    display: grid;
+    place-items: start center;
+    min-height: 55vh;
+    padding: 70px 24px;
+    color: #f5f7fb;
+}
+
+.circuit-state-card {
+    width: min(100%, 680px);
+    padding: 30px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 18px;
+    background: #0b1420;
+    color: #c3cfdd;
+    line-height: 1.6;
+}
+
+.circuit-state-card h1 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 1.7rem;
+    line-height: 1.2;
+}
+
+.circuit-state-card p {
+    margin: 0 0 18px;
+}
+
+.circuit-state-card .circuit-back-link {
+    margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+    .circuit-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+    }
+
+    .circuit-image-frame {
+        min-height: 300px;
+        max-height: 520px;
+    }
+}
+
+@media (max-width: 560px) {
+    .circuit-detail-page {
+        width: min(100% - 32px, 1380px);
+        padding-top: 26px;
+    }
+
+    .circuit-image-frame {
+        min-height: 230px;
+        aspect-ratio: 1.15 / 1;
+        border-radius: 16px;
+        padding: 14px;
+    }
+
+    .circuit-detail-page .circuit-title {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .circuit-facts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

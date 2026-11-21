@@ -1,0 +1,58 @@
+{
+  "run_id": "20261121_003735",
+  "started_at_local": "2026-11-21T00:49:39.165980+05:30",
+  "season": 2026,
+  "success_count": 5,
+  "failure_count": 0,
+  "skipped_count": 2,
+  "warning_count": 0,
+  "results": {
+    "reference_profiles": {
+      "status": "success",
+      "duration_seconds": 9.54,
+      "output": {
+        "drivers": 1,
+        "teams": 1,
+        "circuits": 24,
+        "year": 2026
+      }
+    },
+    "standings": {
+      "status": "success",
+      "duration_seconds": 4.84,
+      "output": {
+        "seasons": [
+          2025,
+          2026
+        ]
+      }
+    },
+    "schedule_current": {
+      "status": "success",
+      "duration_seconds": 1.47,
+      "output": {
+        "season": 2026
+      }
+    },
+    "schedule_next_season": {
+      "status": "success",
+      "duration_seconds": 704.31,
+      "output": {
+        "season": 2027
+      }
+    },
+    "news": {
+      "status": "success",
+      "duration_seconds": 3.41,
+      "output": 10
+    },
+    "elo": {
+      "status": "skipped",
+      "reason": "Current Phase 1 ELO data is manually authored; Phase 3 will replace it with race-result calculations."
+    },
+    "embeddings": {
+      "status": "skipped",
+      "reason": "Current indexer clears collections before rebuilding; defer until the safe incremental indexer is installed."
+    }
+  }
+}

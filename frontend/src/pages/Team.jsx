@@ -1,134 +1,86 @@
+import "./Team.css";
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { getTeam, resolveAssetUrl } from "../services/api";
 
-   import "./Team.css"
+function Team() {
+    const { id } = useParams();
+    const [team, setTeam] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-import {
-useParams
+    useEffect(() => {
+        let cancelled = false;
+        setLoading(true);
+        setError("");
+        setTeam(null);
+
+        getTeam(id)
+            .then((data) => {
+                if (!cancelled) {
+                    if (!data) throw new Error("Team record was not found.");
+                    setTeam(data);
+                }
+            })
+            .catch((err) => {
+                if (!cancelled) setError(err.message || "Unable to load this team.");
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
+
+        return () => { cancelled = true; };
+    }, [id]);
+
+    if (loading) return <p className="page-status">Loading team...</p>;
+    if (error) return <p className="page-error" role="alert">{error}</p>;
+    if (!team) return <p className="page-status">Team information is unavailable.</p>;
+
+    const image = resolveAssetUrl(team.carImageUrl || team.imageUrl || team.logoUrl);
+    const currentDrivers = Array.isArray(team.currentDrivers) ? team.currentDrivers : [];
+
+    return (
+        <div className="team-page">
+            {image && (
+                <img
+                    src={image}
+                    className="team-image"
+                    alt={team.name || "Formula One team"}
+                    onError={(event) => { event.currentTarget.style.display = "none"; }}
+                />
+            )}
+
+            <div className="team-content">
+                <h1>{team.name || "Team profile"}</h1>
+                <p className="team-summary">{team.summary || "No team summary is available."}</p>
+
+                <div className="team-stats">
+                    <h3>Country</h3>
+                    <p>{team.nationality || "Not available"}</p>
+
+                    <h3>Motto</h3>
+                    <p>{team.slogan || "Not available"}</p>
+
+                    <h3>Formation year</h3>
+                    <p>{team.formationYear ?? "Not available"}</p>
+
+                    <h3>Joined F1</h3>
+                    <p>{team.joinedF1 ?? "Not available"}</p>
+
+                    <h3>Current drivers</h3>
+                    {currentDrivers.length ? (
+                        <ul>
+                            {currentDrivers.map((driver, index) => (
+                                <li key={`${driver}-${index}`}>{driver}</li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p>Driver information is not available.</p>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
 }
-from "react-router-dom"
-
-import {
-useState,
-useEffect
-}
-from "react"
-
-import {
-getTeam
-}
-from "../services/api"
-
-function Team(){
-
-const { id }=
-useParams()
-
-const[
-team,
-setTeam
-]=
-useState(null)
-
-useEffect(()=>{
-
-getTeam(id)
-
-.then(
-
-setTeam
-
-)
-
-},[id])
-
-if(!team){
-
-return(
-
-<h1>
-
-Loading...
-
-</h1>
-
-)
-
-}
-
-const url=
-
-`http://127.0.0.1:5000${team.carImageUrl.trim()}`
-
-return(
-
-<div className="team-page">
-
-<img
-
-src={url}
-
-className="team-image"
-
-alt={team.name}
-
-/>
-
-<div className="team-content">
-
-<h1>
-
-{team.name}
-
-</h1>
-<h2>
-     {team.summary}
-</h2>
-
-<h2>
-
-Country:
-{team.nationality}
-
-</h2>
-
-<h2>
-
-Motto:
-{team.slogan}
-
-</h2>
-
-<h2>
-
-Formation year:
-{team.formationYear}
-
-</h2>
-
-<h2>
-
-Joined F1:
-{team.joinedF1}
-
-</h2>
-
-<h2>
-   Current Drivers:
-   </h2>
-   <h2>
-<ul>
-  {team.currentDrivers.map((driver) => (
-    <li key={driver}>{driver}</li>
-  ))}
-</ul>
-</h2>
-
-</div>
-
-</div>
-
-)
-
-}
-
 
 export default Team;

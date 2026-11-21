@@ -1,142 +1,121 @@
-from flask import Flask, render_template,jsonify
-from services.firestore_services import db,firestore
 import os
-import requests
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BACKEND_DIR = Path(__file__).resolve().parent
+load_dotenv(BACKEND_DIR / ".env")
+
+from flask import Flask, jsonify
 from flask_cors import CORS
-from analytics.comparisions import compare_drivers
-from analytics.graphs import generate_elo_graph
-from analytics.ai import generate_driver_summary
+
 from api.drivers import drivers_bp
 from api.driver import driver_bp
+from api.analytics import analytics_bp
+
 from api.teams import teams_route
 from api.team import team_route
+
 from api.comparedrivers import compare_driver
 from api.compareteams import compare_team
+
 from api.circuits import circuits_route
 from api.circuit import circuit_route
+
 from api.schedule import schedule_route
-from api.standings import driver_standings,constructor_standings
+from api.standings import (
+    driver_standings,
+    constructor_standings
+)
+
 from api.news import news_route
 from api.article import article_route
 from api.ai import ai_bp
-import os
-from google import genai as gen
-from dotenv import load_dotenv
-
-load_dotenv()
-
-# ==========================================================
-
-# FLASK SETUP
-
-# ==========================================================
-
-app = Flask(__name__)
-CORS(app)
-
-# ==========================================================
-
-# FIREBASE SETUP
-
-# ==========================================================
+from services.firestore_services import db
 
 
+def create_app():
+
+    app = Flask(__name__)
+
+    allowed_origins = os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173"
+    )
+
+    origins = [
+        origin.strip()
+        for origin in allowed_origins.split(",")
+        if origin.strip()
+    ]
+
+    CORS(
+        app,
+        resources={
+            r"/api/*": {
+                "origins": origins
+            }
+        }
+    )
+
+    blueprints = [
+        drivers_bp,
+        driver_bp,
+        teams_route,
+        team_route,
+        compare_driver,
+        compare_team,
+        circuits_route,
+        circuit_route,
+        schedule_route,
+        driver_standings,
+        constructor_standings,
+        news_route,
+        article_route,
+        ai_bp
+    ]
+
+    for blueprint in blueprints:
+        app.register_blueprint(blueprint)
+    app.register_blueprint(analytics_bp)
+
+    @app.route("/")
+    @app.route("/home")
+    def index():
+        return jsonify({
+            "message": "Formula 1 Analytics Backend is running"
+        })
+
+    @app.route("/health")
+    def health():
+        return jsonify({
+            "status": "ok"
+        })
+
+    @app.route("/test")
+    def test():
+
+        docs = db.collection(
+            "constructor_standings"
+        ).stream()
+
+        standings = [
+            doc.to_dict()
+            for doc in docs
+        ]
+
+        return jsonify(standings)
+
+    return app
 
 
-# ==========================================================
-
-# HOME
-
-# ==========================================================
-app.register_blueprint(drivers_bp)
-app.register_blueprint(driver_bp)
-app.register_blueprint(teams_route)
-app.register_blueprint(team_route)
-app.register_blueprint(compare_driver)
-app.register_blueprint(compare_team)
-app.register_blueprint(circuit_route)
-app.register_blueprint(circuits_route)
-app.register_blueprint(schedule_route)
-app.register_blueprint(news_route)
-app.register_blueprint(driver_standings)
-app.register_blueprint(constructor_standings)
-app.register_blueprint(article_route)
-app.register_blueprint(ai_bp)
-
-@app.route('/')
-@app.route('/home')
-def index():
- return(
-   "message:Backend is running"
- )
+app = create_app()
 
 
-# ==========================================================
+if __name__ == "__main__":
 
-# DRIVERS
-
-# ==========================================================
-
-
-
-
-
-   
-
-# ==========================================================
-
-# TEAMS
-
-# ==========================================================
-
-
-
-
-
-
-
-# ==========================================================
-
-# CIRCUITS
-
-# ==========================================================
-
-
-
-
-
-# ==========================================================
-
-# DRIVER COMPARISON
-
-# ==========================================================
-
-
-
-# ==========================================================
-
-# TEAM COMPARISON
-
-# ==========================================================
-
-
-
-
-
-
-
-@app.route("/test")
-def test():
-
-    docs = db.collection("constructor_standings").stream()
-
-    standings = []
-
-    for doc in docs:
-        standings.append(doc.to_dict())
-
-    return jsonify(standings)
-
-
-if __name__ == '__main__':
-  app.run(debug=True)
+    app.run(
+        host=os.getenv("HOST", "127.0.0.1"),
+        port=int(os.getenv("PORT", "5000")),
+        debug=os.getenv("FLASK_DEBUG", "false").lower() == "true"
+    )

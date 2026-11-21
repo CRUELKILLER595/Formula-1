@@ -1,35 +1,31 @@
 import { Link } from "react-router-dom";
+import { resolveAssetUrl } from "../services/api";
 
 function TeamCard({ team }) {
+    const teamId = team?.id || team?.constructor_id || team?.constructorId ||
+        team?.team_id || team?.teamId;
+    const image = resolveAssetUrl(team?.logoUrl || team?.imageUrl || team?.imageurl);
 
-    const url = `http://127.0.0.1:5000${team.logoUrl.trim()}`;
-
-    return (
-
-        <Link
-            to={`/teams/${team.id}`}
-            className="team-link"
-        >
-
-            <div className="team-card">
-
+    const content = (
+        <div className="team-card">
+            {image && (
                 <img
-                    src={url}
-                    alt={team.name}
+                    src={image}
+                    alt={team?.name || "Formula One team"}
+                    onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                    }}
                 />
-
-                <div className="team-info">
-
-                    <h2>{team.name}</h2>
-
-                </div>
-
+            )}
+            <div className="team-info">
+                <h2>{team?.name || "Unknown team"}</h2>
             </div>
-
-        </Link>
-
+        </div>
     );
 
+    return teamId
+        ? <Link to={`/teams/${encodeURIComponent(teamId)}`} className="team-link">{content}</Link>
+        : content;
 }
 
 export default TeamCard;

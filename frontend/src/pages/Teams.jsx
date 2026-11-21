@@ -1,60 +1,51 @@
-import "./Teams.css"
-import TeamCard from "../components/TeamCard"
-import { getTeams } from "../services/api"
-
-import {
-  useState,
-  useEffect
-} from "react"
+import "./Teams.css";
+import TeamCard from "../components/TeamCard";
+import { getTeams } from "../services/api";
+import { useEffect, useState } from "react";
 
 function Teams() {
+    const [teams, setTeams] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-  const [teams, setTeams] = useState([])
+    useEffect(() => {
+        let cancelled = false;
 
-  useEffect(() => {
-    getTeams()
-      .then((data) => {
+        getTeams()
+            .then((data) => {
+                if (!cancelled) setTeams(Array.isArray(data) ? data : []);
+            })
+            .catch((err) => {
+                if (!cancelled) setError(err.message || "Unable to load teams.");
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
 
-        console.log("API RESPONSE:", data)
+        return () => { cancelled = true; };
+    }, []);
 
-        setTeams(
-          Array.isArray(data)
-            ? data
-            : data.teams || []
-        )
+    return (
+        <div className="teams">
+            <h1>Teams</h1>
+            <p className="subtitle">Formula One teams</p>
 
-      })
-      .catch((error) => {
-        console.error("Error fetching teams:", error)
-      })
-  }, [])
+            {loading && <p className="page-status">Loading teams...</p>}
+            {error && <p className="page-error" role="alert">{error}</p>}
+            {!loading && !error && teams.length === 0 && (
+                <p className="page-status">No teams are available.</p>
+            )}
 
-  return (
-    <div className="teams">
-
-      <h1>Teams</h1>
-
-      <p className="subtitle">
-        Formula One teams
-      </p>
-
-      <div className="teams-grid">
-
-        {teams.length > 0 ? (
-          teams.map((team) => (
-            <TeamCard
-              key={team.id}
-              team={team}
-            />
-          ))
-        ) : (
-          <p>Loading teams...</p>
-        )}
-
-      </div>
-
-    </div>
-  )
+            <div className="teams-grid">
+                {teams.map((team, index) => (
+                    <TeamCard
+                        key={team.id || team.constructor_id || team.name || index}
+                        team={team}
+                    />
+                ))}
+            </div>
+        </div>
+    );
 }
 
-export default Teams
+export default Teams;
