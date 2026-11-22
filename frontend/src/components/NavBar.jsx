@@ -1,21 +1,47 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
-function NavBar() {
+const NAV_ITEMS = [
+    ['Home', '/'],
+    ['Drivers', '/drivers'],
+    ['Teams', '/teams'],
+    ['Circuits', '/circuits'],
+    ['Compare', '/compare'],
+    ['Schedule', '/schedule'],
+    ['Standings', '/standings'],
+    ['News', '/news'],
+    ['AI Assistant', '/assistant'],
+];
+
+export default function NavBar({ theme = 'dark', onToggleTheme = () => {} }) {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
     return (
-        <nav className="top-strip">
+        <nav className="top-strip" aria-label="Main navigation">
+            <Link className="nav-brand" to="/" aria-label="TrackSide home">
+                <span className="nav-brand-mark">TS</span>
+                <span>TRACKSIDE</span>
+            </Link>
             <div className="tabs">
-                <Link to="/">Home</Link>
-                <Link to="/drivers">Drivers</Link>
-                <Link to="/teams">Teams</Link>
-                <Link to="/circuits">Circuits</Link>
-                <Link to="/compare">Compare</Link>
-                <Link to="/schedule">Schedule</Link>
-                <Link to="/standings">Standings</Link>
-                <Link to="/news">News</Link>
-                <Link to="/assistant">AI Assistant</Link>
+                {NAV_ITEMS.map(([label, path]) => (
+                    <NavLink
+                        key={path}
+                        to={path}
+                        end={path === '/'}
+                        className={({ isActive }) => isActive ? 'active' : ''}
+                    >
+                        {label}
+                    </NavLink>
+                ))}
             </div>
+            <button
+                type="button"
+                className="theme-toggle"
+                onClick={onToggleTheme}
+                aria-label={`Switch to ${nextTheme} mode`}
+                title={`Switch to ${nextTheme} mode`}
+            >
+                <span className="theme-toggle-icon" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+                <span className="theme-toggle-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
         </nav>
     );
 }
-
-export default NavBar;

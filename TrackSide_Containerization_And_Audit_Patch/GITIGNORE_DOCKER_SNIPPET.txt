@@ -1,0 +1,7 @@
+# TrackSide local secrets and Firestore repair backups
+.env.docker
+backend/.env
+backend/firebase_key.json
+backend/serviceAccountKey.json
+backend/firebase-adminsdk*.json
+backend/exports/firestore_backup_*.json

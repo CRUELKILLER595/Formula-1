@@ -54,23 +54,25 @@ def get_dataframe(response):
     return dataframe
 
 
-def write_year_snapshot(collection_name, year, records):
+def write_year_snapshot(collection_name, year, records, dry_run=True):
 
     if not records:
         print(f"Skipping {collection_name} {year}: no records.")
         return 0
 
-    collection = db.collection(collection_name)
+    if dry_run:
+        print(f"DRY RUN — {collection_name} {year}: {len(records)} records would be written.")
+        for document_id, payload in records[:3]:
+            print(f"  {document_id}: {payload.get('name')} — P{payload.get('position')} — {payload.get('points')} pts")
+        return len(records)
 
-    desired_ids = set()
+    collection = db.collection(collection_name)
 
     batch = db.batch()
     pending = 0
     written = 0
 
     for document_id, payload in records:
-
-        desired_ids.add(document_id)
 
         batch.set(
             collection.document(document_id),
@@ -89,39 +91,18 @@ def write_year_snapshot(collection_name, year, records):
     if pending:
         batch.commit()
 
-    # Remove obsolete documents only after successful writes.
-    stale_refs = []
-
-    for doc in collection.where("year", "==", year).stream():
-
-        if doc.id not in desired_ids:
-            stale_refs.append(doc.reference)
-
-    batch = db.batch()
-    pending = 0
-
-    for ref in stale_refs:
-
-        batch.delete(ref)
-        pending += 1
-
-        if pending >= BATCH_LIMIT:
-            batch.commit()
-            batch = db.batch()
-            pending = 0
-
-    if pending:
-        batch.commit()
+    # This backfill is deliberately non-destructive: it never deletes existing
+    # standings documents. Review any legacy duplicate IDs with the audit tool.
 
     print(
-        f"{collection_name}: {written} records written "
-        f"for {year}; {len(stale_refs)} stale records removed."
+        f"{collection_name}: {written} records written for {year}. "
+        "No existing documents were deleted."
     )
 
     return written
 
 
-def update_driver_standings(start_year=2022, end_year=2026):
+def update_driver_standings(start_year=2020, end_year=2026, dry_run=True):
 
     ergast = Ergast(result_type="pandas")
 
@@ -174,11 +155,12 @@ def update_driver_standings(start_year=2022, end_year=2026):
         write_year_snapshot(
             "driver_standings",
             year,
-            records
+            records,
+            dry_run=dry_run,
         )
 
 
-def update_constructor_standings(start_year=2022, end_year=2026):
+def update_constructor_standings(start_year=2020, end_year=2026, dry_run=True):
 
     ergast = Ergast(result_type="pandas")
 
@@ -233,11 +215,23 @@ def update_constructor_standings(start_year=2022, end_year=2026):
         write_year_snapshot(
             "constructor_standings",
             year,
-            records
+            records,
+            dry_run=dry_run,
         )
 
 
 if __name__ == "__main__":
+    import argparse
 
-    update_driver_standings()
-    update_constructor_standings()
+    parser = argparse.ArgumentParser(description="Refresh historical Formula One championship standings.")
+    parser.add_argument("--start-year", type=int, default=2020)
+    parser.add_argument("--end-year", type=int, default=2026)
+    parser.add_argument("--apply", action="store_true", help="Write the fetched standings to Firestore. Default is read-only dry run.")
+    args = parser.parse_args()
+    if args.start_year < 1950 or args.end_year < args.start_year:
+        parser.error("Use a start year >= 1950 and an end year >= start year.")
+
+    dry_run = not args.apply
+    print("MODE:", "APPLY" if args.apply else "DRY RUN (no Firestore writes)")
+    update_driver_standings(args.start_year, args.end_year, dry_run=dry_run)
+    update_constructor_standings(args.start_year, args.end_year, dry_run=dry_run)

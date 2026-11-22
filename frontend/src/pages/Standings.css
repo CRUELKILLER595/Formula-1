@@ -1,19 +1,30 @@
-.select-year {
-  width: 100%;
-  padding: 10px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background-color: #f9f9f9;
-  color: #333;
-}
-.select-year:focus {
-  outline: none;
-  border-color: #007bff;
-  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
-}
-.standings-page {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-}
+.standings-page { width: min(1320px, calc(100% - 42px)); min-height: calc(100vh - 66px); margin: 0 auto; padding: 44px 0 80px; }
+.standings-header { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 40px; }
+.standings-header h1 { margin: 0 0 10px; color: var(--text-primary); font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 900; letter-spacing: -.04em; }
+.standings-header p:not(.eyebrow) { color: var(--text-secondary); }
+.year-control { display: grid; gap: 7px; min-width: 130px; color: var(--text-secondary); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; }
+.year-select { padding: 11px 38px 11px 14px; border-radius: 10px; }
+.leaderboard-section { margin-top: 36px; }
+.leaderboard-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 18px; }
+.leaderboard-section-heading h2 { margin: 0; color: var(--text-primary); font-size: clamp(1.5rem, 3vw, 2rem); }
+.leaderboard-section-heading > span { color: var(--text-muted); font-size: .82rem; }
+.podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 13px; margin: 18px 0 20px; }
+.podium-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 115px; padding: 23px 14px 17px; overflow: hidden; border: 1px solid var(--border); border-top: 3px solid var(--team-color); border-radius: 15px; background: linear-gradient(145deg, var(--surface-raised), var(--surface)); text-align: center; }
+.podium-card strong { max-width: 100%; overflow-wrap: anywhere; color: var(--team-color); font-size: clamp(.84rem, 1.5vw, 1.05rem); }
+.podium-card > span:last-child { margin-top: 7px; color: var(--text-secondary); font-size: .8rem; }
+.podium-position-1 { min-height: 140px; }
+.podium-rank { position: absolute; top: 9px; left: 11px; color: var(--text-muted); font-size: .72rem; font-weight: 900; }
+.standings-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.standings-table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; }
+.standings-table th { padding: 14px 17px; color: var(--text-muted); background: var(--surface-soft); font-size: .68rem; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
+.standings-table td { padding: 15px 17px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: .88rem; }
+.standings-table tbody tr:hover { background: var(--accent-soft); }
+.standing-name { color: var(--team-color) !important; font-weight: 850; }
+.standing-points { color: var(--text-primary) !important; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rank-pill { display: inline-grid; place-items: center; min-width: 30px; height: 28px; border-radius: 8px; background: var(--surface-raised); color: var(--text-secondary); font-weight: 850; }
+.rank-1 { background: rgba(240, 190, 64, .18); color: #c18b11; }
+.rank-2 { background: rgba(150, 160, 175, .20); color: #8290a2; }
+.rank-3 { background: rgba(190, 112, 60, .17); color: #b86f3f; }
+.team-name-chip { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--team-color); font-size: .82rem; font-weight: 750; }
+.team-name-chip i { width: 7px; height: 7px; border-radius: 99px; background: var(--team-color); box-shadow: 0 0 10px color-mix(in srgb, var(--team-color) 60%, transparent); }
+@media (max-width: 680px) { .standings-page { width: calc(100% - 24px); padding-top: 28px; } .standings-header { align-items: flex-start; flex-direction: column; } .year-control { width: 100%; } .year-select { width: 100%; } .podium { gap: 7px; } .podium-card { min-height: 100px; padding-inline: 7px; } .podium-position-1 { min-height: 118px; } .podium-card strong { font-size: .78rem; } }

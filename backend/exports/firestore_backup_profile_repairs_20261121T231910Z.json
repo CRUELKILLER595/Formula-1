@@ -1,0 +1,114 @@
+{
+  "project": "f1-info-87b20",
+  "created_at": "2026-11-21T23:19:10.808380+00:00",
+  "records": [
+    {
+      "collection": "drivers",
+      "document_id": "RUS",
+      "data": {
+        "driver_id": "russell",
+        "team": "Mercedes",
+        "nationality": "British",
+        "championships": 0,
+        "peak_elo": 1745.19,
+        "elo": 1745.18,
+        "last_synced_at": "2026-11-20T19:30:44.785454+00:00",
+        "pole_positions": 13,
+        "number": "63",
+        "elo_method": "pairwise-race-elo-v1",
+        "imageurl": " /static/images/drivers/Russell.png",
+        "podiums": 32,
+        "elo_history": {
+          "2024": 1668.18,
+          "2019": 1406.31,
+          "2020": 1378.48,
+          "2021": 1385.22,
+          "2022": 1574.91,
+          "2026": 1745.18,
+          "2023": 1611.84,
+          "2025": 1745.19
+        },
+        "fastest_laps": 13,
+        "name": "George Russell",
+        "dataVerifiedAt": "2026-11-22",
+        "summary": "George Russell is a British Formula One driver who made his Grand Prix debut with Williams in 2019. He joined Mercedes as a race driver in 2022 and took his first Grand Prix victory at the 2022 São Paulo Grand Prix. He races for Mercedes in the 2026 season.",
+        "dataSources": {
+          "fastest_laps_crosscheck": "https://f1online.news/drivers/george-russell/stats",
+          "official_f1_profile": "https://www.formula1.com/en/drivers/george-russell"
+        },
+        "code": "RUS",
+        "date_of_birth": "1998-02-15",
+        "wins": 8,
+        "url": "http://en.wikipedia.org/wiki/George_Russell_(racing_driver)"
+      }
+    },
+    {
+      "collection": "drivers",
+      "document_id": "SAI",
+      "data": {
+        "driver_id": "sainz",
+        "team": "Williams",
+        "nationality": "Spanish",
+        "championships": 0,
+        "peak_elo": 1699.67,
+        "elo": 1524.0,
+        "last_synced_at": "2026-11-20T19:30:44.785454+00:00",
+        "elo_history": {
+          "2024": 1699.67,
+          "2019": 1523.26,
+          "2018": 1500.66,
+          "2020": 1552.87,
+          "2021": 1622.19,
+          "2022": 1633.99,
+          "2026": 1524.0,
+          "2023": 1648.39,
+          "2025": 1597.68
+        },
+        "number": "55",
+        "elo_method": "pairwise-race-elo-v1",
+        "podiums": 29,
+        "imageurl": " /static/images/drivers/Sainz.png",
+        "name": "Carlos Sainz",
+        "summary": "Carlos Sainz may refer to:",
+        "code": "SAI",
+        "date_of_birth": "1994-09-01",
+        "url": "http://en.wikipedia.org/wiki/Carlos_Sainz_Jr."
+      }
+    },
+    {
+      "collection": "teams",
+      "document_id": "AMR",
+      "data": {
+        "nationality": "British",
+        "championships": 0,
+        "logoUrl": "/static/images/teams/astonmartin.png",
+        "last_synced_at": "2026-11-20T19:30:48.585849+00:00",
+        "slogan": "Intensity. Driven.",
+        "identitySince": 2021,
+        "imageUrl": "/static/images/teams/astonmartin.png",
+        "formationYear": 2021,
+        "constructor_id": "aston_martin",
+        "name": "Aston Martin",
+        "currentDrivers": [
+          "Fernando Alonso",
+          "Lance Stroll"
+        ],
+        "carImageUrl": "/static/images/cars/astonmartin.jpg",
+        "summary": "Aston Martin returned to Formula One under its current name in 2021. The present team entry dates to 2018 and continues the Silverstone-based Force India/Racing Point lineage. The team is based at Silverstone in the UK.",
+        "teamPrincipal": "Andy Cowell",
+        "raceWins": 1,
+        "dataVerifiedAt": "2026-11-22",
+        "powerUnit": "Honda",
+        "firstTeamEntry": 2018,
+        "base": "Silverstone, United Kingdom",
+        "dataSources": {
+          "team_history": "https://www.formula1.com/en/teams/aston-martin",
+          "team_nationalities_crosscheck": "https://www.motorsport.com/f1/teams/",
+          "official_2026_driver_roster": "https://www.formula1.com/en/drivers"
+        },
+        "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One",
+        "joinedF1": 2018
+      }
+    }
+  ]
+}

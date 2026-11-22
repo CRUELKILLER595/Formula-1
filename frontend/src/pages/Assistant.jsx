@@ -2,8 +2,11 @@
 import { useEffect, useRef, useState } from 'react';
 import './Assistant.css';
 
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL;
 const API_BASE = (
-    import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000'
+    configuredApiBase !== undefined
+        ? configuredApiBase
+        : (import.meta.env.DEV ? 'http://127.0.0.1:5000' : '')
 ).replace(/\/$/, '');
 
 const SUGGESTED_QUESTIONS = [
@@ -462,6 +465,19 @@ export default function Assistant() {
         }, 60000);
 
         try {
+            // The current question is sent separately as `query`. On a retry,
+            // remove its already-rendered failed user turn from history so it
+            // is not included twice in the model context.
+            const conversationHistory = messages.slice(1);
+            if (
+                isRetry &&
+                conversationHistory.length &&
+                conversationHistory[conversationHistory.length - 1].role === 'user' &&
+                conversationHistory[conversationHistory.length - 1].text === cleanQuestion
+            ) {
+                conversationHistory.pop();
+            }
+
             const response = await fetch(
                 `${API_BASE}/api/ai/chat`,
                 {
@@ -471,7 +487,11 @@ export default function Assistant() {
                     },
                     body: JSON.stringify({
                         query: cleanQuestion,
-                        limit: 4
+                        limit: 4,
+                        history: conversationHistory.slice(-12).map((item) => ({
+                            role: item.role,
+                            content: item.text
+                        }))
                     }),
                     signal: controller.signal
                 }
@@ -495,6 +515,9 @@ export default function Assistant() {
                     text: data.answer || 'The assistant returned an empty response.',
                     sources: Array.isArray(data.sources)
                         ? data.sources
+                        : [],
+                    toolsUsed: Array.isArray(data.tools_used)
+                        ? data.tools_used
                         : []
                 }
             ]);
@@ -553,9 +576,14 @@ export default function Assistant() {
                         </p>
                     </div>
 
-                    <div className="assistant-status">
-                        <span className="assistant-status-dot" />
-                        <span>AI Assistant</span>
+                    <div className="assistant-header-actions">
+                        <div className="assistant-status">
+                            <span className="assistant-status-dot" />
+                            <span>AI Agent</span>
+                        </div>
+                        <button type="button" className="assistant-new-chat" onClick={() => { setMessages([{ role: 'assistant', text: 'New conversation started. Ask me about drivers, teams, circuits, race results, ELO ratings, standings, schedules or Formula 1 news.' }]); setError(''); setFailedQuestion(''); setInput(''); }} disabled={loading}>
+                            + New chat
+                        </button>
                     </div>
                 </div>
             </header>
@@ -632,6 +660,12 @@ export default function Assistant() {
                                     <p className="assistant-user-text">
                                         {message.text}
                                     </p>
+                                )}
+
+                                {message.role === 'assistant' && message.toolsUsed?.length > 0 && (
+                                    <div className="assistant-tool-activity" aria-label="Tools used">
+                                        {message.toolsUsed.map((tool) => <span key={tool}>{tool.replaceAll('_', ' ')}</span>)}
+                                    </div>
                                 )}
 
                                 {message.role === 'assistant' && (

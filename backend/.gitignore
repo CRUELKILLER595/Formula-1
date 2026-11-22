@@ -1,0 +1,15 @@
+# Secrets
+.env
+.env.*
+firebase_key.json
+serviceAccountKey.json
+firebase-adminsdk*.json
+*.pem
+*.key
+
+# Runtime/vector artifacts (rebuild from Firestore)
+chroma_db/
+.cache/
+__pycache__/
+.pytest_cache/
+*.py[cod]

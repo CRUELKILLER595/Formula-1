@@ -39,10 +39,12 @@ def semantic_search(collection_name: str, query: str, n_results: int = 5):
     documents = (results.get('documents') or [[]])[0]
     metadatas = (results.get('metadatas') or [[]])[0]
     distances = (results.get('distances') or [[]])[0]
+    ids = (results.get('ids') or [[]])[0]
 
     formatted = []
-    for document, metadata, distance in zip(documents, metadatas, distances):
+    for document_id, document, metadata, distance in zip(ids, documents, metadatas, distances):
         formatted.append({
+            'id': document_id,
             'collection': collection_name,
             'document': document or '',
             'metadata': metadata or {},

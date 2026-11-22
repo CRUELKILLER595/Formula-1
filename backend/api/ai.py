@@ -1,4 +1,5 @@
 
+import logging
 import re
 
 from flask import Blueprint, jsonify, request
@@ -147,6 +148,14 @@ def get_error_status(exc):
         if code in (408, 429, 500, 502, 503, 504):
             return code
 
+    message = str(exc).lower()
+    if "429" in message or "rate limit" in message or "resource_exhausted" in message:
+        return 429
+    if "503" in message or "unavailable" in message:
+        return 503
+    if "504" in message or "deadline exceeded" in message or "timed out" in message:
+        return 504
+
     return 500
 
 
@@ -177,7 +186,11 @@ def error_response(exc):
         )
 
     else:
-        message = str(exc)
+        logging.exception("TrackSide AI request failed")
+        message = (
+            "The AI request failed unexpectedly. "
+            "Please retry, and check the backend logs if it continues."
+        )
 
     return jsonify({
         'success': False,
@@ -228,10 +241,15 @@ def _query_payload():
     except (TypeError, ValueError):
         limit = 4
 
+    history = data.get('history', [])
+    if not isinstance(history, list):
+        history = []
+
     return {
         'query': query,
         'limit': limit,
-        'collection': data.get('collection', 'all')
+        'collection': data.get('collection', 'all'),
+        'history': history
     }, None
 
 
@@ -308,18 +326,20 @@ def ai_chat():
 
     try:
 
-        from ai.rag import answer_question
+        from ai.agent import answer_agent
 
-        result = answer_question(
+        result = answer_agent(
             payload['query'],
-            payload['limit']
+            history=payload.get('history', []),
+            limit=payload['limit']
         )
 
         return jsonify({
             'success': True,
             'query': payload['query'],
             'answer': result['answer'],
-            'sources': result['sources']
+            'sources': result.get('sources', []),
+            'tools_used': result.get('tools_used', [])
         })
 
     except ValueError as exc:

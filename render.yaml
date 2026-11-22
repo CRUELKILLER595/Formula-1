@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: trackside-api
+    runtime: python
+    rootDir: backend
+    plan: 1c-2g
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 --access-logfile - --error-logfile -
+    healthCheckPath: /health
+    disk:
+      name: trackside-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: CHROMA_PERSIST_DIRECTORY
+        value: /var/data/chroma_db
+      - key: HF_HOME
+        value: /var/data/huggingface
+      - key: FIREBASE_CREDENTIALS
+        value: /etc/secrets/firebase_key.json
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './App.css';
-import { Routes, Route, BrowserRouter } from 'react-router-dom';
 
 import NavBar from './components/NavBar';
 import Home from './pages/Home';
@@ -16,10 +17,35 @@ import Schedule from './pages/Schedule';
 import Article from './pages/Article';
 import Assistant from './pages/Assistant';
 
-function App() {
+const THEME_KEY = 'trackside-theme';
+
+function getInitialTheme() {
+    try {
+        const saved = window.localStorage.getItem(THEME_KEY);
+        if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+        // Storage can be unavailable in hardened browser contexts.
+    }
+    return 'dark';
+}
+
+export default function App() {
+    const [theme, setTheme] = useState(getInitialTheme);
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+        try {
+            window.localStorage.setItem(THEME_KEY, theme);
+        } catch {
+            // The theme still applies for the current session.
+        }
+    }, [theme]);
+
+    const toggleTheme = () => setTheme((current) => current === 'dark' ? 'light' : 'dark');
+
     return (
         <BrowserRouter>
-            <NavBar />
+            <NavBar theme={theme} onToggleTheme={toggleTheme} />
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/drivers" element={<Drivers />} />
@@ -39,5 +65,3 @@ function App() {
         </BrowserRouter>
     );
 }
-
-export default App;

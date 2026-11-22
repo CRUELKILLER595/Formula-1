@@ -1,7 +1,25 @@
 import hashlib
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from services.firestore_services import db
 from services.gnews_service import fetch_news
+
+
+def canonicalize_url(value):
+    """Remove tracking-only query parameters before deriving a document ID."""
+    try:
+        parsed = urlsplit((value or "").strip())
+        host = (parsed.hostname or "").lower().removeprefix("www.")
+        port = f":{parsed.port}" if parsed.port else ""
+        ignored = {"fbclid", "gclid", "ocid", "ref", "source"}
+        query = [
+            (key, val)
+            for key, val in parse_qsl(parsed.query, keep_blank_values=True)
+            if not key.lower().startswith("utm_") and key.lower() not in ignored
+        ]
+        return urlunsplit((parsed.scheme.lower(), host + port, parsed.path.rstrip("/"), urlencode(sorted(query)), ""))
+    except Exception:
+        return (value or "").strip().rstrip("/")
 
 
 def update_news():
@@ -29,8 +47,12 @@ def update_news():
         if not url:
             continue
 
+        canonical_url = canonicalize_url(url)
+        if not canonical_url:
+            continue
+
         document_id = hashlib.sha256(
-            url.encode("utf-8")
+            canonical_url.encode("utf-8")
         ).hexdigest()
 
         source = article.get("source") or {}

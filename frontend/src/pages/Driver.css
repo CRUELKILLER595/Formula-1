@@ -1,108 +1,24 @@
-.driver-page {
-    display: grid;
-    grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
-    gap: 36px;
-    align-items: start;
-    max-width: 1250px;
-    margin: 0 auto;
-    padding: 56px 32px;
-    color: #f5f5f5;
-}
-
-.driver-image {
-    display: block;
-    width: 100%;
-    max-height: 620px;
-    object-fit: contain;
-    background: #08111d;
-    border-radius: 24px;
-}
-
-.driver-content {
-    min-width: 0;
-    padding: 12px 0;
-}
-
-.driver-content h1 {
-    margin: 0 0 28px;
-    font-size: clamp(2.2rem, 5vw, 4rem);
-}
-
-.driver-summary,
-.driver-stats {
-    margin-bottom: 28px;
-}
-
-.driver-summary h2,
-.graph-section h2 {
-    margin-bottom: 12px;
-}
-
-.driver-summary p,
-.driver-stats p {
-    color: #b9c0c8;
-    line-height: 1.65;
-}
-
-.driver-stats {
-    display: grid;
-    grid-template-columns: minmax(130px, 0.7fr) 1.3fr;
-    gap: 12px 20px;
-}
-
-.driver-stats h3,
-.driver-stats p {
-    margin: 0;
-}
-
-
-/* ELO graph layout */
-
-.graph-section {
-    display: block;
-    width: 100%;
-    max-width: 1400px;
-    box-sizing: border-box;
-    margin: 60px auto 40px;
-    padding: 30px clamp(16px, 4vw, 60px);
-}
-
-.graph-section h2 {
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 30px;
-    color: white;
-}
-
-.Graph {
-    display: block;
-    width: 100%;
-    height: 560px;
-    min-width: 0;
-    margin: 0 auto;
-}
-
-@media (max-width: 768px) {
-    .graph-section {
-        padding: 20px 12px;
-    }
-
-    .Graph {
-        height: 420px;
-    }
-
-    .graph-section h2 {
-        font-size: 25px;
-    }
-}
-
-
-    .driver-stats {
-        grid-template-columns: 1fr;
-        gap: 5px;
-    }
-
-    .driver-stats p {
-        margin-bottom: 12px;
-    }
-
+.driver-profile-page { width: min(1280px, calc(100% - 44px)); margin: 0 auto; padding: 46px 0 76px; color: var(--text-primary); }
+.driver-profile-hero { display: grid; grid-template-columns: minmax(280px, .78fr) minmax(0, 1.22fr); gap: clamp(25px, 5vw, 60px); align-items: center; }
+.driver-profile-image { display: grid; place-items: center; min-height: 450px; max-height: 640px; overflow: hidden; border: 1px solid var(--border); border-radius: 22px; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--profile-accent) 18%, var(--surface)), var(--surface)); }
+.driver-profile-image img { display: block; max-width: 100%; width: 100%; height: min(640px, 58vw); object-fit: contain; object-position: bottom center; }
+.driver-profile-image span { color: var(--profile-accent); font-size: 8rem; font-weight: 900; }
+.driver-profile-info { min-width: 0; }
+.driver-profile-info h1 { margin: 0 0 10px; color: var(--text-primary); font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1.02; font-weight: 950; letter-spacing: -.045em; }
+.driver-team-line { display: flex; align-items: center; gap: 9px; color: var(--profile-accent); font-weight: 850; }
+.driver-team-line span { width: 9px; height: 9px; border-radius: 50%; background: var(--profile-accent); }
+.driver-profile-summary { max-width: 720px; margin: 19px 0 25px; color: var(--text-secondary); line-height: 1.75; }
+.driver-profile-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.driver-profile-stat-grid article { min-height: 92px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 13px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+.driver-profile-stat-grid span { color: var(--text-muted); font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.driver-profile-stat-grid strong { color: var(--text-primary); font-size: 1.45rem; font-weight: 900; }
+.driver-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; }
+.driver-facts div { padding: 12px 0; border-top: 1px solid var(--border); }
+.driver-facts dt { color: var(--text-muted); font-size: .7rem; font-weight: 800; text-transform: uppercase; }
+.driver-facts dd { margin: 5px 0 0; color: var(--text-secondary); font-size: .85rem; }
+.graph-section { display: block; width: 100%; max-width: 1400px; box-sizing: border-box; margin: 48px auto 0; padding: 28px clamp(14px, 3vw, 40px); border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.profile-section-heading { margin-bottom: 20px; }
+.profile-section-heading h2 { margin: 0; color: var(--text-primary); font-size: 1.6rem; }
+.Graph { display: block; width: 100%; height: 480px; min-width: 0; margin: 0 auto; }
+@media (max-width: 850px) { .driver-profile-hero { grid-template-columns: 1fr; } .driver-profile-image { min-height: 320px; max-height: 480px; } .driver-profile-image img { height: min(480px, 90vw); } }
+@media (max-width: 560px) { .driver-profile-page { width: calc(100% - 24px); padding-top: 24px; } .driver-profile-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .driver-facts { grid-template-columns: 1fr; } .Graph { height: 340px; } }
