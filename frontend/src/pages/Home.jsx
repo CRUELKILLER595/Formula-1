@@ -1,5 +1,5 @@
 import About from '../components/About';
-import Features from '../components/Features';
+import Features from '../components/features';
 import HeroCarousel from '../components/HeroCarousel';
 import './Home.css';
 
