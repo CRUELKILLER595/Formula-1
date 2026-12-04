@@ -1,3 +1,0 @@
-with open("HELLO.txt")as f:
-    s="CRUELKILLER FOREVER"
-    f.read()
