@@ -1,116 +1,387 @@
-# TrackSide QA + Deploy + Gallery Retirement Patch
+# 🏎️ TrackSide — Formula 1 Analytics Platform
 
-Target project: `C:\F1`  
-Firebase project: `f1-info-87b20`
+**Explore Formula 1. Analyse performance. Understand the numbers.**
 
-This is an overlay patch, not a replacement repository. It adds a browsable manual QA Test Centre, Vercel/Render deployment instructions, Adobe Express video prompts, an export-based Firestore audit, and removes gallery rendering/importing from driver and team profiles while preserving one main image per profile and the single circuit layout image.
+TrackSide is a full-stack Formula 1 analytics platform designed to make motorsport statistics, historical performance, race data and technical insights accessible through an interactive dashboard.
 
-## Included
+The platform combines historical Formula 1 data, statistical analysis, driver and constructor comparisons, Elo-based performance ratings, and an AI-powered assistant to provide a comprehensive F1 analytics experience.
+
+---
+
+## ✨ Key Features
+
+### 1. Driver Analytics
+- Explore detailed Formula 1 driver profiles.
+- Analyse career statistics and championship achievements.
+- View historical performance and season records.
+- Track Elo ratings and peak Elo performance.
+- Explore driver statistics across different teams and seasons.
+
+### 2. Constructor Analytics
+- Explore Formula 1 constructor profiles.
+- Analyse championship achievements and historical performance.
+- Compare teams across different seasons.
+- Explore constructor statistics and race records.
+
+### 3. Driver Comparison
+- Compare two Formula 1 drivers across multiple metrics.
+- Analyse career achievements and performance statistics.
+- Compare historical and season-specific performance.
+- Evaluate Elo ratings and performance trends.
+
+### 4. Championship Standings
+- Explore Drivers' Championship standings.
+- Explore Constructors' Championship standings.
+- Track championship points and positions.
+- Access historical season information.
+
+### 5. Race Schedule
+- Explore Formula 1 race calendars.
+- View Grand Prix dates and circuit information.
+- Follow the current racing season.
+
+### 6. Circuits and Race Data
+- Explore Formula 1 circuits.
+- Access historical race information.
+- Analyse race and circuit statistics.
+
+### 7. F1 News
+- Access Formula 1 news and updates.
+- Stay informed about developments in the sport.
+
+### 8. TrackSide AI Assistant
+TrackSide includes an AI-powered assistant designed for both Formula 1 enthusiasts and data-focused users.
+
+It supports two major modes:
+
+**General F1 Knowledge**
+- Formula 1 regulations and terminology.
+- Aerodynamics and car engineering.
+- Race strategies and tyre management.
+- Motorsport history and technical explanations.
+
+**TrackSide Data Intelligence**
+- Driver statistics and Elo ratings.
+- Driver and constructor comparisons.
+- Championship standings and historical records.
+- Schedule and race-related information.
+- Retrieval of information from TrackSide's connected data sources.
+
+The assistant uses a configurable AI provider fallback system, allowing multiple supported AI providers to be configured.
+
+---
+
+## 📊 Elo Rating System
+
+TrackSide incorporates an Elo-based performance rating system to analyse driver performance.
+
+Elo ratings provide a numerical representation of relative performance based on competitive results.
+
+The platform includes:
+- Current Elo ratings.
+- Peak Elo ratings.
+- Historical Elo information.
+- Driver performance comparisons.
+
+These ratings are analytical indicators and should not be interpreted as official FIA championship statistics.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | Tailwind CSS, CSS |
+| Backend | Python, Flask |
+| Database | Firebase Firestore |
+| Data Processing | Pandas |
+| F1 Data | FastF1 and configured historical F1 data sources |
+| AI Integration | Gemini, OpenAI, Groq, OpenRouter, Cloudflare |
+| Knowledge Retrieval | ChromaDB |
+| Deployment | Vercel, Render |
+| Containerization | Docker, Docker Compose |
+| Automation | GitHub Actions |
+
+---
+
+## 🏗️ System Architecture
+
+TrackSide follows a frontend-backend architecture.
+
+```text
+                  USER
+                    |
+                    v
+          React + Vite Frontend
+                    |
+                    v
+              Flask REST API
+                    |
+        +-----------+-----------+
+        |           |           |
+        v           v           v
+     Firestore   ChromaDB    AI Providers
+        |           |           |
+        v           v           v
+    F1 Statistics  Knowledge   AI Responses
+        |
+        v
+   Historical F1 Data
+        |
+        v
+  Data Update Pipeline
+        |
+        v
+    GitHub Actions
+```
 
 ### Frontend
-
-- `frontend/src/pages/Tests.jsx` + `Tests.css`: 71-case manual QA console with module/status/priority/search filters, expandable steps, locally saved results and notes, progress totals, and CSV export.
-- `frontend/src/data/testCases.js`: navigation, page-level, API, voice, data-quality, deployment, security, responsive and accessibility cases based on the TrackSide routes and supplied 2026-12-04 Firestore export.
-- `frontend/src/App.jsx`: adds `/tests` and preserves existing routes and the global Voice Assistant.
-- `frontend/src/components/NavBar.jsx`: adds a QA Tests navigation link.
-- `frontend/src/pages/Driver.jsx`: keeps one primary portrait and the ELO chart; removes the gallery import, hard-coded Yuki gallery and gallery renderer.
-- `frontend/src/pages/Team.jsx`: keeps one primary team/car/logo visual and team details; removes the hard-coded Red Bull gallery and gallery renderer.
-- `frontend/src/pages/Circuit.jsx`: keeps one primary circuit layout image and circuit facts; no gallery component was present in this page.
-- `frontend/vercel.json`: Vite SPA rewrite for React Router routes.
+The React frontend provides interactive dashboards, analytics pages, charts, comparisons and the user interface for TrackSide AI.
 
 ### Backend
+The Flask backend handles API requests, data retrieval, statistical processing, AI integration and communication with Firestore.
 
-- Six profile API routes filter gallery-only keys from JSON responses while preserving singular main image fields and all existing route paths.
-- `backend/services/profile_payload.py`: recursive gallery-field response filter.
-- `backend/tools/seed_media_galleries.py`: safe deprecation stub; no Firebase Storage upload or Firestore write is performed.
-- `backend/tests/test_profile_payload.py`: tests for gallery filtering and preservation of primary image fields.
+### Database
+Firebase Firestore stores the platform's structured Formula 1 information.
 
-### Documentation
+### AI and Knowledge Retrieval
+The AI layer combines configurable language models with TrackSide's data retrieval and knowledge search capabilities.
 
-- `docs/DEPLOYMENT_AND_VIDEO_GUIDE.md`: Vercel + Render steps and complete Adobe Express prompts, timeline, captions and posting checklist.
-- `docs/FIRESTORE_EXPORT_AUDIT.md`: audit findings from the user-supplied recursive JSON export dated 2026-12-04.
+---
 
-## Install into `C:\F1`
+## 📁 Project Structure
 
-1. Back up the repository or create a Git commit.
-2. Extract the ZIP to `C:\F1\TrackSide_QA_Deployment_Gallery_Removal_Patch`.
-3. Open CMD and copy files into the existing repository:
-
-```cmd
-cd /d C:\F1
-
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\frontend\src\App.jsx frontend\src\App.jsx
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\frontend\src\components\NavBar.jsx frontend\src\components\NavBar.jsx
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\frontend\src\pages\Driver.jsx frontend\src\pages\Driver.jsx
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\frontend\src\pages\Team.jsx frontend\src\pages\Team.jsx
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\frontend\src\pages\Circuit.jsx frontend\src\pages\Circuit.jsx
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\frontend\src\pages\Tests.jsx frontend\src\pages\Tests.jsx
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\frontend\src\pages\Tests.css frontend\src\pages\Tests.css
-if not exist frontend\src\data mkdir frontend\src\data
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\frontend\src\data\testCases.js frontend\src\data\testCases.js
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\frontend\vercel.json frontend\vercel.json
-
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\backend\services\profile_payload.py backend\services\profile_payload.py
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\backend\api\driver.py backend\api\driver.py
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\backend\api\drivers.py backend\api\drivers.py
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\backend\api\team.py backend\api\team.py
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\backend\api\teams.py backend\api\teams.py
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\backend\api\circuit.py backend\api\circuit.py
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\backend\api\circuits.py backend\api\circuits.py
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\backend\tools\seed_media_galleries.py backend\tools\seed_media_galleries.py
-copy /Y TrackSide_QA_Deployment_Gallery_Removal_Patch\backend\tests\test_profile_payload.py backend\tests\test_profile_payload.py
+```text
+Formula-1/
+│
+├── .github/
+│   └── workflows/
+│       └── weekly-trackside-refresh.yml
+│
+├── backend/
+│   ├── ai/
+│   ├── api/
+│   ├── services/
+│   ├── updates/
+│   ├── tests/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── assets/
+│   ├── package.json
+│   ├── vite.config.js
+│   └── Dockerfile
+│
+├── scripts/
+│
+├── compose.yaml
+├── render.yaml
+├── render-free.yaml
+├── .env.docker.example
+├── .env.voice.example
+├── .gitignore
+└── README.md
 ```
 
-4. The `render.yaml` supplied is at patch root. Compare it with your current `C:\F1\render.yaml` and use the version in the ZIP if you want the same Render Blueprint documented in the deployment guide. It selects a paid plan and persistent disk; review pricing before deployment.
+*The structure above describes the major project areas; individual files may change as the platform evolves.*
 
-## Remove the old gallery component files
+---
 
-Before deleting these, check that no other page imports the component:
+## ⚙️ Installation and Setup
 
-```cmd
-findstr /S /N /I /C:"MediaGallery" frontend\src\*.jsx frontend\src\*.js
+### Prerequisites
+
+Install the following before setting up TrackSide:
+
+- Git
+- Python (compatible with the backend dependencies)
+- Node.js 22 or compatible version
+- npm
+- Docker Desktop
+- Firebase project with Firestore enabled
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/CRUELKILLER595/Formula-1.git
+
+cd Formula-1
 ```
 
-The updated Driver and Team pages do not use `MediaGallery`; Circuit uses only its single track-layout visual. If the search returns no import or render references, delete:
+### 2. Configure environment variables
 
-```cmd
-del frontend\src\components\MediaGallery.jsx
-del frontend\src\components\MediaGallery.css
+Create your local environment configuration using the supplied example:
+
+**Windows PowerShell**
+
+```powershell
+Copy-Item .env.docker.example .env.docker
 ```
 
-Do not remove the primary image fields `imageUrl`, `imageurl`, `logoUrl` or `carImageUrl`. The backend filter only strips gallery-array keys (`galleryImages`, `photoGallery`, `images`, `gallery`, etc.) from profile API responses. It does not delete Firestore fields, Firebase Storage objects or image files.
+Configure the required Firebase credentials, database settings, API endpoints and AI provider credentials.
 
-The old `backend/tools/seed_media_galleries.py` is replaced with a disabled stub to prevent accidental future gallery uploads. Running it prints that gallery import is retired and performs no writes.
+Never commit actual API keys, Firebase service-account credentials or private environment files.
 
-## Validate locally
+### 3. Run using Docker
 
-### Backend unit test
+TrackSide uses Docker Compose to run the frontend and backend.
 
-```cmd
-cd /d C:\F1\backend
-..\env\Scripts\python.exe -m unittest discover -s tests -p "test_profile_payload.py" -v
+Build and start the services:
+
+```bash
+docker compose --env-file .env.docker up -d --build
 ```
 
-If you use a different environment, replace `..\env\Scripts\python.exe` with the interpreter you normally use for the backend.
+Check running services:
 
-### Frontend build
+```bash
+docker compose --env-file .env.docker ps
+```
 
-```cmd
-cd /d C:\F1\frontend
-npm ci
+View logs:
+
+```bash
+docker compose --env-file .env.docker logs -f
+```
+
+Stop the services:
+
+```bash
+docker compose --env-file .env.docker down
+```
+
+The root-level `compose.yaml` is the primary Docker configuration.
+
+---
+
+## 🚀 Deployment
+
+TrackSide uses separate frontend and backend deployments.
+
+| Service | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | Firebase Firestore |
+| Source Code | GitHub |
+
+### Frontend Deployment — Vercel
+
+1. Connect the GitHub repository to Vercel.
+2. Select `frontend` as the Root Directory.
+3. Configure the build command:
+
+```bash
 npm run build
 ```
 
-### Docker rebuild
+4. Set the output directory to:
 
-From `C:\F1`:
-
-```cmd
-docker compose up -d --build backend frontend
+```text
+dist
 ```
 
-Then open `/tests` on your local site. The QA Test Centre stores pass/fail/blocked status and notes in the browser's localStorage. Use **Export results CSV** to save a run. The results are local to that browser; this patch does not add a shared QA database or authentication system.
+5. Configure `VITE_API_BASE_URL` with the deployed backend URL.
+6. Deploy the application.
 
-## Firestore handling
+### Backend Deployment — Render
 
-The supplied export is a read-only snapshot with 1,199 documents across 11 collections. Findings are documented in `docs/FIRESTORE_EXPORT_AUDIT.md`. No Firestore data is modified by this patch. See `docs/DEPLOYMENT_AND_VIDEO_GUIDE.md` for deployment and video production steps.
+1. Connect the GitHub repository to Render.
+2. Configure the backend using the repository's `render.yaml` Blueprint.
+3. Configure the required environment variables and Firebase credentials.
+4. Deploy the backend service.
+5. Verify the API health endpoint.
+
+---
+
+## 🔄 Automated F1 Data Updates
+
+TrackSide includes an automated data-update pipeline using GitHub Actions.
+
+The workflow is defined in:
+
+```text
+.github/workflows/weekly-trackside-refresh.yml
+```
+
+The scheduled pipeline supports updates to relevant Formula 1 data, including:
+
+- Driver information.
+- Constructor information.
+- Circuit information.
+- Championship standings.
+- Race schedules.
+- Race results.
+- Optional news and knowledge-index updates.
+
+The workflow also supports manual execution through GitHub Actions.
+
+### Required GitHub Secrets
+
+Configure the required credentials in:
+
+**GitHub → Repository → Settings → Secrets and variables → Actions**
+
+The Firebase service-account configuration must be supplied using the secret expected by the workflow.
+
+Optional secrets, such as the news API key, depend on the enabled update stages.
+
+---
+
+## 🔐 Security
+
+TrackSide follows these basic security practices:
+
+- API keys are stored in environment variables.
+- Firebase service-account credentials must remain private.
+- Sensitive configuration files are excluded from Git.
+- The `.env.*.example` files provide configuration templates.
+- Backend APIs are responsible for accessing protected data.
+- AI data retrieval is designed around existing TrackSide data tools.
+
+Never upload private credentials, database exports containing sensitive information, or actual environment files to a public repository.
+
+---
+
+## 🎯 Project Goals
+
+TrackSide aims to combine motorsport analytics, historical statistics and AI-powered exploration into one platform.
+
+The long-term vision includes:
+
+- More comprehensive historical Formula 1 datasets.
+- Improved driver and constructor performance analytics.
+- More advanced statistical comparisons.
+- Better AI-powered motorsport research.
+- More reliable automated data pipelines.
+- Improved data visualisation and user experience.
+
+---
+
+## 👨‍💻 Author
+
+**Bhavya Moolchandani**
+
+Computer Science and Engineering Student | Developer | Motorsport & F1 Enthusiast
+
+GitHub: [@CRUELKILLER595](https://github.com/CRUELKILLER595)
+
+Project Repository: [Formula-1 / TrackSide](https://github.com/CRUELKILLER595/Formula-1)
+
+---
+
+## 📜 License
+
+A license has not yet been specified for this repository. Please check the repository's licensing terms before reusing or distributing the project.
+
+---
+
+**TrackSide — Bringing Formula 1 Data Closer to Every Fan.** 🏁
