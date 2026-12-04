@@ -47,3 +47,8 @@ backend/.pytest_cache/
 frontend/node_modules/
 frontend/dist/
 *.log
+# Python environments
+.venv/
+.venv_import/
+venv/
+env/
