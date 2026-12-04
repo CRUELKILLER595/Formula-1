@@ -33,9 +33,9 @@ DEFAULT_COLLECTIONS = [
 ]
 
 REQUIRED_FIELDS = {
-    "drivers": ["name", "team", "nationality", "summary"],
-    "teams": ["name", "nationality", "summary", "currentDrivers"],
-    "circuits": ["name", "country"],
+    "drivers": ["name", "team", "nationality", "summary", "grand_prix_entered", "career_points", "wins", "podiums", "pole_positions", "fastest_laps"],
+    "teams": ["name", "nationality", "summary", "currentDrivers", "teamPrincipal", "base", "powerUnit", "championships", "raceWins"],
+    "circuits": ["name", "country", "location", "firstGrandPrix", "length", "turns", "laps", "raceDistance", "lapRecord", "currentChampion", "mostWinsDriver", "latitude", "longitude"],
     "news": ["title", "description", "url", "published", "source"],
     "driver_standings": ["year", "driver_id", "name", "position", "points"],
     "constructor_standings": ["year", "constructor_id", "name", "position", "points"],

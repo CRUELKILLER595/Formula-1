@@ -1,0 +1,55 @@
+{
+  "run_id": "20261205_011445",
+  "project_id": "f1-info-87b20",
+  "started_at_local": "2026-12-05T01:14:51.638262+05:30",
+  "season": 2026,
+  "success_count": 0,
+  "failure_count": 7,
+  "skipped_count": 2,
+  "results": {
+    "reference_profiles": {
+      "status": "failed",
+      "duration_seconds": 1.21,
+      "error": "ValueError('Invalid service account certificate. Certificate must contain a \"type\" field set to \"service_account\".')"
+    },
+    "standings": {
+      "status": "failed",
+      "duration_seconds": 5.19,
+      "error": "ValueError('Invalid service account certificate. Certificate must contain a \"type\" field set to \"service_account\".')"
+    },
+    "schedule": {
+      "status": "failed",
+      "duration_seconds": 0.01,
+      "error": "ValueError('Invalid service account certificate. Certificate must contain a \"type\" field set to \"service_account\".')"
+    },
+    "race_results": {
+      "status": "failed",
+      "duration_seconds": 0.01,
+      "error": "ValueError('Invalid service account certificate. Certificate must contain a \"type\" field set to \"service_account\".')"
+    },
+    "historical_team_history": {
+      "status": "skipped",
+      "reason": "Race-result refresh failed; dependent history was not rebuilt."
+    },
+    "computed_elo": {
+      "status": "skipped",
+      "reason": "ELO is project-defined. Existing values preserved; pass --refresh-elo to recompute."
+    },
+    "news": {
+      "status": "failed",
+      "duration_seconds": 0.01,
+      "error": "ValueError('Invalid service account certificate. Certificate must contain a \"type\" field set to \"service_account\".')"
+    },
+    "news_retention_cleanup": {
+      "status": "failed",
+      "duration_seconds": 0.0,
+      "error": "ValueError('Invalid service account certificate. Certificate must contain a \"type\" field set to \"service_account\".')"
+    },
+    "embeddings": {
+      "status": "failed",
+      "duration_seconds": 0.01,
+      "error": "ValueError('Invalid service account certificate. Certificate must contain a \"type\" field set to \"service_account\".')"
+    }
+  },
+  "log_file": "C:\\F1\\backend\\logs\\weekly_update_20261205_011445.log"
+}

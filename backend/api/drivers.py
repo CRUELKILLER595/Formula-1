@@ -1,19 +1,16 @@
-import flask
-from flask import Blueprint
-from flask import jsonify
-from flask_cors import CORS
+from flask import Blueprint, jsonify
+
 from services.firestore_services import db
-drivers_bp=Blueprint("drivers",__name__)
-@drivers_bp.route('/api/drivers')
+from services.profile_payload import without_gallery_fields
+
+drivers_bp = Blueprint("drivers", __name__)
+
+
+@drivers_bp.route("/api/drivers")
 def drivers():
- drivers = []
-
- for doc in db.collection("drivers").stream():
-
-    driver = doc.to_dict()
-
-    driver["id"] = doc.id
-
-    drivers.append(driver)
-
- return jsonify(drivers)
+    records = []
+    for doc in db.collection("drivers").stream():
+        driver = without_gallery_fields(doc.to_dict() or {})
+        driver["id"] = doc.id
+        records.append(driver)
+    return jsonify(records)

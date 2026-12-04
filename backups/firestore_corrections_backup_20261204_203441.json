@@ -1,0 +1,1256 @@
+{
+  "created_at": "2026-12-04T20:34:36.269624+05:30",
+  "project_id": "f1-info-87b20",
+  "csv": "C:\\F1\\data\\trackside_firestore_changes.csv",
+  "documents": {
+    "drivers/ALB": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/ALO": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/ANT": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "podiums": {
+          "exists": true,
+          "value": 6
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        },
+        "championships": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/BEA": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/BOR": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/BOT": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/CAM": {
+      "document_existed": true,
+      "fields": {
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/COL": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/GAS": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/HAD": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "podiums": {
+          "exists": true,
+          "value": 0
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/HAM": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "podiums": {
+          "exists": true,
+          "value": 205
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/HIR": {
+      "document_existed": true,
+      "fields": {
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/HUL": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "podiums": {
+          "exists": true,
+          "value": 0
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/LAW": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/LEC": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "podiums": {
+          "exists": true,
+          "value": 47
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/LIN": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/NOR": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "podiums": {
+          "exists": true,
+          "value": 42
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/OCO": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/PER": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/PIA": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "podiums": {
+          "exists": true,
+          "value": 18
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/RUS": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/SAI": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/STR": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/TSU": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "drivers/VER": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": false,
+          "value": null
+        },
+        "points": {
+          "exists": false,
+          "value": null
+        },
+        "career_points": {
+          "exists": false,
+          "value": null
+        },
+        "wins": {
+          "exists": false,
+          "value": null
+        },
+        "podiums": {
+          "exists": true,
+          "value": 118
+        },
+        "pole_positions": {
+          "exists": false,
+          "value": null
+        },
+        "poles": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "teams/ALP": {
+      "document_existed": true,
+      "fields": {
+        "constructor_id": {
+          "exists": false,
+          "value": null
+        },
+        "url": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "teams/CAD": {
+      "document_existed": true,
+      "fields": {
+        "constructor_id": {
+          "exists": false,
+          "value": null
+        },
+        "url": {
+          "exists": false,
+          "value": null
+        },
+        "imageUrl": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "teams/RBR": {
+      "document_existed": true,
+      "fields": {
+        "constructor_id": {
+          "exists": false,
+          "value": null
+        },
+        "url": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "teams/VCARB": {
+      "document_existed": true,
+      "fields": {
+        "constructor_id": {
+          "exists": false,
+          "value": null
+        },
+        "url": {
+          "exists": false,
+          "value": null
+        },
+        "imageUrl": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/austin": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/bahrain": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        },
+        "circuit_id": {
+          "exists": false,
+          "value": null
+        },
+        "latitude": {
+          "exists": false,
+          "value": null
+        },
+        "longitude": {
+          "exists": false,
+          "value": null
+        },
+        "url": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/baku": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/barcelona": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/hungaroring": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/imola": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        },
+        "circuit_id": {
+          "exists": false,
+          "value": null
+        },
+        "latitude": {
+          "exists": false,
+          "value": null
+        },
+        "longitude": {
+          "exists": false,
+          "value": null
+        },
+        "name": {
+          "exists": true,
+          "value": "Imola_Circuit"
+        },
+        "location": {
+          "exists": true,
+          "value": "Imola, Emilia-Romagna ,Italy"
+        },
+        "url": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/jeddah": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/las_vegas": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        },
+        "circuit_id": {
+          "exists": false,
+          "value": null
+        },
+        "latitude": {
+          "exists": false,
+          "value": null
+        },
+        "longitude": {
+          "exists": false,
+          "value": null
+        },
+        "url": {
+          "exists": false,
+          "value": null
+        },
+        "isDuplicate": {
+          "exists": false,
+          "value": null
+        },
+        "aliasOf": {
+          "exists": false,
+          "value": null
+        },
+        "currentChampion": {
+          "exists": true,
+          "value": "George Russell"
+        }
+      }
+    },
+    "circuits/lusail": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/melbourne": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        },
+        "circuit_id": {
+          "exists": false,
+          "value": null
+        },
+        "latitude": {
+          "exists": false,
+          "value": null
+        },
+        "longitude": {
+          "exists": false,
+          "value": null
+        },
+        "url": {
+          "exists": false,
+          "value": null
+        },
+        "isDuplicate": {
+          "exists": false,
+          "value": null
+        },
+        "aliasOf": {
+          "exists": false,
+          "value": null
+        },
+        "location": {
+          "exists": true,
+          "value": "Melbourne,Australia"
+        }
+      }
+    },
+    "circuits/mexico_city": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/miami": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/monaco": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/montreal": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        },
+        "circuit_id": {
+          "exists": false,
+          "value": null
+        },
+        "latitude": {
+          "exists": false,
+          "value": null
+        },
+        "longitude": {
+          "exists": false,
+          "value": null
+        },
+        "url": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/monza": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/sao_paulo": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/sepang": {
+      "document_existed": true,
+      "fields": {
+        "currentChampion": {
+          "exists": false,
+          "value": null
+        },
+        "mostWinsDriver": {
+          "exists": false,
+          "value": null
+        },
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/shanghai": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/silverstone": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/singapore": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        },
+        "length": {
+          "exists": true,
+          "value": "4.940 km"
+        }
+      }
+    },
+    "circuits/spa": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/spielberg": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/suzuka": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/vegas": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        },
+        "currentChampion": {
+          "exists": false,
+          "value": null
+        },
+        "mostWinsDriver": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/villeneuve": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/yas_marina": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "circuits/zandvoort": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": false,
+          "value": null
+        },
+        "lapRecord": {
+          "exists": false,
+          "value": null
+        }
+      }
+    },
+    "teams/AUD": {
+      "document_existed": true,
+      "fields": {
+        "imageUrl": {
+          "exists": false,
+          "value": null
+        }
+      }
+    }
+  }
+}

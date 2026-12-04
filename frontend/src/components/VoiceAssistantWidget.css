@@ -1,0 +1,34 @@
+.ts-voice-root { position: relative; z-index: 99990; font-family: inherit; }
+.ts-voice-root * { box-sizing: border-box; }
+.ts-voice-fab { position: fixed; right: 22px; bottom: 22px; z-index: 99992; width: 62px; height: 62px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #e10600; color: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.32); cursor: pointer; font-size: 26px; transition: transform .18s ease, box-shadow .18s ease; }
+.ts-voice-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.4); }
+.ts-voice-fab.is-open { background: #8e1713; }
+.ts-voice-panel { position: fixed; right: 22px; bottom: 96px; z-index: 99991; display: flex; flex-direction: column; width: min(390px, calc(100vw - 28px)); max-height: min(650px, calc(100vh - 125px)); overflow: hidden; border: 1px solid var(--border, #383838); border-radius: 17px; background: var(--surface, #151515); color: var(--text, #f3f3f3); box-shadow: 0 18px 60px rgba(0,0,0,.4); }
+.ts-voice-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 15px 16px 13px; background: #54110e; color: #fff; }
+.ts-voice-header strong { display: block; font-size: 14px; }
+.ts-voice-header small { display: block; margin-top: 4px; color: #f0c5c2; font-size: 11px; }
+.ts-voice-header-actions { display: flex; gap: 6px; }
+.ts-voice-icon-button { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; font-size: 19px; line-height: 1; }
+.ts-voice-language-row { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border, #333); }
+.ts-voice-language-row label { color: var(--text-muted, #aaa); font-size: 11px; }
+.ts-voice-language-row select { flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--border, #414141); border-radius: 8px; background: var(--surface-raised, #202020); color: var(--text, #fff); font: inherit; font-size: 12px; }
+.ts-voice-small-button { border: 1px solid var(--border, #414141); border-radius: 8px; padding: 7px 9px; color: var(--text, #ddd); background: var(--surface-raised, #202020); font-size: 11px; cursor: pointer; }
+.ts-voice-small-button:disabled { opacity: .45; cursor: not-allowed; }
+.ts-voice-messages { display: flex; flex-direction: column; gap: 8px; min-height: 130px; max-height: 330px; padding: 12px; overflow-y: auto; background: var(--surface, #151515); }
+.ts-voice-message { width: fit-content; max-width: 92%; border-radius: 12px; padding: 9px 11px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.5; }
+.ts-voice-message.assistant { align-self: flex-start; border: 1px solid var(--border, #383838); background: var(--surface-raised, #202020); color: var(--text, #eee); border-bottom-left-radius: 4px; }
+.ts-voice-message.user { align-self: flex-end; background: #54110e; color: #fff; border-bottom-right-radius: 4px; }
+.ts-voice-compose { display: flex; gap: 7px; padding: 10px 12px 7px; border-top: 1px solid var(--border, #333); background: var(--surface, #151515); }
+.ts-voice-compose input { min-width: 0; flex: 1; border: 1px solid var(--border, #414141); border-radius: 10px; outline: none; padding: 9px 10px; background: var(--surface-raised, #202020); color: var(--text, #fff); font: inherit; font-size: 12px; }
+.ts-voice-compose input:focus { border-color: #b83d37; box-shadow: 0 0 0 3px rgba(225,6,0,.12); }
+.ts-voice-compose button { flex: 0 0 38px; border: 0; border-radius: 10px; background: #e10600; color: #fff; font-size: 18px; cursor: pointer; }
+.ts-voice-compose button:disabled { opacity: .45; cursor: wait; }
+.ts-voice-actions { display: flex; gap: 8px; align-items: center; padding: 5px 12px 8px; background: var(--surface, #151515); }
+.ts-voice-mic { flex: 1; border: 0; border-radius: 10px; padding: 10px 12px; background: #e10600; color: #fff; font-size: 12px; font-weight: 750; cursor: pointer; }
+.ts-voice-mic:hover { background: #bd0803; }
+.ts-voice-mic.is-listening { background: #9e2923; animation: tsVoicePulse 1.2s infinite; }
+.ts-voice-mic:disabled { opacity: .5; cursor: not-allowed; }
+.ts-voice-error { margin: 6px 12px; color: #ff9d97; font-size: 11px; line-height: 1.4; }
+.ts-voice-hint { margin: 0; padding: 0 12px 12px; color: var(--text-muted, #929292); font-size: 10px; line-height: 1.4; }
+@keyframes tsVoicePulse { 50% { box-shadow: 0 0 0 5px rgba(225,6,0,.12); } }
+@media (max-width: 520px) { .ts-voice-fab { right: 14px; bottom: 14px; width: 56px; height: 56px; } .ts-voice-panel { right: 10px; bottom: 80px; width: calc(100vw - 20px); max-height: calc(100vh - 100px); } }

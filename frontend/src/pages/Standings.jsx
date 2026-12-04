@@ -1,20 +1,49 @@
 import { useEffect, useMemo, useState } from 'react';
 import './Standings.css';
-import { GetDriverStandings, GetTeamStandings, getDrivers, getTeams } from '../services/api';
-import { getTeamColor, getTeamName } from '../utils/teamColors';
+import { GetDriverStandings, GetTeamStandings, getTeams } from '../services/api';
+import { getTeamColor } from '../utils/teamColors';
 
-function Podium({ records, type, driverTeams }) {
+function getDriverTeamLabel(record) {
+    const stints = Array.isArray(record?.team_history) ? record.team_history : [];
+    if (stints.length) {
+        return stints
+            .map((stint) => stint.constructor_name || stint.constructor_id)
+            .filter(Boolean)
+            .join(' → ');
+    }
+
+    if (Array.isArray(record?.team_names) && record.team_names.length) {
+        return record.team_names.join(' / ');
+    }
+
+    return record?.team_display || record?.team || record?.team_name || '';
+}
+
+function getDriverTeamColorSource(record) {
+    const firstStint = Array.isArray(record?.team_history)
+        ? record.team_history[0]
+        : null;
+    return firstStint?.constructor_id || firstStint?.constructor_name || getDriverTeamLabel(record);
+}
+
+function Podium({ records, type }) {
     if (!records.length) return null;
+
     const ordered = [records[1], records[0], records[2]].filter(Boolean);
     return (
         <div className={`podium podium-${type}`}>
             {ordered.map((record) => {
-                const driverId = record.driver_id || record.id;
-                const driverProfile = type === 'drivers' ? driverTeams?.get(String(driverId)) : null;
-                const teamName = record.team || record.constructor || record.teamName || driverProfile?.team || driverProfile?.constructor;
-                const color = getTeamColor(type === 'teams' ? record : teamName || record.name);
+                const teamSource = type === 'drivers'
+                    ? getDriverTeamColorSource(record)
+                    : record;
+                const color = getTeamColor(teamSource || record.name);
+
                 return (
-                    <article className={`podium-card podium-position-${record.position}`} key={record.id || record.driver_id || record.constructor_id || record.position} style={{ '--team-color': color }}>
+                    <article
+                        className={`podium-card podium-position-${record.position}`}
+                        key={record.id || record.driver_id || record.constructor_id || record.position}
+                        style={{ '--team-color': color }}
+                    >
                         <span className="podium-rank">{record.position}</span>
                         <strong>{record.name || record.Name}</strong>
                         <span>{record.points ?? 0} points</span>
@@ -25,31 +54,49 @@ function Podium({ records, type, driverTeams }) {
     );
 }
 
-function StandingsTable({ rows, kind, driverTeams }) {
+function StandingsTable({ rows, kind, constructors }) {
     const isDriver = kind === 'driver';
+
     return (
         <div className="standings-table-wrap">
             <table className="standings-table">
-                <thead><tr>
-                    <th>Pos</th>
-                    <th>{isDriver ? 'Driver' : 'Constructor'}</th>
-                    {isDriver && <th>Team</th>}
-                    <th>Wins</th>
-                    <th>Points</th>
-                </tr></thead>
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>{isDriver ? 'Driver' : 'Constructor'}</th>
+                        {isDriver && <th>Team (season)</th>}
+                        <th>Wins</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
                 <tbody>
                     {rows.map((row, index) => {
-                        const driverId = row.driver_id || row.id;
-                        const driver = driverTeams.get(String(driverId));
-                        const teamName = isDriver ? (row.team || driver?.team || driver?.constructor) : (row.name || row.Name);
-                        const name = row.name || row.Name || teamName;
-                        const color = getTeamColor(teamName);
+                        const name = row.name || row.Name || row.driver_name || row.constructor_name || 'Unknown';
+                        const teamLabel = isDriver ? getDriverTeamLabel(row) : '';
+                        const teamColorSource = isDriver
+                            ? getDriverTeamColorSource(row)
+                            : (constructors.get(String(row.constructor_id || row.id || row.name || '').toLowerCase()) || row);
+                        const color = getTeamColor(teamColorSource || name);
                         const key = row.constructor_id || row.driver_id || row.id || `${name}-${index}`;
+                        const stintTitle = Array.isArray(row.team_history)
+                            ? row.team_history.map((stint) => {
+                                const label = stint.constructor_name || stint.constructor_id || 'Unknown';
+                                return `${label} (Rounds ${stint.from_round}-${stint.to_round})`;
+                            }).join('; ')
+                            : '';
+
                         return (
                             <tr key={key} style={{ '--team-color': color }}>
                                 <td><span className={`rank-pill rank-${row.position}`}>{row.position || index + 1}</span></td>
                                 <td className="standing-name">{name}</td>
-                                {isDriver && <td><span className="team-name-chip"><i />{teamName || 'Not listed'}</span></td>}
+                                {isDriver && (
+                                    <td>
+                                        <span className="team-name-chip" title={stintTitle || undefined}>
+                                            <i />
+                                            {teamLabel || 'Not recorded'}
+                                        </span>
+                                    </td>
+                                )}
                                 <td>{row.wins ?? 0}</td>
                                 <td className="standing-points">{row.points ?? 0}</td>
                             </tr>
@@ -65,7 +112,6 @@ export default function Standings() {
     const [year, setYear] = useState('2026');
     const [driverStandings, setDriverStandings] = useState([]);
     const [teamStandings, setTeamStandings] = useState([]);
-    const [drivers, setDrivers] = useState([]);
     const [teams, setTeams] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -74,39 +120,50 @@ export default function Standings() {
         let active = true;
         setLoading(true);
         setError('');
-        Promise.all([GetDriverStandings(year), GetTeamStandings(year), getDrivers(), getTeams()])
-            .then(([driverData, teamData, driverProfiles, teamProfiles]) => {
-                if (!Array.isArray(driverData) || !Array.isArray(teamData)) throw new Error('Unexpected standings API response.');
+
+        Promise.all([
+            GetDriverStandings(year),
+            GetTeamStandings(year),
+            getTeams(),
+        ])
+            .then(([driverData, teamData, teamProfiles]) => {
+                if (!Array.isArray(driverData) || !Array.isArray(teamData)) {
+                    throw new Error('Unexpected standings API response.');
+                }
                 if (!active) return;
                 setDriverStandings(driverData);
                 setTeamStandings(teamData);
-                setDrivers(Array.isArray(driverProfiles) ? driverProfiles : []);
                 setTeams(Array.isArray(teamProfiles) ? teamProfiles : []);
             })
-            .catch((err) => { if (active) setError(err.message || 'Unable to load standings.'); })
-            .finally(() => { if (active) setLoading(false); });
+            .catch((err) => {
+                if (active) {
+                    setError(err.message || 'Unable to load standings.');
+                    setDriverStandings([]);
+                    setTeamStandings([]);
+                }
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+
         return () => { active = false; };
     }, [year]);
-
-    const driverTeams = useMemo(() => {
-        const map = new Map();
-        drivers.forEach((driver) => {
-            [driver.id, driver.code, driver.driver_id, driver.driverId].filter(Boolean).forEach((id) => map.set(String(id), driver));
-        });
-        return map;
-    }, [drivers]);
 
     const constructors = useMemo(() => {
         const map = new Map();
         teams.forEach((team) => {
             const color = getTeamColor(team);
-            [team.id, team.constructor_id, team.constructorId, team.name].filter(Boolean).forEach((key) => map.set(String(key).toLowerCase(), { ...team, teamColor: color }));
+            [team.id, team.constructor_id, team.constructorId, team.name]
+                .filter(Boolean)
+                .forEach((key) => map.set(String(key).toLowerCase(), { ...team, teamColor: color }));
         });
         return map;
     }, [teams]);
 
     const enrichedTeams = teamStandings.map((team) => {
-        const reference = constructors.get(String(team.constructor_id || team.id || team.name || '').toLowerCase()) || team;
+        const reference = constructors.get(
+            String(team.constructor_id || team.id || team.name || '').toLowerCase()
+        ) || team;
         return { ...team, teamColor: getTeamColor(reference) };
     });
 
@@ -121,7 +178,9 @@ export default function Standings() {
                 <label className="year-control">
                     <span>Season</span>
                     <select className="year-select" value={year} onChange={(event) => setYear(event.target.value)}>
-                        {['2026', '2025', '2024', '2023', '2022', '2021', '2020'].map((item) => <option key={item}>{item}</option>)}
+                        {['2026', '2025', '2024', '2023', '2022', '2021', '2020'].map((item) => (
+                            <option key={item}>{item}</option>
+                        ))}
                     </select>
                 </label>
             </header>
@@ -132,15 +191,25 @@ export default function Standings() {
             {!loading && !error && (
                 <>
                     <section className="leaderboard-section">
-                        <div className="leaderboard-section-heading"><div><p className="eyebrow">INDIVIDUAL CHAMPIONSHIP</p><h2>Driver standings</h2></div><span>{driverStandings.length} drivers</span></div>
-                        <Podium records={driverStandings.slice(0, 3)} type="drivers" driverTeams={driverTeams} />
-                        {driverStandings.length ? <StandingsTable rows={driverStandings} kind="driver" driverTeams={driverTeams} /> : <p className="page-status">No driver standings available for {year}.</p>}
+                        <div className="leaderboard-section-heading">
+                            <div><p className="eyebrow">INDIVIDUAL CHAMPIONSHIP</p><h2>Driver standings</h2></div>
+                            <span>{driverStandings.length} drivers</span>
+                        </div>
+                        <Podium records={driverStandings.slice(0, 3)} type="drivers" />
+                        {driverStandings.length
+                            ? <StandingsTable rows={driverStandings} kind="driver" constructors={constructors} />
+                            : <p className="page-status">No driver standings available for {year}.</p>}
                     </section>
 
                     <section className="leaderboard-section">
-                        <div className="leaderboard-section-heading"><div><p className="eyebrow">CONSTRUCTOR CHAMPIONSHIP</p><h2>Team standings</h2></div><span>{teamStandings.length} teams</span></div>
-                        <Podium records={enrichedTeams.slice(0, 3)} type="teams" driverTeams={driverTeams} />
-                        {enrichedTeams.length ? <StandingsTable rows={enrichedTeams} kind="team" driverTeams={driverTeams} /> : <p className="page-status">No constructor standings available for {year}.</p>}
+                        <div className="leaderboard-section-heading">
+                            <div><p className="eyebrow">CONSTRUCTOR CHAMPIONSHIP</p><h2>Team standings</h2></div>
+                            <span>{teamStandings.length} teams</span>
+                        </div>
+                        <Podium records={enrichedTeams.slice(0, 3)} type="teams" />
+                        {enrichedTeams.length
+                            ? <StandingsTable rows={enrichedTeams} kind="team" constructors={constructors} />
+                            : <p className="page-status">No constructor standings available for {year}.</p>}
                     </section>
                 </>
             )}

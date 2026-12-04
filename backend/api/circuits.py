@@ -1,19 +1,16 @@
 from flask import Blueprint, jsonify
 
 from services.firestore_services import db
+from services.profile_payload import without_gallery_fields
 
 circuits_route = Blueprint("circuits", __name__)
 
 
 @circuits_route.route("/api/circuits")
 def circuits():
-    circuits_data = []
+    records = []
     for doc in db.collection("circuits").stream():
-        circuit = doc.to_dict() or {}
-        # Alias documents remain in Firestore for backward compatibility but
-        # only the canonical record appears in the circuit directory.
-        if circuit.get("aliasOf"):
-            continue
+        circuit = without_gallery_fields(doc.to_dict() or {})
         circuit["id"] = doc.id
-        circuits_data.append(circuit)
-    return jsonify(circuits_data)
+        records.append(circuit)
+    return jsonify(records)

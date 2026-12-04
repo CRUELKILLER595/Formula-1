@@ -31,6 +31,8 @@ from api.standings import (
 from api.news import news_route
 from api.article import article_route
 from api.ai import ai_bp
+from api.voice import voice_bp
+from api.translate import translate_bp
 from services.firestore_services import db
 
 
@@ -72,7 +74,9 @@ def create_app():
         constructor_standings,
         news_route,
         article_route,
-        ai_bp
+        ai_bp,
+        voice_bp,
+        translate_bp
     ]
 
     for blueprint in blueprints:

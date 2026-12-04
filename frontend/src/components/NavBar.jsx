@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router-dom';
 
 const NAV_ITEMS = [
     ['Home', '/'],
+    ['About', '/about'],
     ['Drivers', '/drivers'],
     ['Teams', '/teams'],
     ['Circuits', '/circuits'],
@@ -22,23 +23,14 @@ export default function NavBar({ theme = 'dark', onToggleTheme = () => {} }) {
             </Link>
             <div className="tabs">
                 {NAV_ITEMS.map(([label, path]) => (
-                    <NavLink
-                        key={path}
-                        to={path}
-                        end={path === '/'}
-                        className={({ isActive }) => isActive ? 'active' : ''}
-                    >
+                    <NavLink key={path} to={path} end={path === '/'}
+                        className={({ isActive }) => isActive ? 'active' : ''}>
                         {label}
                     </NavLink>
                 ))}
             </div>
-            <button
-                type="button"
-                className="theme-toggle"
-                onClick={onToggleTheme}
-                aria-label={`Switch to ${nextTheme} mode`}
-                title={`Switch to ${nextTheme} mode`}
-            >
+            <button type="button" className="theme-toggle" onClick={onToggleTheme}
+                aria-label={`Switch to ${nextTheme} mode`} title={`Switch to ${nextTheme} mode`}>
                 <span className="theme-toggle-icon" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
                 <span className="theme-toggle-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>

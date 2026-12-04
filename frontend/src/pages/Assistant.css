@@ -650,3 +650,158 @@
         padding: 12px 10px;
     }
 }
+
+
+/* Model provenance, returned by the backend provider router. */
+.assistant-provider-meta {
+    display: inline-flex;
+    align-items: center;
+    max-width: min(58vw, 420px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 3px 7px;
+    border: 1px solid var(--border, #414141);
+    border-radius: 5px;
+    color: var(--text-muted, #8b96a6);
+    font-size: .62rem;
+    font-weight: 650;
+}
+.assistant-fallback-meta {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 7px;
+    border: 1px solid rgba(217, 151, 54, .35);
+    border-radius: 5px;
+    color: #eab56a;
+    background: rgba(217, 151, 54, .09);
+    font-size: .56rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+}
+@media (max-width: 640px) {
+    .assistant-message-heading { flex-wrap: wrap; }
+    .assistant-provider-meta { max-width: 100%; }
+}
+
+
+/* =====================================================
+   VOICE ASSISTANT CONTROLS
+   ===================================================== */
+.assistant-voice-panel {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border: 1px solid #353535;
+    border-radius: 12px;
+    background: #141414;
+}
+.assistant-voice-heading,
+.assistant-voice-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+.assistant-voice-heading strong {
+    display: block;
+    color: #f5f5f5;
+    font-size: .9rem;
+}
+.assistant-voice-heading p {
+    margin: 4px 0 0;
+    color: #969696;
+    font-size: .77rem;
+}
+.assistant-voice-language {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #aaa;
+    font-size: .75rem;
+}
+.assistant-voice-language select {
+    border: 1px solid #484848;
+    border-radius: 7px;
+    padding: 8px 10px;
+    background: #202020;
+    color: #f3f3f3;
+    font: inherit;
+}
+.assistant-voice-actions {
+    justify-content: flex-start;
+    margin-top: 14px;
+}
+.assistant-record-button,
+.assistant-speak-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #73302d;
+    border-radius: 8px;
+    background: #351817;
+    color: #ffe9e7;
+    padding: 10px 14px;
+    font-size: .8rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+.assistant-record-button:hover:not(:disabled),
+.assistant-speak-button:hover {
+    border-color: #e10600;
+    background: #501c19;
+}
+.assistant-record-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+.assistant-record-button.recording {
+    border-color: #c8443d;
+    background: #6d1915;
+}
+.assistant-recording-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff7770;
+    box-shadow: 0 0 0 4px rgba(255, 119, 112, .13);
+    animation: assistant-record-pulse 1s infinite ease-in-out;
+}
+@keyframes assistant-record-pulse {
+    50% { opacity: .35; }
+}
+.assistant-voice-status {
+    color: #999;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+.assistant-voice-error {
+    margin: 10px 0 0;
+    color: #ffaaa4;
+    font-size: .77rem;
+    line-height: 1.5;
+}
+.assistant-message-heading .assistant-speak-button {
+    margin-left: auto;
+    padding: 4px 8px;
+    border-color: #3d3d3d;
+    background: #202020;
+    color: #cfcfcf;
+    font-size: .68rem;
+}
+.assistant-message-heading .assistant-speak-button:hover {
+    border-color: #8c3530;
+    color: #fff;
+}
+@media (max-width: 600px) {
+    .assistant-voice-panel { padding: 13px; }
+    .assistant-voice-heading { align-items: flex-start; flex-direction: column; }
+    .assistant-voice-language { width: 100%; justify-content: space-between; }
+    .assistant-voice-language select { flex: 1; max-width: 190px; }
+    .assistant-voice-actions { align-items: flex-start; flex-direction: column; }
+    .assistant-message-heading .assistant-speak-button { margin-left: 0; }
+}
+
+.assistant-message-heading .assistant-speak-button:disabled { opacity: .6; cursor: wait; }
+.assistant-message-heading .assistant-speak-button.is-speaking { border-color: #e10600; background: #501c19; color: #fff; }

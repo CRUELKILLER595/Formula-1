@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './App.css';
 
 import NavBar from './components/NavBar';
+import VoiceAssistantWidget from './components/VoiceAssistantWidget';
 import Home from './pages/Home';
 import Drivers from './pages/Drivers';
 import Teams from './pages/Teams';
@@ -16,6 +17,7 @@ import News from './pages/News';
 import Schedule from './pages/Schedule';
 import Article from './pages/Article';
 import Assistant from './pages/Assistant';
+import About from './pages/About';
 
 const THEME_KEY = 'trackside-theme';
 
@@ -61,7 +63,10 @@ export default function App() {
                 <Route path="/schedule" element={<Schedule />} />
                 <Route path="/news/:id" element={<Article />} />
                 <Route path="/assistant" element={<Assistant />} />
+                <Route path="/about" element={<About />} />
             </Routes>
+            {/* Keep the voice assistant available across TrackSide routes. */}
+            <VoiceAssistantWidget />
         </BrowserRouter>
     );
 }

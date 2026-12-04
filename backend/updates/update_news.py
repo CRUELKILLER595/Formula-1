@@ -1,62 +1,38 @@
+"""Fetch and upsert only Formula 1 news published within the last six months."""
 import hashlib
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from datetime import datetime, timezone
 
 from services.firestore_services import db
 from services.gnews_service import fetch_news
-
-
-def canonicalize_url(value):
-    """Remove tracking-only query parameters before deriving a document ID."""
-    try:
-        parsed = urlsplit((value or "").strip())
-        host = (parsed.hostname or "").lower().removeprefix("www.")
-        port = f":{parsed.port}" if parsed.port else ""
-        ignored = {"fbclid", "gclid", "ocid", "ref", "source"}
-        query = [
-            (key, val)
-            for key, val in parse_qsl(parsed.query, keep_blank_values=True)
-            if not key.lower().startswith("utm_") and key.lower() not in ignored
-        ]
-        return urlunsplit((parsed.scheme.lower(), host + port, parsed.path.rstrip("/"), urlencode(sorted(query)), ""))
-    except Exception:
-        return (value or "").strip().rstrip("/")
+from services.news_retention import is_recent_news, retention_cutoff
 
 
 def update_news():
-
-    print("Fetching Formula 1 news...")
-
-    data = fetch_news()
-
+    print("Fetching Formula 1 news from the six-month retention window...")
+    cutoff = retention_cutoff(months=6)
+    data = fetch_news(published_from=cutoff.isoformat())
     articles = data.get("articles", [])
 
     if not isinstance(articles, list):
-        raise RuntimeError(
-            "News response articles field is not a list."
-        )
+        raise RuntimeError("News response articles field is not a list.")
 
     updated_count = 0
+    skipped_outside_window = 0
 
     for article in articles:
-
         if not isinstance(article, dict):
+            continue
+        published = article.get("publishedAt") or article.get("published") or ""
+        if not is_recent_news(published, cutoff):
+            skipped_outside_window += 1
             continue
 
         url = (article.get("url") or "").strip()
-
         if not url:
             continue
 
-        canonical_url = canonicalize_url(url)
-        if not canonical_url:
-            continue
-
-        document_id = hashlib.sha256(
-            canonical_url.encode("utf-8")
-        ).hexdigest()
-
+        document_id = hashlib.sha256(url.encode("utf-8")).hexdigest()
         source = article.get("source") or {}
-
         if not isinstance(source, dict):
             source = {}
 
@@ -66,24 +42,23 @@ def update_news():
             "content": article.get("content") or "",
             "image": article.get("image") or "",
             "url": url,
-            "published": article.get("publishedAt") or "",
-            "source": source.get("name") or ""
+            "published": published,
+            "source": source.get("name") or "",
+            "updated_at": datetime.now(timezone.utc).isoformat(),
         }
 
-        db.collection("news").document(
-            document_id
-        ).set(
-            payload,
-            merge=True
-        )
-
+        db.collection("news").document(document_id).set(payload, merge=True)
         updated_count += 1
 
     print(
-        f"News update completed: {updated_count} articles processed."
+        f"News update completed: {updated_count} articles upserted; "
+        f"{skipped_outside_window} outside the retention window skipped."
     )
-
-    return updated_count
+    return {
+        "updated": updated_count,
+        "skipped_outside_window": skipped_outside_window,
+        "retention_cutoff_utc": cutoff.isoformat(),
+    }
 
 
 if __name__ == "__main__":

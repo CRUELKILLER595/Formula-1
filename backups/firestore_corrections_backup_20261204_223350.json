@@ -1,0 +1,1256 @@
+{
+  "created_at": "2026-12-04T22:33:43.805228+05:30",
+  "project_id": "f1-info-87b20",
+  "csv": "data\\trackside_firestore_changes.csv",
+  "documents": {
+    "drivers/ALB": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 147
+        },
+        "points": {
+          "exists": true,
+          "value": 318
+        },
+        "career_points": {
+          "exists": true,
+          "value": 318
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/ALO": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 447
+        },
+        "points": {
+          "exists": true,
+          "value": 2400
+        },
+        "career_points": {
+          "exists": true,
+          "value": 2400
+        },
+        "wins": {
+          "exists": true,
+          "value": 32
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 22
+        },
+        "poles": {
+          "exists": true,
+          "value": 22
+        }
+      }
+    },
+    "drivers/ANT": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 44
+        },
+        "points": {
+          "exists": true,
+          "value": 540
+        },
+        "career_points": {
+          "exists": true,
+          "value": 540
+        },
+        "wins": {
+          "exists": true,
+          "value": 9
+        },
+        "podiums": {
+          "exists": true,
+          "value": 19
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 7
+        },
+        "poles": {
+          "exists": true,
+          "value": 7
+        },
+        "championships": {
+          "exists": true,
+          "value": 1
+        }
+      }
+    },
+    "drivers/BEA": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 47
+        },
+        "points": {
+          "exists": true,
+          "value": 71
+        },
+        "career_points": {
+          "exists": true,
+          "value": 71
+        },
+        "wins": {
+          "exists": true,
+          "value": 0
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 0
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/BOR": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 43
+        },
+        "points": {
+          "exists": true,
+          "value": 33
+        },
+        "career_points": {
+          "exists": true,
+          "value": 33
+        },
+        "wins": {
+          "exists": true,
+          "value": 0
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 0
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/BOT": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 265
+        },
+        "points": {
+          "exists": true,
+          "value": 1797
+        },
+        "career_points": {
+          "exists": true,
+          "value": 1797
+        },
+        "wins": {
+          "exists": true,
+          "value": 10
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 20
+        },
+        "poles": {
+          "exists": true,
+          "value": 20
+        }
+      }
+    },
+    "drivers/CAM": {
+      "document_existed": true,
+      "fields": {
+        "career_points": {
+          "exists": true,
+          "value": 0
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/COL": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 46
+        },
+        "points": {
+          "exists": true,
+          "value": 32
+        },
+        "career_points": {
+          "exists": true,
+          "value": 32
+        },
+        "wins": {
+          "exists": true,
+          "value": 0
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 0
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/GAS": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 197
+        },
+        "points": {
+          "exists": true,
+          "value": 500
+        },
+        "career_points": {
+          "exists": true,
+          "value": 500
+        },
+        "wins": {
+          "exists": true,
+          "value": 1
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 1
+        },
+        "poles": {
+          "exists": true,
+          "value": 1
+        }
+      }
+    },
+    "drivers/HAD": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 40
+        },
+        "points": {
+          "exists": true,
+          "value": 173
+        },
+        "career_points": {
+          "exists": true,
+          "value": 173
+        },
+        "wins": {
+          "exists": true,
+          "value": 0
+        },
+        "podiums": {
+          "exists": true,
+          "value": 4
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 0
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/HAM": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 400
+        },
+        "points": {
+          "exists": true,
+          "value": 5279.5
+        },
+        "career_points": {
+          "exists": true,
+          "value": 5279.5
+        },
+        "wins": {
+          "exists": true,
+          "value": 106
+        },
+        "podiums": {
+          "exists": true,
+          "value": 209
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 105
+        },
+        "poles": {
+          "exists": true,
+          "value": 105
+        }
+      }
+    },
+    "drivers/HIR": {
+      "document_existed": true,
+      "fields": {
+        "career_points": {
+          "exists": true,
+          "value": 1
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/HUL": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 269
+        },
+        "points": {
+          "exists": true,
+          "value": 636
+        },
+        "career_points": {
+          "exists": true,
+          "value": 636
+        },
+        "wins": {
+          "exists": true,
+          "value": 0
+        },
+        "podiums": {
+          "exists": true,
+          "value": 1
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 1
+        },
+        "poles": {
+          "exists": true,
+          "value": 1
+        }
+      }
+    },
+    "drivers/LAW": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 55
+        },
+        "points": {
+          "exists": true,
+          "value": 133
+        },
+        "career_points": {
+          "exists": true,
+          "value": 133
+        },
+        "wins": {
+          "exists": true,
+          "value": 0
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 0
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/LEC": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 191
+        },
+        "points": {
+          "exists": true,
+          "value": 1921
+        },
+        "career_points": {
+          "exists": true,
+          "value": 1921
+        },
+        "wins": {
+          "exists": true,
+          "value": 9
+        },
+        "podiums": {
+          "exists": true,
+          "value": 56
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 27
+        },
+        "poles": {
+          "exists": true,
+          "value": 27
+        }
+      }
+    },
+    "drivers/LIN": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 19
+        },
+        "points": {
+          "exists": true,
+          "value": 38
+        },
+        "career_points": {
+          "exists": true,
+          "value": 38
+        },
+        "wins": {
+          "exists": true,
+          "value": 0
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 0
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/NOR": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 171
+        },
+        "points": {
+          "exists": true,
+          "value": 1676
+        },
+        "career_points": {
+          "exists": true,
+          "value": 1676
+        },
+        "wins": {
+          "exists": true,
+          "value": 14
+        },
+        "podiums": {
+          "exists": true,
+          "value": 50
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 20
+        },
+        "poles": {
+          "exists": true,
+          "value": 20
+        }
+      }
+    },
+    "drivers/OCO": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 198
+        },
+        "points": {
+          "exists": true,
+          "value": 490
+        },
+        "career_points": {
+          "exists": true,
+          "value": 490
+        },
+        "wins": {
+          "exists": true,
+          "value": 1
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 0
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/PER": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 301
+        },
+        "points": {
+          "exists": true,
+          "value": 1638
+        },
+        "career_points": {
+          "exists": true,
+          "value": 1638
+        },
+        "wins": {
+          "exists": true,
+          "value": 6
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 3
+        },
+        "poles": {
+          "exists": true,
+          "value": 3
+        }
+      }
+    },
+    "drivers/PIA": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 88
+        },
+        "points": {
+          "exists": true,
+          "value": 951
+        },
+        "career_points": {
+          "exists": true,
+          "value": 951
+        },
+        "wins": {
+          "exists": true,
+          "value": 9
+        },
+        "podiums": {
+          "exists": true,
+          "value": 28
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 6
+        },
+        "poles": {
+          "exists": true,
+          "value": 6
+        }
+      }
+    },
+    "drivers/RUS": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 172
+        },
+        "points": {
+          "exists": true,
+          "value": 1295
+        },
+        "career_points": {
+          "exists": true,
+          "value": 1295
+        },
+        "poles": {
+          "exists": true,
+          "value": 13
+        }
+      }
+    },
+    "drivers/SAI": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 249
+        },
+        "points": {
+          "exists": true,
+          "value": 1343.5
+        },
+        "career_points": {
+          "exists": true,
+          "value": 1343.5
+        },
+        "poles": {
+          "exists": true,
+          "value": 6
+        }
+      }
+    },
+    "drivers/STR": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 209
+        },
+        "points": {
+          "exists": true,
+          "value": 325
+        },
+        "career_points": {
+          "exists": true,
+          "value": 325
+        },
+        "wins": {
+          "exists": true,
+          "value": 0
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 1
+        },
+        "poles": {
+          "exists": true,
+          "value": 1
+        }
+      }
+    },
+    "drivers/TSU": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 114
+        },
+        "points": {
+          "exists": true,
+          "value": 125
+        },
+        "career_points": {
+          "exists": true,
+          "value": 125
+        },
+        "poles": {
+          "exists": true,
+          "value": 0
+        }
+      }
+    },
+    "drivers/VER": {
+      "document_existed": true,
+      "fields": {
+        "grand_prix_entered": {
+          "exists": true,
+          "value": 253
+        },
+        "points": {
+          "exists": true,
+          "value": 3723.5
+        },
+        "career_points": {
+          "exists": true,
+          "value": 3723.5
+        },
+        "wins": {
+          "exists": true,
+          "value": 74
+        },
+        "podiums": {
+          "exists": true,
+          "value": 139
+        },
+        "pole_positions": {
+          "exists": true,
+          "value": 50
+        },
+        "poles": {
+          "exists": true,
+          "value": 50
+        }
+      }
+    },
+    "teams/ALP": {
+      "document_existed": true,
+      "fields": {
+        "constructor_id": {
+          "exists": true,
+          "value": "alpine"
+        },
+        "url": {
+          "exists": true,
+          "value": "https://www.formula1.com/en/teams/alpine"
+        }
+      }
+    },
+    "teams/CAD": {
+      "document_existed": true,
+      "fields": {
+        "constructor_id": {
+          "exists": true,
+          "value": "cadillac"
+        },
+        "url": {
+          "exists": true,
+          "value": "https://www.formula1.com/en/teams/cadillac"
+        },
+        "imageUrl": {
+          "exists": true,
+          "value": "/static/images/teams/cadillac.png"
+        }
+      }
+    },
+    "teams/RBR": {
+      "document_existed": true,
+      "fields": {
+        "constructor_id": {
+          "exists": true,
+          "value": "red_bull"
+        },
+        "url": {
+          "exists": true,
+          "value": "https://www.formula1.com/en/teams/red-bull-racing"
+        }
+      }
+    },
+    "teams/VCARB": {
+      "document_existed": true,
+      "fields": {
+        "constructor_id": {
+          "exists": true,
+          "value": "rb"
+        },
+        "url": {
+          "exists": true,
+          "value": "https://www.formula1.com/en/teams/racing-bulls"
+        },
+        "imageUrl": {
+          "exists": true,
+          "value": "/static/images/teams/racingbulls.png"
+        }
+      }
+    },
+    "circuits/austin": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "308.432 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:36.169 - Charles Leclerc (2019)"
+        }
+      }
+    },
+    "circuits/bahrain": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "308.238 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:31.447 - Pedro de la Rosa (2005)"
+        },
+        "circuit_id": {
+          "exists": true,
+          "value": "bahrain"
+        },
+        "latitude": {
+          "exists": true,
+          "value": 26.0325
+        },
+        "longitude": {
+          "exists": true,
+          "value": 50.5106
+        },
+        "url": {
+          "exists": true,
+          "value": "https://en.wikipedia.org/wiki/Bahrain_International_Circuit"
+        }
+      }
+    },
+    "circuits/baku": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "306.049 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:43.009 - Charles Leclerc (2019)"
+        }
+      }
+    },
+    "circuits/barcelona": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "307.236 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:15.743 - Oscar Piastri (2025)"
+        }
+      }
+    },
+    "circuits/hungaroring": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "306.630 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:16.627 - Lewis Hamilton (2020)"
+        }
+      }
+    },
+    "circuits/imola": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "309.049 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:15.484 - Lewis Hamilton (2020)"
+        },
+        "circuit_id": {
+          "exists": true,
+          "value": "imola"
+        },
+        "latitude": {
+          "exists": true,
+          "value": 44.3439
+        },
+        "longitude": {
+          "exists": true,
+          "value": 11.7167
+        },
+        "name": {
+          "exists": true,
+          "value": "Autodromo Internazionale Enzo e Dino Ferrari"
+        },
+        "location": {
+          "exists": true,
+          "value": "Imola, Emilia-Romagna, Italy"
+        },
+        "url": {
+          "exists": true,
+          "value": "https://en.wikipedia.org/wiki/Imola_Circuit"
+        }
+      }
+    },
+    "circuits/jeddah": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "308.450 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:30.734 - Lewis Hamilton (2021)"
+        }
+      }
+    },
+    "circuits/las_vegas": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "309.958 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:33.365 - Max Verstappen (2025)"
+        },
+        "circuit_id": {
+          "exists": true,
+          "value": "vegas"
+        },
+        "latitude": {
+          "exists": true,
+          "value": 36.1147
+        },
+        "longitude": {
+          "exists": true,
+          "value": -115.173
+        },
+        "url": {
+          "exists": true,
+          "value": "https://en.wikipedia.org/wiki/Las_Vegas_Grand_Prix#Circuit"
+        },
+        "isDuplicate": {
+          "exists": true,
+          "value": true
+        },
+        "aliasOf": {
+          "exists": true,
+          "value": "vegas"
+        },
+        "currentChampion": {
+          "exists": true,
+          "value": "Max Verstappen"
+        }
+      }
+    },
+    "circuits/lusail": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "308.611 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:22.384 - Lando Norris (2024)"
+        }
+      }
+    },
+    "circuits/melbourne": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "306.124 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:19.813 - Charles Leclerc (2024)"
+        },
+        "circuit_id": {
+          "exists": true,
+          "value": "albert_park"
+        },
+        "latitude": {
+          "exists": true,
+          "value": -37.8497
+        },
+        "longitude": {
+          "exists": true,
+          "value": 144.968
+        },
+        "url": {
+          "exists": true,
+          "value": "https://en.wikipedia.org/wiki/Albert_Park_Circuit"
+        },
+        "isDuplicate": {
+          "exists": true,
+          "value": true
+        },
+        "aliasOf": {
+          "exists": true,
+          "value": "albert_park"
+        },
+        "location": {
+          "exists": true,
+          "value": "Melbourne"
+        }
+      }
+    },
+    "circuits/mexico_city": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "305.354 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:17.774 - Valtteri Bottas (2021)"
+        }
+      }
+    },
+    "circuits/miami": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "308.326 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:29.708 - Max Verstappen (2023)"
+        }
+      }
+    },
+    "circuits/monaco": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "260.286 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:12.909 - Lewis Hamilton (2021)"
+        }
+      }
+    },
+    "circuits/montreal": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "305.270 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:13.078 - Valtteri Bottas (2019)"
+        },
+        "circuit_id": {
+          "exists": true,
+          "value": "villeneuve"
+        },
+        "latitude": {
+          "exists": true,
+          "value": 45.5
+        },
+        "longitude": {
+          "exists": true,
+          "value": -73.5228
+        },
+        "url": {
+          "exists": true,
+          "value": "https://en.wikipedia.org/wiki/Circuit_Gilles_Villeneuve"
+        }
+      }
+    },
+    "circuits/monza": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "306.720 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:20.901 - Lando Norris (2025)"
+        }
+      }
+    },
+    "circuits/sao_paulo": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "305.879 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:10.540 - Valtteri Bottas (2018)"
+        }
+      }
+    },
+    "circuits/sepang": {
+      "document_existed": true,
+      "fields": {
+        "currentChampion": {
+          "exists": true,
+          "value": "Max Verstappen"
+        },
+        "mostWinsDriver": {
+          "exists": true,
+          "value": "Sebastian Vettel"
+        },
+        "raceDistance": {
+          "exists": true,
+          "value": "310.417 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:34.080 - Sebastian Vettel (2017)"
+        }
+      }
+    },
+    "circuits/shanghai": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "305.066 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:32.238 - Michael Schumacher (2004)"
+        }
+      }
+    },
+    "circuits/silverstone": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "306.198 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:27.097 - Max Verstappen (2020)"
+        }
+      }
+    },
+    "circuits/singapore": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "305.337 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:33.808 - Lewis Hamilton (2025)"
+        },
+        "length": {
+          "exists": true,
+          "value": "4.927 km"
+        }
+      }
+    },
+    "circuits/spa": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "308.052 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:44.701 - Sergio Perez (2024)"
+        }
+      }
+    },
+    "circuits/spielberg": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "307.018 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:07.924 - Oscar Piastri (2025)"
+        }
+      }
+    },
+    "circuits/suzuka": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "307.471 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:30.965 - Kimi Antonelli (2025)"
+        }
+      }
+    },
+    "circuits/vegas": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "309.958 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:33.365 - Max Verstappen (2025)"
+        },
+        "currentChampion": {
+          "exists": true,
+          "value": "Max Verstappen"
+        },
+        "mostWinsDriver": {
+          "exists": true,
+          "value": "Max Verstappen"
+        }
+      }
+    },
+    "circuits/villeneuve": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "305.270 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:13.078 - Valtteri Bottas (2019)"
+        }
+      }
+    },
+    "circuits/yas_marina": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "306.188 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:25.637 - Kevin Magnussen (2024)"
+        }
+      }
+    },
+    "circuits/zandvoort": {
+      "document_existed": true,
+      "fields": {
+        "raceDistance": {
+          "exists": true,
+          "value": "306.587 km"
+        },
+        "lapRecord": {
+          "exists": true,
+          "value": "1:11.097 - Lewis Hamilton (2021)"
+        }
+      }
+    },
+    "teams/AUD": {
+      "document_existed": true,
+      "fields": {
+        "imageUrl": {
+          "exists": true,
+          "value": "/static/images/teams/audi.png"
+        }
+      }
+    }
+  }
+}

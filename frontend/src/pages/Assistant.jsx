@@ -1,13 +1,14 @@
 
 import { useEffect, useRef, useState } from 'react';
+import { playTrackSideSpeech, primeTrackSideAudio, stopTrackSideSpeech } from '../utils/speechPlayback';
 import './Assistant.css';
 
-const configuredApiBase = import.meta.env.VITE_API_BASE_URL;
 const API_BASE = (
-    configuredApiBase !== undefined
-        ? configuredApiBase
-        : (import.meta.env.DEV ? 'http://127.0.0.1:5000' : '')
+    import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000'
 ).replace(/\/$/, '');
+
+const VOICE_LANGUAGE = 'en-IN';
+const TRANSCRIPTION_LANGUAGE = 'en';
 
 const SUGGESTED_QUESTIONS = [
     'What is Max Verstappen\'s current ELO rating?',
@@ -15,7 +16,7 @@ const SUGGESTED_QUESTIONS = [
     'Summarize Red Bull Racing.',
     'What happened in the 2026 Formula 1 season?',
     'Explain how the ELO rating system works.',
-    'Tell me about the latest indexed F1 news.'
+    'What are the latest Formula 1 news stories?'
 ];
 
 
@@ -88,6 +89,30 @@ function renderInlineMarkdown(text, keyPrefix) {
 }
 
 
+// Remove provenance/tooling artefacts from legacy or provider-generated replies.
+function cleanAssistantText(value) {
+    let text = String(value || '').replace(/\r\n?/g, '\n');
+    text = text.replace(/\s*\[(?:S\d+(?:\s*[-–,]\s*S?\d+)*(?:\s*,\s*S\d+)*)\]/gi, '');
+    const lines = text.split('\n');
+    const kept = [];
+    for (const line of lines) {
+        const plain = line.trim().replace(/^#{1,6}\s*/, '').replace(/^[*_]{1,2}|[*_]{1,2}$/g, '').trim();
+        if (/^(sources?|references?|citations?)(?:\s*\(\d+\))?\s*:?$/i.test(plain)) break;
+        if (/responses are generated using .*indexed formula 1 data|verify important statistics against their original sources/i.test(plain)) continue;
+        kept.push(line);
+    }
+    const actions = ['getraceschedule', 'getdriverstandings', 'getconstructorstandings', 'searchf1knowledge'];
+    const last = (kept[kept.length - 1] || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    let cursor = 0;
+    while (cursor < last.length) {
+        const action = actions.find((item) => last.startsWith(item, cursor));
+        if (!action) break;
+        cursor += action.length;
+    }
+    if (last && cursor === last.length) kept.pop();
+    return kept.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 // ---------------------------------------------------------
 // BLOCK MARKDOWN RENDERER
 // Supports headings, paragraphs, lists, code and dividers.
@@ -98,6 +123,7 @@ function MarkdownContent({ text }) {
 
     const lines = String(text)
         .replace(/\r\n?/g, '\n')
+        .replace(/\\(?=#{1,6}\s)/g, '')
         .split('\n');
 
     const blocks = [];
@@ -175,7 +201,7 @@ function MarkdownContent({ text }) {
         }
 
         // Markdown heading.
-        const headingMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+        const headingMatch = trimmed.match(/^(#{1,6})\s+(.+)$/);
 
         if (headingMatch) {
             flushAll();
@@ -341,62 +367,6 @@ function MarkdownContent({ text }) {
 
 
 // ---------------------------------------------------------
-// SOURCE CARD
-// ---------------------------------------------------------
-
-function SourceList({ sources }) {
-    if (!sources?.length) return null;
-
-    return (
-        <details className="assistant-sources">
-            <summary>
-                Sources ({sources.length})
-            </summary>
-
-            <ul>
-                {sources.map((source, index) => {
-                    const url =
-                        source?.metadata?.url ||
-                        source?.metadata?.link ||
-                        source?.url;
-
-                    const safeUrl =
-                        typeof url === 'string' &&
-                        /^https?:\/\//i.test(url)
-                            ? url
-                            : null;
-
-                    return (
-                        <li key={source.id || index}>
-                            <span className="source-id">
-                                [{source.id || index + 1}]
-                            </span>
-
-                            <span className="source-description">
-                                {source.collection || 'F1 Data'}
-                                {': '}
-                                {source.label || 'Indexed record'}
-                            </span>
-
-                            {safeUrl && (
-                                <a
-                                    href={safeUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    Open source ↗
-                                </a>
-                            )}
-                        </li>
-                    );
-                })}
-            </ul>
-        </details>
-    );
-}
-
-
-// ---------------------------------------------------------
 // MAIN ASSISTANT COMPONENT
 // ---------------------------------------------------------
 
@@ -405,7 +375,7 @@ export default function Assistant() {
     const [messages, setMessages] = useState([
         {
             role: 'assistant',
-            text: 'Welcome to F1 Intelligence. Ask me about drivers, teams, circuits, race results, ELO ratings, standings, schedules or Formula 1 news.'
+            text: 'Welcome to TrackSide AI. Ask me anything about Formula 1—from race strategy and car technology to driver ratings, team comparisons and championship history.'
         }
     ]);
 
@@ -415,6 +385,18 @@ export default function Assistant() {
     const [failedQuestion, setFailedQuestion] = useState('');
 
     const transcriptRef = useRef(null);
+    const mediaRecorderRef = useRef(null);
+    const audioStreamRef = useRef(null);
+    const speakingMessageRef = useRef(null);
+    const audioChunksRef = useRef([]);
+
+    const [speakingMessageId, setSpeakingMessageId] = useState(null);
+    const [loadingSpeakMessageId, setLoadingSpeakMessageId] = useState(null);
+
+    const [isRecording, setIsRecording] = useState(false);
+    const [isTranscribing, setIsTranscribing] = useState(false);
+    const [voiceStatus, setVoiceStatus] = useState('Tap the microphone to record a question.');
+    const [voiceError, setVoiceError] = useState('');
 
     // Automatically scroll to the latest message.
     useEffect(() => {
@@ -428,11 +410,192 @@ export default function Assistant() {
         }
     }, [messages, loading]);
 
+    // Stop microphone and audio resources when leaving the assistant page.
+    useEffect(() => {
+        return () => {
+            const recorder = mediaRecorderRef.current;
+            if (recorder && recorder.state !== 'inactive') {
+                recorder.onstop = null;
+                recorder.stop();
+            }
+            if (audioStreamRef.current) {
+                audioStreamRef.current.getTracks().forEach((track) => track.stop());
+            }
+            // The playback coordinator is shared with the global widget. Only
+            // stop it here when this page itself owns the active Speak button.
+            if (speakingMessageRef.current !== null) stopTrackSideSpeech();
+        };
+    }, []);
+
+    // -----------------------------------------------------
+    // VOICE INPUT + OUTPUT
+    // -----------------------------------------------------
+
+    async function startVoiceRecording() {
+        setVoiceError('');
+        primeTrackSideAudio();
+        stopSpokenAudio();
+        if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+            setVoiceError('Voice recording is not supported by this browser. Use a recent version of Chrome, Edge or Firefox over HTTPS or localhost.');
+            return;
+        }
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            audioStreamRef.current = stream;
+            audioChunksRef.current = [];
+
+            const mimeCandidates = [
+                'audio/webm;codecs=opus',
+                'audio/ogg;codecs=opus',
+                'audio/webm',
+                'audio/ogg'
+            ];
+            const mimeType = mimeCandidates.find((type) => MediaRecorder.isTypeSupported?.(type));
+            const recorder = mimeType
+                ? new MediaRecorder(stream, { mimeType })
+                : new MediaRecorder(stream);
+
+            recorder.ondataavailable = (event) => {
+                if (event.data && event.data.size > 0) audioChunksRef.current.push(event.data);
+            };
+
+            recorder.onerror = () => {
+                setVoiceError('The microphone recording failed. Please check microphone permissions and try again.');
+                setIsRecording(false);
+                stream.getTracks().forEach((track) => track.stop());
+                audioStreamRef.current = null;
+            };
+
+            recorder.onstop = async () => {
+                setIsRecording(false);
+                stream.getTracks().forEach((track) => track.stop());
+                audioStreamRef.current = null;
+                mediaRecorderRef.current = null;
+
+                const recordingType = recorder.mimeType || 'audio/webm';
+                const recording = new Blob(audioChunksRef.current, { type: recordingType });
+                audioChunksRef.current = [];
+                if (!recording.size) {
+                    setVoiceError('The recording was empty. Please try again.');
+                    setVoiceStatus('Recording stopped.');
+                    return;
+                }
+
+                setIsTranscribing(true);
+                setVoiceStatus('Transcribing your recording…');
+                try {
+                    const extension = recordingType.includes('ogg') ? 'ogg' : recordingType.includes('mp4') ? 'mp4' : 'webm';
+                    const formData = new FormData();
+                    formData.append('audio', recording, `trackside-voice.${extension}`);
+                    formData.append('language', TRANSCRIPTION_LANGUAGE);
+
+                    const response = await fetch(`${API_BASE}/api/voice/transcribe`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok || !data.success) {
+                        const problem = new Error(data.message || `Transcription failed (${response.status}).`);
+                        problem.status = response.status;
+                        throw problem;
+                    }
+                    const transcript = String(data.text || '').trim();
+                    if (!transcript) throw new Error('I could not detect clear speech. Please try again.');
+                    const spokenQuestion = transcript.slice(0, 1200);
+                    setIsTranscribing(false);
+                    setVoiceStatus('Transcription complete. Sending your question to TrackSide…');
+                    // Submit the recognized speech immediately; no manual Send click is needed.
+                    void submitQuestion(spokenQuestion, false, true);
+                } catch (err) {
+                    setVoiceError(err.message || 'Could not transcribe the recording.');
+                    setVoiceStatus('Transcription unsuccessful.');
+                } finally {
+                    setIsTranscribing(false);
+                }
+            };
+
+            mediaRecorderRef.current = recorder;
+            recorder.start();
+            setIsRecording(true);
+            setVoiceStatus('Listening… Press Stop when you have finished speaking.');
+        } catch (err) {
+            if (audioStreamRef.current) {
+                audioStreamRef.current.getTracks().forEach((track) => track.stop());
+                audioStreamRef.current = null;
+            }
+            setIsRecording(false);
+            setVoiceError(err.name === 'NotAllowedError'
+                ? 'Microphone access was denied. Allow microphone access in your browser settings.'
+                : err.message || 'Could not start the microphone.');
+        }
+    }
+
+    function stopVoiceRecording() {
+        const recorder = mediaRecorderRef.current;
+        if (recorder && recorder.state === 'recording') {
+            recorder.stop();
+            setVoiceStatus('Finishing recording…');
+        }
+    }
+
+    function stopSpokenAudio() {
+        stopTrackSideSpeech();
+        speakingMessageRef.current = null;
+        setSpeakingMessageId(null);
+        setLoadingSpeakMessageId(null);
+        setVoiceStatus('Ready to speak.');
+    }
+
+    async function speakText(value, messageId) {
+        if (speakingMessageRef.current === messageId) {
+            stopSpokenAudio();
+            return;
+        }
+
+        const text = String(value || '').trim().slice(0, 4000);
+        if (!text) return;
+
+        stopSpokenAudio();
+        speakingMessageRef.current = messageId;
+        setLoadingSpeakMessageId(messageId);
+        setSpeakingMessageId(null);
+        setVoiceError('');
+
+        const result = await playTrackSideSpeech(text, VOICE_LANGUAGE, API_BASE, {
+            onState: (state) => {
+                if (speakingMessageRef.current !== messageId) return;
+                if (state === 'loading') {
+                    setLoadingSpeakMessageId(messageId);
+                    setSpeakingMessageId(null);
+                    setVoiceStatus('Preparing spoken response…');
+                } else if (state === 'speaking') {
+                    setLoadingSpeakMessageId(null);
+                    setSpeakingMessageId(messageId);
+                    setVoiceStatus('Speaking…');
+                } else {
+                    speakingMessageRef.current = null;
+                    setLoadingSpeakMessageId(null);
+                    setSpeakingMessageId(null);
+                    setVoiceStatus('Ready to speak.');
+                }
+            },
+            onError: (message) => setVoiceError(message),
+        });
+
+        if (!result.ok && !result.cancelled) {
+            speakingMessageRef.current = null;
+            setLoadingSpeakMessageId(null);
+            setSpeakingMessageId(null);
+            if (result.error) setVoiceError(result.error);
+        }
+    }
+
     // -----------------------------------------------------
     // SEND MESSAGE
     // -----------------------------------------------------
 
-    async function submitQuestion(question, isRetry = false) {
+    async function submitQuestion(question, isRetry = false, fromVoice = false) {
 
         const cleanQuestion = question.trim();
 
@@ -456,6 +619,9 @@ export default function Assistant() {
         setInput('');
         setError('');
         setFailedQuestion('');
+        setVoiceError('');
+        primeTrackSideAudio();
+        stopSpokenAudio();
         setLoading(true);
 
         const controller = new AbortController();
@@ -512,15 +678,10 @@ export default function Assistant() {
                 ...current,
                 {
                     role: 'assistant',
-                    text: data.answer || 'The assistant returned an empty response.',
-                    sources: Array.isArray(data.sources)
-                        ? data.sources
-                        : [],
-                    toolsUsed: Array.isArray(data.tools_used)
-                        ? data.tools_used
-                        : []
+                    text: cleanAssistantText(data.answer) || 'I could not put together a useful answer. Please try rephrasing your question.'
                 }
             ]);
+            if (fromVoice) setVoiceStatus('Your spoken question was processed. You can speak again.');
 
         } catch (err) {
 
@@ -536,6 +697,7 @@ export default function Assistant() {
 
             setError(message);
             setFailedQuestion(cleanQuestion);
+            if (fromVoice) setVoiceStatus('Your spoken question could not be processed. Check the error above and try again.');
 
         } finally {
             window.clearTimeout(timeoutId);
@@ -545,6 +707,7 @@ export default function Assistant() {
 
     function handleSubmit(event) {
         event.preventDefault();
+        primeTrackSideAudio();
         submitQuestion(input);
     }
 
@@ -571,8 +734,7 @@ export default function Assistant() {
                         <h1>F1 Assistant</h1>
 
                         <p className="assistant-subtitle">
-                            Your personal Formula 1 research assistant.
-                            Explore the data behind the sport.
+                            Ask about Formula 1, compare drivers and teams, or explore statistics, standings and race history.
                         </p>
                     </div>
 
@@ -581,7 +743,7 @@ export default function Assistant() {
                             <span className="assistant-status-dot" />
                             <span>AI Agent</span>
                         </div>
-                        <button type="button" className="assistant-new-chat" onClick={() => { setMessages([{ role: 'assistant', text: 'New conversation started. Ask me about drivers, teams, circuits, race results, ELO ratings, standings, schedules or Formula 1 news.' }]); setError(''); setFailedQuestion(''); setInput(''); }} disabled={loading}>
+                        <button type="button" className="assistant-new-chat" onClick={() => { setMessages([{ role: 'assistant', text: 'A new conversation is ready. What would you like to know about Formula 1?' }]); setError(''); setFailedQuestion(''); setInput(''); }} disabled={loading}>
                             + New chat
                         </button>
                     </div>
@@ -648,9 +810,19 @@ export default function Assistant() {
                                     </strong>
 
                                     {message.role === 'assistant' && (
-                                        <span className="assistant-message-tag">
-                                            AI
-                                        </span>
+                                        <>
+                                            <span className="assistant-message-tag">AI</span>
+                                            <button
+                                                type="button"
+                                                onClick={() => speakText(message.text, index)}
+                                                disabled={loadingSpeakMessageId !== null && loadingSpeakMessageId !== index}
+                                                className={`assistant-speak-button${speakingMessageId === index ? ' is-speaking' : ''}`}
+                                                title={speakingMessageId === index ? 'Stop playback' : 'Read this response aloud'}
+                                                aria-label={speakingMessageId === index ? 'Stop spoken response' : 'Read this response aloud'}
+                                            >
+                                                <span aria-hidden="true">{loadingSpeakMessageId === index ? '…' : speakingMessageId === index ? '■' : '▶'}</span> {loadingSpeakMessageId === index ? 'Preparing…' : speakingMessageId === index ? 'Stop' : 'Speak'}
+                                            </button>
+                                        </>
                                     )}
                                 </div>
 
@@ -660,16 +832,6 @@ export default function Assistant() {
                                     <p className="assistant-user-text">
                                         {message.text}
                                     </p>
-                                )}
-
-                                {message.role === 'assistant' && message.toolsUsed?.length > 0 && (
-                                    <div className="assistant-tool-activity" aria-label="Tools used">
-                                        {message.toolsUsed.map((tool) => <span key={tool}>{tool.replaceAll('_', ' ')}</span>)}
-                                    </div>
-                                )}
-
-                                {message.role === 'assistant' && (
-                                    <SourceList sources={message.sources} />
                                 )}
 
                             </div>
@@ -698,7 +860,7 @@ export default function Assistant() {
                                     <span />
                                     <span />
                                     <small>
-                                        Analysing F1 data...
+                                        Thinking...
                                     </small>
                                 </div>
 
@@ -735,6 +897,40 @@ export default function Assistant() {
             )}
 
 
+            {/* Voice assistant controls */}
+            <section className="assistant-voice-panel" aria-label="Voice assistant">
+                <div className="assistant-voice-heading">
+                    <div>
+                        <strong>Voice assistant</strong>
+                        <p>Ask TrackSide by speaking, or listen to an answer.</p>
+                    </div>
+                </div>
+                <div className="assistant-voice-actions">
+                    {!isRecording ? (
+                        <button
+                            type="button"
+                            className="assistant-record-button"
+                            onClick={startVoiceRecording}
+                            disabled={loading || isTranscribing}
+                        >
+                            <span aria-hidden="true">🎙</span>
+                            {isTranscribing ? 'Transcribing…' : 'Start speaking'}
+                        </button>
+                    ) : (
+                        <button
+                            type="button"
+                            className="assistant-record-button recording"
+                            onClick={stopVoiceRecording}
+                        >
+                            <span className="assistant-recording-dot" aria-hidden="true" />
+                            Stop recording
+                        </button>
+                    )}
+                    <span className="assistant-voice-status" role="status">{voiceStatus}</span>
+                </div>
+                {voiceError && <p className="assistant-voice-error" role="alert">{voiceError}</p>}
+            </section>
+
             {/* Input */}
 
             <form
@@ -765,10 +961,6 @@ export default function Assistant() {
 
             </form>
 
-            <p className="assistant-disclaimer">
-                Responses are generated using the project's indexed Formula 1 data.
-                Verify important statistics against their original sources.
-            </p>
 
         </main>
     );

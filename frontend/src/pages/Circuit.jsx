@@ -3,12 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { getCircuit } from '../services/api';
 import './Circuit.css';
 
-const configuredApiBase = import.meta.env.VITE_API_BASE_URL;
-const API_BASE = (
-    configuredApiBase !== undefined
-        ? configuredApiBase
-        : (import.meta.env.DEV ? 'http://127.0.0.1:5000' : '')
-).replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000').replace(/\/$/, '');
 
 function formatValue(value, fallback = 'Not available') {
     if (value === null || value === undefined || value === '') return fallback;

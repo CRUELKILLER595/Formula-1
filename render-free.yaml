@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: trackside-api-free
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install --no-cache-dir -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120 --access-logfile - --error-logfile -
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: CHROMA_PERSIST_DIRECTORY
+        value: /tmp/chroma_db
+      - key: HF_HOME
+        value: /tmp/huggingface
+      - key: TRACKSIDE_WHISPER_CACHE
+        value: /tmp/whisper
+      - key: TRACKSIDE_WHISPER_MODEL
+        value: tiny
+      - key: FIREBASE_CREDENTIALS
+        value: /etc/secrets/firebase_key.json
+      - key: AI_PROVIDER_ORDER
+        value: gemini,groq,openrouter,cloudflare,openai
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_SITE_URL
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: NEWS_API_KEY
+        sync: false

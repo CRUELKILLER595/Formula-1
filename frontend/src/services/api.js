@@ -1,8 +1,5 @@
-const configuredApiBase = import.meta.env.VITE_API_BASE_URL;
 const API_BASE_URL = (
-    configuredApiBase !== undefined
-        ? configuredApiBase
-        : (import.meta.env.DEV ? "http://127.0.0.1:5000" : "")
+    import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:5000"
 ).replace(/\/$/, "");
 
 async function request(path, options = {}) {
@@ -37,6 +34,64 @@ function firstDefined(object, keys) {
         }
     }
     return undefined;
+}
+
+
+function numericCount(value) {
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+    if (typeof value === "string" && /^\s*\d+\s*$/.test(value)) return Number(value.trim());
+    return undefined;
+}
+
+// Firestore currently contains a few legacy camelCase/snake_case variants.
+// Normalize aliases at the API boundary so every page reads one canonical shape.
+function normalizeDriver(record) {
+    if (!record || typeof record !== "object") return record;
+    const normalized = { ...record };
+    const grandPrixEntered = firstDefined(record, ["grand_prix_entered", "grandPrixEntered"]);
+    const careerPoints = firstDefined(record, ["career_points", "points"]);
+    const polePositions = firstDefined(record, ["pole_positions", "poles"]);
+    const fastestLaps = firstDefined(record, ["fastest_laps", "fastestLapsCount", "fastestLapCount"]);
+    // `fastestLaps` in the ALB record is a lap-time string (e.g. 1:12.400),
+    // not a career count. Only accept a numeric value from that legacy key.
+    const fastestLapsCount = fastestLaps !== undefined
+        ? numericCount(fastestLaps)
+        : numericCount(record.fastestLaps);
+
+    if (grandPrixEntered !== undefined) normalized.grand_prix_entered = grandPrixEntered;
+    if (careerPoints !== undefined) {
+        normalized.career_points = careerPoints;
+        if (normalized.points === undefined) normalized.points = careerPoints;
+    }
+    if (polePositions !== undefined) normalized.pole_positions = polePositions;
+    if (fastestLapsCount !== undefined) normalized.fastest_laps = fastestLapsCount;
+    if (normalized.imageurl === undefined && record.imageUrl !== undefined) normalized.imageurl = record.imageUrl;
+    return normalized;
+}
+
+function normalizeTeam(record) {
+    if (!record || typeof record !== "object") return record;
+    const normalized = { ...record };
+    if (normalized.constructor_id === undefined) normalized.constructor_id = firstDefined(record, ["constructorId", "team_id", "teamId"]);
+    if (normalized.imageUrl === undefined) normalized.imageUrl = firstDefined(record, ["imageurl", "logoUrl"]);
+    return normalized;
+}
+
+function normalizeCircuit(record) {
+    if (!record || typeof record !== "object") return record;
+    const normalized = { ...record };
+    const aliases = {
+        circuit_id: ["circuitId"], imageUrl: ["imageurl"], firstGrandPrix: ["first_grand_prix"],
+        raceDistance: ["race_distance"], lapRecord: ["lap_record"],
+        currentChampion: ["current_champion"], mostWinsDriver: ["most_wins_driver"]
+    };
+    for (const [canonical, alternatives] of Object.entries(aliases)) {
+        if (normalized[canonical] === undefined) {
+            const value = firstDefined(record, alternatives);
+            if (value !== undefined) normalized[canonical] = value;
+        }
+    }
+    return normalized;
 }
 
 function unwrapList(payload, collectionKeys) {
@@ -108,39 +163,39 @@ export function resolveAssetUrl(path) {
 export const getDrivers = async () => {
     const data = await request("/api/drivers");
     return unwrapList(data, ["drivers"]).map((item) =>
-        withId(item, ["code", "driver_id", "driverId"])
+        normalizeDriver(withId(item, ["code", "driver_id", "driverId"]))
     );
 };
 
 export const getDriver = async (id) => {
     const data = await request(`/api/drivers/${encodeURIComponent(id)}`);
-    return unwrapItem(data, ["driver"], id, ["code", "driver_id", "driverId"]);
+    return normalizeDriver(unwrapItem(data, ["driver"], id, ["code", "driver_id", "driverId"]));
 };
 
 // TEAMS
 export const getTeams = async () => {
     const data = await request("/api/teams");
     return unwrapList(data, ["teams"]).map((item) =>
-        withId(item, ["constructor_id", "constructorId", "team_id", "teamId"])
+        normalizeTeam(withId(item, ["constructor_id", "constructorId", "team_id", "teamId"]))
     );
 };
 
 export const getTeam = async (id) => {
     const data = await request(`/api/teams/${encodeURIComponent(id)}`);
-    return unwrapItem(data, ["team"], id, ["constructor_id", "constructorId", "team_id", "teamId"]);
+    return normalizeTeam(unwrapItem(data, ["team"], id, ["constructor_id", "constructorId", "team_id", "teamId"]));
 };
 
 // CIRCUITS
 export const getCircuits = async () => {
     const data = await request("/api/circuits");
     return unwrapList(data, ["circuits"]).map((item) =>
-        withId(item, ["circuit_id", "circuitId"])
+        normalizeCircuit(withId(item, ["circuit_id", "circuitId"]))
     );
 };
 
 export const getCircuit = async (id) => {
     const data = await request(`/api/circuits/${encodeURIComponent(id)}`);
-    return unwrapItem(data, ["circuit"], id, ["circuit_id", "circuitId"]);
+    return normalizeCircuit(unwrapItem(data, ["circuit"], id, ["circuit_id", "circuitId"]));
 };
 
 // SCHEDULE

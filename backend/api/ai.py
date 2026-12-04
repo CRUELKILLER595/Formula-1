@@ -312,7 +312,7 @@ def ai_search():
 
 
 # =========================================================
-# ROUTE 2: RAG CHATBOT
+# ROUTE 2: HYBRID AI CHATBOT
 # POST /api/ai/chat
 # =========================================================
 
@@ -334,12 +334,12 @@ def ai_chat():
             limit=payload['limit']
         )
 
+        # Keep provider identity, fallback attempts and retrieval provenance
+        # internal. The chat client only needs the natural-language answer.
         return jsonify({
             'success': True,
             'query': payload['query'],
-            'answer': result['answer'],
-            'sources': result.get('sources', []),
-            'tools_used': result.get('tools_used', [])
+            'answer': result['answer']
         })
 
     except ValueError as exc:
@@ -369,7 +369,7 @@ def ai_chat():
 # - Firestore ELO ratings
 # - ELO history
 # - ELO calculation metadata
-# - Gemini-generated driver summary
+# - Provider-generated driver summary
 # =========================================================
 
 @ai_bp.route('/api/ai/driver/<driver_id>/summary', methods=['GET'])
@@ -455,7 +455,7 @@ def driver_summary(driver_id):
         # STEP 5: Generate driver summary
         # -------------------------------------------------
 
-        from ai.llm import generate_text
+        from ai.llm import generate_text_with_metadata
         from ai.prompts import SYSTEM_INSTRUCTION
 
         prompt = (
@@ -480,10 +480,11 @@ def driver_summary(driver_id):
             + facts
         )
 
-        summary = generate_text(
+        summary_result = generate_text_with_metadata(
             prompt,
             SYSTEM_INSTRUCTION
         )
+        summary = summary_result['text']
 
         # -------------------------------------------------
         # STEP 6: Return complete response
@@ -512,7 +513,11 @@ def driver_summary(driver_id):
 
             'elo_source': summary_data.get('elo_source'),
 
-            'summary': summary
+            'summary': summary,
+            'provider': summary_result.get('provider'),
+            'model': summary_result.get('model'),
+            'fallback_used': bool(summary_result.get('fallback_used', False)),
+            'providers_tried': summary_result.get('providers_tried', [])
 
         })
 

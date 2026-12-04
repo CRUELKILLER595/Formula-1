@@ -1,0 +1,5 @@
+.team-profile-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin: 18px 0 0; padding: 15px 0 0; border-top: 1px solid var(--border); }
+.team-profile-facts > div { min-width: 0; display: grid; gap: 5px; padding: 8px 0; }
+.team-profile-facts dt { color: var(--text-muted); font-size: .66rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+.team-profile-facts dd { margin: 0; color: var(--text-primary); font-size: .86rem; font-weight: 650; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .team-profile-facts { grid-template-columns: 1fr; } }

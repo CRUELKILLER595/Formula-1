@@ -105,6 +105,7 @@ def write_year_snapshot(collection_name, year, records, dry_run=True):
 def update_driver_standings(start_year=2020, end_year=2026, dry_run=True):
 
     ergast = Ergast(result_type="pandas")
+    total_written = 0
 
     for year in range(start_year, end_year + 1):
 
@@ -152,17 +153,20 @@ def update_driver_standings(start_year=2020, end_year=2026, dry_run=True):
                 (f"{year}_{driver_id}", payload)
             )
 
-        write_year_snapshot(
+        total_written += write_year_snapshot(
             "driver_standings",
             year,
             records,
             dry_run=dry_run,
         )
 
+    return total_written
+
 
 def update_constructor_standings(start_year=2020, end_year=2026, dry_run=True):
 
     ergast = Ergast(result_type="pandas")
+    total_written = 0
 
     for year in range(start_year, end_year + 1):
 
