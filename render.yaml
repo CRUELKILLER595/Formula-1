@@ -19,4 +19,4 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: CORS_ORIGINS
-        value: https://f1-v2-seven.vercel.app
+        value: https://f1-v2-seven.vercel.app,https://f1-v2-git-main-gamedevbhavya-1702s-projects.vercel.app
