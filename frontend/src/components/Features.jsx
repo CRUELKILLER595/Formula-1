@@ -1,4 +1,4 @@
-function Features(){
+function features(){
 
 return(
 
@@ -48,4 +48,4 @@ Schedule Tracking
 
 }
 
-export default Features
+export default features
