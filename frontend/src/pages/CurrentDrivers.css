@@ -1,0 +1,4 @@
+@import './DriverDirectoryShared.css';
+
+.current-drivers-page { --drivers-accent: var(--accent, #e10600); }
+.current-drivers-page .driver-directory-card.is-current { --profile-accent: var(--accent, #e10600); }

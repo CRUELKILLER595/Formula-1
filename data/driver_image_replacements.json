@@ -1,0 +1,525 @@
+{
+  "plan_version": 1,
+  "image_source": "Wikimedia Commons",
+  "thumbnail_width": 1800,
+  "replacements": [
+    {
+      "scope": "current",
+      "slug": "isack-hadjar",
+      "driver": "Isack Hadjar",
+      "slot": "profile",
+      "file_title": "Isack Hadjar at the Melbourne Walk during the 2026 Australian Grand Prix (028A8753) (cropped).jpg",
+      "identity_terms": [
+        "isack",
+        "hadjar"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a car-only image with a driver-focused portrait crop."
+    },
+    {
+      "scope": "current",
+      "slug": "isack-hadjar",
+      "driver": "Isack Hadjar",
+      "slot": "gallery-1",
+      "file_title": "Isack Hadjar at the Melbourne Walk during the 2026 Australian Grand Prix (028A8749).jpg",
+      "identity_terms": [
+        "isack",
+        "hadjar"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a signature graphic with a photograph of Hadjar."
+    },
+    {
+      "scope": "current",
+      "slug": "oscar-piastri",
+      "driver": "Oscar Piastri",
+      "slot": "profile",
+      "file_title": "Oscar Piastri 2025.jpg",
+      "identity_terms": [
+        "oscar",
+        "piastri"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a car-only profile with a high-resolution photograph of Piastri.",
+      "author_override": "Parkasity (Commons uploader; photographer not specified)",
+      "author_override_note": "Commons page says no machine-readable author is provided and assumes Parkasity based on copyright claims; file history shows Parkasity uploaded the photograph."
+    },
+    {
+      "scope": "current",
+      "slug": "oscar-piastri",
+      "driver": "Oscar Piastri",
+      "slot": "gallery-1",
+      "file_title": "Oscar Piastri 2024.jpg",
+      "identity_terms": [
+        "oscar",
+        "piastri"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace an unrelated track-service buggy with a Piastri interview photograph."
+    },
+    {
+      "scope": "current",
+      "slug": "carlos-sainz-jr",
+      "driver": "Carlos Sainz Jr",
+      "slot": "profile",
+      "file_title": "Carlos Sainz jr.JPG",
+      "identity_terms": [
+        "carlos",
+        "sainz"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a car-only profile with a portrait of Carlos Sainz Jr."
+    },
+    {
+      "scope": "current",
+      "slug": "yuki-tsunoda",
+      "driver": "Yuki Tsunoda",
+      "slot": "profile",
+      "file_title": "Yuki Tsunoda 2025.png",
+      "identity_terms": [
+        "yuki",
+        "tsunoda"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a group/paddock image with a driver-focused interview portrait."
+    },
+    {
+      "scope": "legacy",
+      "slug": "michael-schumacher",
+      "driver": "Michael Schumacher",
+      "slot": "profile",
+      "file_title": "Michael Schumacher.jpg",
+      "identity_terms": [
+        "michael",
+        "schumacher"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a Ferrari-only profile with a photograph of Schumacher."
+    },
+    {
+      "scope": "legacy",
+      "slug": "jim-clark",
+      "driver": "Jim Clark",
+      "slot": "profile",
+      "file_title": "Jim Clark.jpg",
+      "identity_terms": [
+        "jim",
+        "clark"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a Lotus display-car profile with a portrait of Clark.",
+      "author_override": "Lothar Spurzem",
+      "author_override_note": "Commons file page explicitly identifies the photographer as Lothar Spurzem."
+    },
+    {
+      "scope": "legacy",
+      "slug": "kimi-raikkonen",
+      "driver": "Kimi Raikkonen",
+      "slot": "profile",
+      "file_title": "Kimi Räikkönen portrait.jpg",
+      "identity_terms": [
+        "kimi",
+        "raikkonen"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a Ferrari-only profile with a portrait of Räikkönen."
+    },
+    {
+      "scope": "legacy",
+      "slug": "nigel-mansell",
+      "driver": "Nigel Mansell",
+      "slot": "profile",
+      "file_title": "NigelMansell.jpg",
+      "identity_terms": [
+        "nigel",
+        "mansell"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a Lotus badge graphic with a real Mansell photograph."
+    },
+    {
+      "scope": "legacy",
+      "slug": "mika-hakkinen",
+      "driver": "Mika Hakkinen",
+      "slot": "profile",
+      "file_title": "Mika Hakkinen 2012 portrait.jpg",
+      "identity_terms": [
+        "mika",
+        "hakkinen"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a McLaren car-only profile with a portrait of Häkkinen."
+    },
+    {
+      "scope": "legacy",
+      "slug": "gilles-villeneuve",
+      "driver": "Gilles Villeneuve",
+      "slot": "profile",
+      "file_title": "Gilles Villeneuve imola 1979 (cropped).jpg",
+      "identity_terms": [
+        "gilles",
+        "villeneuve"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace an unrelated Ferrari display-car image with a driver-specific 1979 race photograph (cropped for a more vertical profile frame)."
+    },
+    {
+      "scope": "legacy",
+      "slug": "ayrton-senna",
+      "driver": "Ayrton Senna",
+      "slot": "gallery-1",
+      "file_title": "Tullio Abbate and Ayrton Senna.jpg",
+      "identity_terms": [
+        "ayrton",
+        "senna"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a park/landscape image with a photograph featuring Senna."
+    },
+    {
+      "scope": "legacy",
+      "slug": "jules-bianchi",
+      "driver": "Jules Bianchi",
+      "slot": "profile",
+      "file_title": "Bianchi Jules.JPG",
+      "identity_terms": [
+        "bianchi",
+        "jules"
+      ],
+      "allow_public_domain": true,
+      "reason": "Replace a car-only profile with a human portrait; author released the file into the public domain worldwide."
+    },
+    {
+      "scope": "legacy",
+      "slug": "jochen-rindt",
+      "driver": "Jochen Rindt",
+      "slot": "profile",
+      "file_title": "Rindt, Jochen 1968.jpg",
+      "identity_terms": [
+        "jochen",
+        "rindt"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a race-car scene with a 1968 paddock portrait."
+    },
+    {
+      "scope": "legacy",
+      "slug": "graham-hill",
+      "driver": "Graham Hill",
+      "slot": "gallery-2",
+      "file_title": "Graham-hill.jpg",
+      "identity_terms": [
+        "graham",
+        "hill"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a photograph whose description identifies Alan Jones, not Graham Hill."
+    },
+    {
+      "scope": "legacy",
+      "slug": "james-hunt",
+      "driver": "James Hunt",
+      "slot": "profile",
+      "file_title": "James Hunt - Dutch GP 1976.jpg",
+      "identity_terms": [
+        "james",
+        "hunt"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a helmet graphic with a 1976 Dutch GP victory photograph; Commons marks this file CC0."
+    },
+    {
+      "scope": "legacy",
+      "slug": "emerson-fittipaldi",
+      "driver": "Emerson Fittipaldi",
+      "slot": "profile",
+      "file_title": "Emerson Fittipaldi.jpg",
+      "identity_terms": [
+        "emerson",
+        "fittipaldi"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a car-only profile with a photograph of Fittipaldi meeting fans."
+    },
+    {
+      "scope": "legacy",
+      "slug": "damon-hill",
+      "driver": "Damon Hill",
+      "slot": "profile",
+      "file_title": "Damon Hill.jpg",
+      "identity_terms": [
+        "damon",
+        "hill"
+      ],
+      "allow_public_domain": false,
+      "reason": "Replace a Williams car-display profile with a photograph of Damon Hill."
+    }
+  ],
+  "swaps": [
+    {
+      "scope": "current",
+      "slug": "lando-norris",
+      "driver": "Lando Norris",
+      "slot_a": "profile",
+      "slot_b": "gallery-1",
+      "reason": "The existing gallery-1 is the person-focused Lando Norris photograph; profile is a car-only shot."
+    },
+    {
+      "scope": "current",
+      "slug": "charles-leclerc",
+      "driver": "Charles Leclerc",
+      "slot_a": "profile",
+      "slot_b": "gallery-5",
+      "reason": "gallery-5 is a portrait of Leclerc; profile is a car-only shot."
+    },
+    {
+      "scope": "current",
+      "slug": "pierre-gasly",
+      "driver": "Pierre Gasly",
+      "slot_a": "profile",
+      "slot_b": "gallery-3",
+      "reason": "gallery-3 is a portrait of Gasly; profile is a car-only shot."
+    },
+    {
+      "scope": "current",
+      "slug": "arvid-lindblad",
+      "driver": "Arvid Lindblad",
+      "slot_a": "profile",
+      "slot_b": "gallery-3",
+      "reason": "gallery-3 is a person-focused Lindblad photo; profile is a car-only shot."
+    },
+    {
+      "scope": "current",
+      "slug": "franco-colapinto",
+      "driver": "Franco Colapinto",
+      "slot_a": "profile",
+      "slot_b": "gallery-1",
+      "reason": "gallery-1 is a Colapinto portrait; profile is a car-only shot."
+    },
+    {
+      "scope": "current",
+      "slug": "nico-hulkenberg",
+      "driver": "Nico Hulkenberg",
+      "slot_a": "profile",
+      "slot_b": "gallery-1",
+      "reason": "gallery-1 is a Hülkenberg portrait; profile is a car-only shot."
+    },
+    {
+      "scope": "current",
+      "slug": "esteban-ocon",
+      "driver": "Esteban Ocon",
+      "slot_a": "profile",
+      "slot_b": "gallery-1",
+      "reason": "gallery-1 is an Ocon portrait; profile is a car-only shot."
+    },
+    {
+      "scope": "current",
+      "slug": "lance-stroll",
+      "driver": "Lance Stroll",
+      "slot_a": "profile",
+      "slot_b": "gallery-4",
+      "reason": "gallery-4 is a Stroll portrait; profile is a car-only shot."
+    },
+    {
+      "scope": "legacy",
+      "slug": "juan-manuel-fangio",
+      "driver": "Juan Manuel Fangio",
+      "slot_a": "profile",
+      "slot_b": "gallery-3",
+      "reason": "gallery-3 already contains a clear Fangio portrait; profile is a museum car image. Reuse the existing file rather than introduce a jurisdictionally unclear public-domain source."
+    },
+    {
+      "scope": "legacy",
+      "slug": "stirling-moss",
+      "driver": "Stirling Moss",
+      "slot_a": "profile",
+      "slot_b": "gallery-4",
+      "reason": "gallery-4 is the person-focused Moss photograph; profile is a museum display car."
+    }
+  ],
+  "remove_gallery_slots": [
+    {
+      "scope": "current",
+      "slug": "kimi-antonelli",
+      "driver": "Kimi Antonelli",
+      "slot": "gallery-3",
+      "reason": "Venue/crowd photograph; no Antonelli visible."
+    },
+    {
+      "scope": "current",
+      "slug": "kimi-antonelli",
+      "driver": "Kimi Antonelli",
+      "slot": "gallery-4",
+      "reason": "Mercedes/event signage only; no driver visible."
+    },
+    {
+      "scope": "current",
+      "slug": "gabriel-bortoleto",
+      "driver": "Gabriel Bortoleto",
+      "slot": "gallery-1",
+      "reason": "Near-identical duplicate of the profile portrait."
+    },
+    {
+      "scope": "current",
+      "slug": "fernando-alonso",
+      "driver": "Fernando Alonso",
+      "slot": "gallery-1",
+      "reason": "Trophy/cup photograph, not an Alonso photograph."
+    },
+    {
+      "scope": "legacy",
+      "slug": "ayrton-senna",
+      "driver": "Ayrton Senna",
+      "slot": "gallery-4",
+      "reason": "Duplicate of the Senna profile portrait."
+    },
+    {
+      "scope": "legacy",
+      "slug": "juan-manuel-fangio",
+      "driver": "Juan Manuel Fangio",
+      "slot": "gallery-5",
+      "reason": "Decorative trophy/mug; not a Fangio photograph."
+    },
+    {
+      "scope": "legacy",
+      "slug": "jackie-stewart",
+      "driver": "Jackie Stewart",
+      "slot": "gallery-2",
+      "reason": "Empty venue/grandstand photograph; Stewart is not visible."
+    },
+    {
+      "scope": "legacy",
+      "slug": "nelson-piquet",
+      "driver": "Nelson Piquet",
+      "slot": "gallery-2",
+      "reason": "Exact duplicate of the profile image."
+    },
+    {
+      "scope": "legacy",
+      "slug": "nigel-mansell",
+      "driver": "Nigel Mansell",
+      "slot": "gallery-4",
+      "reason": "Empty track/grandstand photograph; Mansell is not visible."
+    },
+    {
+      "scope": "legacy",
+      "slug": "mika-hakkinen",
+      "driver": "Mika Hakkinen",
+      "slot": "gallery-1",
+      "reason": "Helmet illustration/graphic rather than a photograph."
+    },
+    {
+      "scope": "legacy",
+      "slug": "gilles-villeneuve",
+      "driver": "Gilles Villeneuve",
+      "slot": "gallery-1",
+      "reason": "The file metadata identifies Lewis Hamilton, not Villeneuve."
+    },
+    {
+      "scope": "legacy",
+      "slug": "gilles-villeneuve",
+      "driver": "Gilles Villeneuve",
+      "slot": "gallery-2",
+      "reason": "The file metadata identifies Nico Hülkenberg, not Villeneuve."
+    },
+    {
+      "scope": "legacy",
+      "slug": "gilles-villeneuve",
+      "driver": "Gilles Villeneuve",
+      "slot": "gallery-3",
+      "reason": "Empty Circuit Gilles Villeneuve venue photograph."
+    },
+    {
+      "scope": "legacy",
+      "slug": "gilles-villeneuve",
+      "driver": "Gilles Villeneuve",
+      "slot": "gallery-4",
+      "reason": "The file metadata identifies Kimi Räikkönen, not Villeneuve."
+    },
+    {
+      "scope": "legacy",
+      "slug": "gilles-villeneuve",
+      "driver": "Gilles Villeneuve",
+      "slot": "gallery-5",
+      "reason": "Historic race car image; no Villeneuve identified in the image."
+    },
+    {
+      "scope": "legacy",
+      "slug": "alain-prost",
+      "driver": "Alain Prost",
+      "slot": "gallery-3",
+      "reason": "Duplicate of gallery-2 car photograph."
+    },
+    {
+      "scope": "legacy",
+      "slug": "emerson-fittipaldi",
+      "driver": "Emerson Fittipaldi",
+      "slot": "gallery-3",
+      "reason": "Exact duplicate of gallery-1 car photograph."
+    },
+    {
+      "scope": "legacy",
+      "slug": "carlos-reutemann",
+      "driver": "Carlos Reutemann",
+      "slot": "gallery-1",
+      "reason": "Helmet on display; not a photograph of the driver."
+    },
+    {
+      "scope": "legacy",
+      "slug": "jules-bianchi",
+      "driver": "Jules Bianchi",
+      "slot": "gallery-1",
+      "reason": "Duplicate of the profile car photograph."
+    },
+    {
+      "scope": "legacy",
+      "slug": "damon-hill",
+      "driver": "Damon Hill",
+      "slot": "gallery-1",
+      "reason": "Helmet graphic rather than a photograph."
+    },
+    {
+      "scope": "legacy",
+      "slug": "nico-rosberg",
+      "driver": "Nico Rosberg",
+      "slot": "gallery-2",
+      "reason": "Near-identical crop of gallery-1; keep one version."
+    }
+  ],
+  "manual_review": [
+    {
+      "scope": "current",
+      "slug": "ryo-hirakawa",
+      "driver": "Ryo Hirakawa",
+      "slot": "profile",
+      "reason": "The profile is a Haas car image. The available person image is partly obscured; no confidently verified better portrait was selected."
+    },
+    {
+      "scope": "current",
+      "slug": "oliver-bearman",
+      "driver": "Oliver Bearman",
+      "slot": "profile",
+      "reason": "Profile is a car image; gallery image at the Melbourne Walk is not clearly enough identifiable from the contact sheet to move automatically."
+    },
+    {
+      "scope": "legacy",
+      "slug": "nelson-piquet",
+      "driver": "Nelson Piquet",
+      "slot": "profile",
+      "reason": "Current set is mostly car-only. Commons portrait candidates found were either low-resolution or not legally clear for broad reuse; do not substitute Nelson Angelo Piquet (his son)."
+    },
+    {
+      "scope": "legacy",
+      "slug": "carlos-reutemann",
+      "driver": "Carlos Reutemann",
+      "slot": "profile",
+      "reason": "Current profile is a car/race image. Avoid the Argentina-only public-domain scan because Commons notes possible restored US copyright; more licensing-safe portrait required."
+    }
+  ],
+  "notes": [
+    "This plan changes only frontend/public/driver-images and Firestore driver_media records. It does not change drivers.imageurl or files under frontend/public/static/images/drivers.",
+    "No source image is overwritten until the user runs the script with --apply. Every original target file and CSV is backed up before mutation.",
+    "Removed gallery files are not deleted from disk; they are only removed from the Firestore galleryImages array so they stop appearing in the UI.",
+    "The current profile hero may still use drivers.imageurl. The image library repair updates current media profileImage/gallery metadata and legacy profile media; it does not alter the separate current drivers collection imageurl fields."
+  ]
+}

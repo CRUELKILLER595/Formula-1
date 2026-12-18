@@ -1,0 +1,12 @@
+# Add this import with the other API blueprint imports in backend/app.py:
+from api.driver_media import driver_media_bp
+
+# Add this entry once to the existing `blueprints` list before the registration loop:
+driver_media_bp,
+
+# If the previous Driver Archive patch has NOT already been registered, also add:
+from api.legacy_driver_stats import legacy_driver_stats_bp
+# and add this entry once to the same existing list:
+legacy_driver_stats_bp,
+
+# Do not replace the rest of app.py or remove existing blueprint registrations.

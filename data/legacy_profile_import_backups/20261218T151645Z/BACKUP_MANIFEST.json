@@ -1,0 +1,74 @@
+[
+  {
+    "path": "data/driver_media_upload_manifest.csv",
+    "backup": "data/driver_media_upload_manifest.csv"
+  },
+  {
+    "path": "data/driver_image_download_report.csv",
+    "backup": "data/driver_image_download_report.csv"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/alain-prost/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/alain-prost/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/carlos-reutemann/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/carlos-reutemann/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/damon-hill/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/damon-hill/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/emerson-fittipaldi/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/emerson-fittipaldi/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/gilles-villeneuve/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/gilles-villeneuve/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/james-hunt/profile.png",
+    "backup": "frontend/public/driver-images/legacy/james-hunt/profile.png"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/jim-clark/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/jim-clark/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/jochen-rindt/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/jochen-rindt/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/john-surtees/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/john-surtees/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/jules-bianchi/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/jules-bianchi/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/kimi-raikkonen/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/kimi-raikkonen/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/mika-hakkinen/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/mika-hakkinen/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/nelson-piquet/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/nelson-piquet/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/nigel-mansell/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/nigel-mansell/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/niki-lauda/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/niki-lauda/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/stirling-moss/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/stirling-moss/profile.jpg"
+  }
+]

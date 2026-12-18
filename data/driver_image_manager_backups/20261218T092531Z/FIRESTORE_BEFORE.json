@@ -1,0 +1,117 @@
+{
+  "createdAt": "2026-12-18T09:25:31.501258+00:00",
+  "collection": "driver_media",
+  "documents": [
+    {
+      "documentId": "current-liam-lawson",
+      "exists": true,
+      "dataBeforeApply": {
+        "schemaVersion": 3,
+        "imageHost": "local-static",
+        "driverSlug": "liam-lawson",
+        "updatedAt": "2026-12-13T11:28:22.367015+00:00",
+        "galleryImages": [
+          {
+            "license": "CC BY-SA 4.0",
+            "role": "gallery-1",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "scope": "current",
+            "attribution": "Lukas Raich",
+            "order": 1,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._30_Lawson.jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Liam Lawson F1 helmet livery design",
+            "url": "/driver-images/current/liam-lawson/gallery-1.jpg",
+            "commonsTitle": "File:FIA F1 Austria 2025 Nr. 30 Lawson.jpg",
+            "slug": "liam-lawson",
+            "driverName": "Liam Lawson",
+            "fileName": "gallery-1.jpg"
+          },
+          {
+            "license": "CC BY 4.0",
+            "role": "gallery-2",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "scope": "current",
+            "attribution": "Jen_ross83",
+            "order": 2,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:FIA_F1_Imola_2025_No._30_Lawson.jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Liam Lawson Formula 1 garage pit wall team",
+            "url": "/driver-images/current/liam-lawson/gallery-2.jpg",
+            "commonsTitle": "File:FIA F1 Imola 2025 No. 30 Lawson.jpg",
+            "slug": "liam-lawson",
+            "driverName": "Liam Lawson",
+            "fileName": "gallery-2.jpg"
+          },
+          {
+            "license": "CC BY 4.0",
+            "role": "gallery-3",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "scope": "current",
+            "attribution": "Jen_ross83",
+            "order": 3,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:FIA_F1_Imola_2025_No._30_Lawson_(2).jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Liam Lawson F1 paddock press conference",
+            "url": "/driver-images/current/liam-lawson/gallery-3.jpg",
+            "commonsTitle": "File:FIA F1 Imola 2025 No. 30 Lawson (2).jpg",
+            "slug": "liam-lawson",
+            "driverName": "Liam Lawson",
+            "fileName": "gallery-3.jpg"
+          },
+          {
+            "license": "CC BY 4.0",
+            "role": "gallery-4",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "scope": "current",
+            "attribution": "Jen_ross83",
+            "order": 4,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:FIA_F1_Imola_2025_No._30_Lawson_(3).jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Liam Lawson Formula 1 simulator training",
+            "url": "/driver-images/current/liam-lawson/gallery-4.jpg",
+            "commonsTitle": "File:FIA F1 Imola 2025 No. 30 Lawson (3).jpg",
+            "slug": "liam-lawson",
+            "driverName": "Liam Lawson",
+            "fileName": "gallery-4.jpg"
+          },
+          {
+            "license": "CC BY-SA 4.0",
+            "role": "gallery-5",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "scope": "current",
+            "attribution": "Lukas Raich",
+            "order": 5,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._30_Lawson_(2).jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Liam Lawson F1 car number #30 studio",
+            "url": "/driver-images/current/liam-lawson/gallery-5.jpg",
+            "commonsTitle": "File:FIA F1 Austria 2026 Nr. 30 Lawson (2).jpg",
+            "slug": "liam-lawson",
+            "driverName": "Liam Lawson",
+            "fileName": "gallery-5.jpg"
+          }
+        ],
+        "profileImage": {
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "fileName": "profile.jpg",
+          "mimeType": "image/jpeg",
+          "attribution": "@HondaRacingUS via Youtube",
+          "order": 0,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liam_Lawson_Honda_US_2025.jpg",
+          "role": "profile",
+          "caption": "Liam Lawson Racing Bulls / Red Bull Formula 1 portrait",
+          "url": "/driver-images/current/liam-lawson/profile.jpg",
+          "commonsTitle": "File:Liam Lawson Honda US 2025.jpg",
+          "slug": "liam-lawson",
+          "driverName": "Liam Lawson",
+          "scope": "current"
+        },
+        "driverName": "Liam Lawson",
+        "scope": "current"
+      }
+    }
+  ],
+  "note": "Only driver_media documents are included. drivers, imageurl, stats and ELO were not read or modified."
+}

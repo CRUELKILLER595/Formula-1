@@ -1,0 +1,7 @@
+Version 3 fixes the apply-time path bug seen in the user's first --apply attempt.
+
+The failing Path.relative_to(BACKEND_DIR) calls assumed image files were inside backend/. They are actually under frontend/public/. The script now writes valid backend-relative paths using os.path.relpath(), e.g. ../frontend/public/driver-images/current/lando-norris/profile.jpg.
+
+It also adds bounded, Retry-After-aware retries for Wikimedia image downloads and stops further CDN download attempts after persistent rate limiting, while retaining original files for any skipped slots.
+
+The previous failed apply attempt stopped before backup creation or any local/CSV/Firestore writes. The new script is tested in a separate cloned project tree with mocked Commons responses.

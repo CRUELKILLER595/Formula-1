@@ -1,0 +1,19 @@
+TrackSide Driver Image Repair Pack v4
+
+Fixes:
+- Fixed Firestore client scope. firestore_updates_from_plan now receives the Firestore client explicitly instead of referring to an undefined module-global `db`.
+- The Firestore update preparation path was tested with a mock Firestore client; a gallery-slot removal prepared the expected document mutation while preserving unrelated gallery slots.
+- Python syntax compilation passed.
+
+Important note about the failed v3 apply attempt:
+- The traceback occurred while preparing Firestore document updates, before the commit/write block.
+- No replacement image bytes were written to the public image library.
+- No profile/gallery swaps were written to disk.
+- No CSV files were saved.
+- No Firestore batch was committed.
+- v3 did create a timestamped backup directory and copy pre-repair files into it before reaching the NameError. That backup is harmless and contains the originals from before this attempt.
+
+Retry:
+- Extract v4 into the repository root, then copy the updated script and replacement plan as described in README_DRIVER_IMAGE_REPAIR.md.
+- Re-run with --apply --delay 2.0.
+- Wikimedia rate limits can still cause individual candidates to be skipped; the script retains original files and applies only downloaded/verified replacements while continuing with swaps and gallery removals.

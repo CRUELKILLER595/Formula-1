@@ -1,0 +1,31 @@
+TRACKSIDE APP ROUTE PATCH — SEPARATE CURRENT / LEGACY PAGES
+
+1) Update your react-router-dom import to include Navigate if it is not already present:
+
+import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
+
+2) Add these imports with your other page imports:
+
+import Drivers from './pages/Drivers';
+import CurrentDrivers from './pages/CurrentDrivers';
+import LegacyDrivers from './pages/LegacyDrivers';
+import CurrentDriver from './pages/CurrentDriver';
+import LegacyDriver from './pages/LegacyDriver';
+import DriverRouteRedirect from './pages/DriverRouteRedirect';
+
+3) Replace the existing driver routes with these routes, keeping them inside your existing <Routes>:
+
+<Route path="/drivers" element={<Drivers />} />
+<Route path="/drivers/current" element={<CurrentDrivers />} />
+<Route path="/drivers/legacy" element={<LegacyDrivers />} />
+<Route path="/drivers/current/:id" element={<CurrentDriver />} />
+<Route path="/drivers/legacy/:id" element={<LegacyDriver />} />
+
+{/* Backward compatibility for old URLs such as /drivers/ANT and /drivers/legacy-ayrton-senna. */}
+<Route path="/drivers/:id" element={<DriverRouteRedirect />} />
+
+4) Remove old imports for the monolithic Driver page if they are no longer used:
+
+import Driver from './pages/Driver';
+
+Do not remove or replace unrelated routes, the global navbar, route guards, providers, or layout components. Keep the navbar's existing href/to="/drivers"; it now lands on Current Drivers through the redirect component.

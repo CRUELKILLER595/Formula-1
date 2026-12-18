@@ -1,0 +1,36 @@
+/* Current directory only: preserve the complete Firestore imageurl portrait. */
+.current-drivers-page .driver-directory-card-visual {
+    aspect-ratio: 3 / 4;
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(circle at 50% 28%, rgba(255,255,255,.055), transparent 56%),
+        linear-gradient(145deg, #172330, #080d13);
+}
+
+.current-drivers-page .driver-directory-card-visual > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center center;
+    transform: none !important;
+    transition: none !important;
+}
+
+.current-drivers-page .driver-directory-card:hover .driver-directory-card-visual > img {
+    transform: none !important;
+}
+
+@media (max-width: 760px) {
+    .current-drivers-page .driver-directory-card-visual {
+        aspect-ratio: 3 / 4;
+        padding: 8px;
+    }
+}

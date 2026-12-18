@@ -1,0 +1,20 @@
+{
+  "name": "TrackSide Separate Current and Legacy Driver Pages",
+  "version": "2.0.0",
+  "target": "C:/F1",
+  "type": "frontend_overlay",
+  "routes": {
+    "/drivers": "redirect:/drivers/current",
+    "/drivers/current": "CurrentDrivers.jsx",
+    "/drivers/legacy": "LegacyDrivers.jsx",
+    "/drivers/current/:id": "CurrentDriver.jsx",
+    "/drivers/legacy/:id": "LegacyDriver.jsx",
+    "/drivers/:id": "DriverRouteRedirect.jsx"
+  },
+  "current_image_source": "Firestore drivers.imageurl; driver_media.profileImage.url is fallback only",
+  "current_gallery_source": "Firestore driver_media.galleryImages",
+  "legacy_image_source": "Firestore driver_media with Wikimedia Commons fallback",
+  "legacy_statistics_source": "Existing legacyDriverStats service",
+  "backend_changes": false,
+  "firestore_writes": false
+}

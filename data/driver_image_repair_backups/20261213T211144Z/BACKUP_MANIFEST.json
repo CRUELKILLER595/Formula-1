@@ -1,0 +1,122 @@
+[
+  {
+    "path": "data/driver_image_download_report.csv",
+    "backup": "data/driver_image_download_report.csv"
+  },
+  {
+    "path": "data/driver_media_upload_manifest.csv",
+    "backup": "data/driver_media_upload_manifest.csv"
+  },
+  {
+    "path": "frontend/public/driver-images/current/arvid-lindblad/gallery-3.jpg",
+    "backup": "frontend/public/driver-images/current/arvid-lindblad/gallery-3.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/arvid-lindblad/profile.jpg",
+    "backup": "frontend/public/driver-images/current/arvid-lindblad/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/carlos-sainz-jr/profile.jpg",
+    "backup": "frontend/public/driver-images/current/carlos-sainz-jr/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/charles-leclerc/gallery-5.jpg",
+    "backup": "frontend/public/driver-images/current/charles-leclerc/gallery-5.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/charles-leclerc/profile.jpg",
+    "backup": "frontend/public/driver-images/current/charles-leclerc/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/esteban-ocon/gallery-1.jpg",
+    "backup": "frontend/public/driver-images/current/esteban-ocon/gallery-1.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/esteban-ocon/profile.jpg",
+    "backup": "frontend/public/driver-images/current/esteban-ocon/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/franco-colapinto/gallery-1.jpg",
+    "backup": "frontend/public/driver-images/current/franco-colapinto/gallery-1.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/franco-colapinto/profile.jpg",
+    "backup": "frontend/public/driver-images/current/franco-colapinto/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/isack-hadjar/gallery-1.png",
+    "backup": "frontend/public/driver-images/current/isack-hadjar/gallery-1.png"
+  },
+  {
+    "path": "frontend/public/driver-images/current/isack-hadjar/profile.jpg",
+    "backup": "frontend/public/driver-images/current/isack-hadjar/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/lance-stroll/gallery-4.jpg",
+    "backup": "frontend/public/driver-images/current/lance-stroll/gallery-4.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/lance-stroll/profile.jpg",
+    "backup": "frontend/public/driver-images/current/lance-stroll/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/lando-norris/gallery-1.jpg",
+    "backup": "frontend/public/driver-images/current/lando-norris/gallery-1.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/lando-norris/profile.jpg",
+    "backup": "frontend/public/driver-images/current/lando-norris/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/nico-hulkenberg/gallery-1.jpg",
+    "backup": "frontend/public/driver-images/current/nico-hulkenberg/gallery-1.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/nico-hulkenberg/profile.jpg",
+    "backup": "frontend/public/driver-images/current/nico-hulkenberg/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/oscar-piastri/gallery-1.jpg",
+    "backup": "frontend/public/driver-images/current/oscar-piastri/gallery-1.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/oscar-piastri/profile.jpg",
+    "backup": "frontend/public/driver-images/current/oscar-piastri/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/pierre-gasly/gallery-3.jpg",
+    "backup": "frontend/public/driver-images/current/pierre-gasly/gallery-3.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/pierre-gasly/profile.jpg",
+    "backup": "frontend/public/driver-images/current/pierre-gasly/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/yuki-tsunoda/profile.jpg",
+    "backup": "frontend/public/driver-images/current/yuki-tsunoda/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/juan-manuel-fangio/gallery-3.jpg",
+    "backup": "frontend/public/driver-images/legacy/juan-manuel-fangio/gallery-3.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/juan-manuel-fangio/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/juan-manuel-fangio/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/michael-schumacher/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/michael-schumacher/profile.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/stirling-moss/gallery-4.jpg",
+    "backup": "frontend/public/driver-images/legacy/stirling-moss/gallery-4.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/legacy/stirling-moss/profile.jpg",
+    "backup": "frontend/public/driver-images/legacy/stirling-moss/profile.jpg"
+  },
+  {
+    "path": "reports/driver_image_audit.csv",
+    "backup": "reports/driver_image_audit.csv"
+  }
+]

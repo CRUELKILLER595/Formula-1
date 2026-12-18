@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "driverName": "Isack Hadjar",
+  "driverSlug": "isack-hadjar",
+  "scope": "current",
+  "documentId": "current-isack-hadjar",
+  "images": [
+    {
+      "order": 1,
+      "role": "gallery-1",
+      "fileName": "gallery-1.png",
+      "mimeType": "image/png",
+      "commonsTitle": "File:Isack Hadjar 2025.png",
+      "caption": "Isack Hadjar during an interview on the Zack en Roue Libre podcast (December 2025).",
+      "attribution": "ZACK",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isack_Hadjar_2025.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Isack_Hadjar_2025.png",
+      "expectedContentType": "image/png"
+    },
+    {
+      "order": 2,
+      "role": "gallery-2",
+      "fileName": "gallery-2.jpg",
+      "mimeType": "image/jpeg",
+      "commonsTitle": "File:2024-07-28 051 Spa, Formel 2 Hauptrennen; Isack Hadjar (53891284549).jpg",
+      "caption": "Isack Hadjar competing in the 2024 Formula 2 feature race at Spa-Francorchamps.",
+      "attribution": "Joachim_Hofmann",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-07-28_051_Spa,_Formel_2_Hauptrennen;_Isack_Hadjar_(53891284549).jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/2024-07-28_051_Spa%2C_Formel_2_Hauptrennen%3B_Isack_Hadjar_%2853891284549%29.jpg",
+      "expectedContentType": "image/jpeg"
+    },
+    {
+      "order": 3,
+      "role": "gallery-3",
+      "fileName": "gallery-3.jpg",
+      "mimeType": "image/jpeg",
+      "commonsTitle": "File:2025 ImolaGP Isack Hadjar.jpg",
+      "caption": "Isack Hadjar driving the Racing Bulls VCARB 02 during the 2025 Emilia-Romagna Grand Prix weekend at Imola.",
+      "attribution": "Buczkowiak94",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_ImolaGP_Isack_Hadjar.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/2025_ImolaGP_Isack_Hadjar.jpg",
+      "expectedContentType": "image/jpeg"
+    },
+    {
+      "order": 4,
+      "role": "gallery-4",
+      "fileName": "gallery-4.jpg",
+      "mimeType": "image/jpeg",
+      "commonsTitle": "File:2025 Japan GP - Racing Bulls - Isack Hadjar - FP2.jpg",
+      "caption": "Isack Hadjar driving for Racing Bulls during Free Practice 2 at the 2025 Japanese Grand Prix.",
+      "attribution": "Liauzh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Japan_GP_-_Racing_Bulls_-_Isack_Hadjar_-_FP2.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/2025_Japan_GP_-_Racing_Bulls_-_Isack_Hadjar_-_FP2.jpg",
+      "expectedContentType": "image/jpeg"
+    },
+    {
+      "order": 5,
+      "role": "gallery-5",
+      "fileName": "gallery-5.jpg",
+      "mimeType": "image/jpeg",
+      "commonsTitle": "File:2026 Bahrain GP - Red Bull - Isack Hadjar - Race.jpg",
+      "caption": "Isack Hadjar driving the Red Bull RB22 during the 2026 Bahrain Grand Prix race.",
+      "attribution": "Liauzh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Bahrain_GP_-_Red_Bull_-_Isack_Hadjar_-_Race.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/2026_Bahrain_GP_-_Red_Bull_-_Isack_Hadjar_-_Race.jpg",
+      "expectedContentType": "image/jpeg"
+    }
+  ]
+}

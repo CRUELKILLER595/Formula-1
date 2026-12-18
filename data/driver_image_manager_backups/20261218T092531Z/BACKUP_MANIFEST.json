@@ -1,0 +1,26 @@
+[
+  {
+    "path": "data/driver_image_download_report.csv",
+    "backup": "data/driver_image_download_report.csv"
+  },
+  {
+    "path": "data/driver_media_upload_manifest.csv",
+    "backup": "data/driver_media_upload_manifest.csv"
+  },
+  {
+    "path": "frontend/public/driver-images/current/liam-lawson/gallery-1.jpg",
+    "backup": "frontend/public/driver-images/current/liam-lawson/gallery-1.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/liam-lawson/gallery-2.jpg",
+    "backup": "frontend/public/driver-images/current/liam-lawson/gallery-2.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/liam-lawson/gallery-3.jpg",
+    "backup": "frontend/public/driver-images/current/liam-lawson/gallery-3.jpg"
+  },
+  {
+    "path": "frontend/public/driver-images/current/liam-lawson/gallery-5.jpg",
+    "backup": "frontend/public/driver-images/current/liam-lawson/gallery-5.jpg"
+  }
+]

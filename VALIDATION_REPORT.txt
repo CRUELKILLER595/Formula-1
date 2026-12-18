@@ -1,0 +1,18 @@
+TrackSide Driver Image Audit + Repair Pack — v3 validation
+
+Changes in v3:
+- Fixed manifest path conversion for frontend/public assets. Paths are now stored relative to backend/ as ../frontend/public/driver-images/..., avoiding Path.relative_to() failure between sibling folders.
+- Added bounded retry/backoff for Wikimedia image-host HTTP 429 and transient 5xx responses, honoring Retry-After where provided.
+- After the image host remains rate-limited, remaining candidate downloads are skipped for that run instead of repeatedly hitting the host; image metadata validation continues, and original images are retained for skipped slots.
+- Local backup, image replacement, CSV update, and Firestore batch writes remain after path validation and backup staging.
+
+Validation performed:
+- Python bytecode compilation passed.
+- Mocked dry-run test passed.
+- Mocked apply integration test with a cloned project tree passed, including 10 profile/gallery swaps and relative manifest-path updates.
+- Mocked image-host retry test passed (429 -> success; persistent 429 -> safe skip exception).
+- No files in the user's live project or Firestore were modified during these tests.
+
+Important:
+- The user's previous apply invocation raised ValueError while computing a manifest path before the script reached backup creation or any local/CSV/Firestore write. Therefore that failed run did not commit replacements, swaps, or gallery removals.
+- Real Wikimedia downloads remain subject to rate limiting. If the CDN continues returning 429 after retries, those specific slots will be skipped and originals retained.

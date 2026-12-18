@@ -1,0 +1,29 @@
+/* Current profile gallery only: show each source image without CSS cropping. */
+.current-driver-profile-page .current-driver-media-section .driver-stored-gallery-card > a {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    padding: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,.045), transparent 62%),
+        #070c13;
+}
+
+.current-driver-profile-page .current-driver-media-section .driver-stored-gallery-card > a > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center center;
+}
+
+/* Avoid any inherited image zoom that could crop the displayed source. */
+.current-driver-profile-page .current-driver-media-section .driver-stored-gallery-card:hover img {
+    transform: none !important;
+}

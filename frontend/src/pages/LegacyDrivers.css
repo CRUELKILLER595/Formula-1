@@ -1,0 +1,7 @@
+@import './DriverDirectoryShared.css';
+
+.legacy-drivers-page { --drivers-accent: #c5a56a; }
+.legacy-drivers-page .drivers-section-heading .eyebrow { color: #c5a56a; }
+.legacy-drivers-page .driver-directory-card.is-legacy { --profile-accent: #c5a56a; }
+.legacy-drivers-page .driver-directory-tag { border-color: rgba(197,165,106,.5); color: #f1dbb1; }
+.legacy-drivers-page .driver-directory-arrow { color: #c5a56a; }

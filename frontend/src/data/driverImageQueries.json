@@ -1,0 +1,775 @@
+{
+  "note": "The sandboxed Python environment has no outbound internet access, so live binary image files could not be downloaded directly into the zip archive. This package provides a complete structured manifest, curated search queries, and folder structure for all 24 active/2026-era drivers and 24 legacy F1 drivers.",
+  "current_24_drivers": [
+    {
+      "folder": "current_24_drivers/01_Kimi_Antonelli",
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "number": "#12",
+      "notes": "2026 F1 World Champion",
+      "search_queries": {
+        "profile_picture_reference": "Kimi Antonelli Mercedes Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Kimi Antonelli F1 helmet livery design",
+          "Kimi Antonelli Formula 1 garage pit wall team",
+          "Kimi Antonelli F1 paddock press conference",
+          "Kimi Antonelli Formula 1 simulator training",
+          "Kimi Antonelli F1 car number #12 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/02_Max_Verstappen",
+      "name": "Max Verstappen",
+      "team": "Oracle Red Bull Racing",
+      "number": "#3",
+      "notes": "4x World Champion",
+      "search_queries": {
+        "profile_picture_reference": "Max Verstappen Oracle Red Bull Racing Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Max Verstappen F1 helmet livery design",
+          "Max Verstappen Formula 1 garage pit wall team",
+          "Max Verstappen F1 paddock press conference",
+          "Max Verstappen Formula 1 simulator training",
+          "Max Verstappen F1 car number #3 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/03_George_Russell",
+      "name": "George Russell",
+      "team": "Mercedes",
+      "number": "#63",
+      "notes": "Race winner & podium contender",
+      "search_queries": {
+        "profile_picture_reference": "George Russell Mercedes Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "George Russell F1 helmet livery design",
+          "George Russell Formula 1 garage pit wall team",
+          "George Russell F1 paddock press conference",
+          "George Russell Formula 1 simulator training",
+          "George Russell F1 car number #63 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/04_Lando_Norris",
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "number": "#1",
+      "notes": "2025 F1 World Champion",
+      "search_queries": {
+        "profile_picture_reference": "Lando Norris McLaren Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Lando Norris F1 helmet livery design",
+          "Lando Norris Formula 1 garage pit wall team",
+          "Lando Norris F1 paddock press conference",
+          "Lando Norris Formula 1 simulator training",
+          "Lando Norris F1 car number #1 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/05_Lewis_Hamilton",
+      "name": "Lewis Hamilton",
+      "team": "Scuderia Ferrari",
+      "number": "#44",
+      "notes": "7x World Champion",
+      "search_queries": {
+        "profile_picture_reference": "Lewis Hamilton Scuderia Ferrari Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Lewis Hamilton F1 helmet livery design",
+          "Lewis Hamilton Formula 1 garage pit wall team",
+          "Lewis Hamilton F1 paddock press conference",
+          "Lewis Hamilton Formula 1 simulator training",
+          "Lewis Hamilton F1 car number #44 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/06_Charles_Leclerc",
+      "name": "Charles Leclerc",
+      "team": "Scuderia Ferrari",
+      "number": "#16",
+      "notes": "Multi-time GP winner",
+      "search_queries": {
+        "profile_picture_reference": "Charles Leclerc Scuderia Ferrari Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Charles Leclerc F1 helmet livery design",
+          "Charles Leclerc Formula 1 garage pit wall team",
+          "Charles Leclerc F1 paddock press conference",
+          "Charles Leclerc Formula 1 simulator training",
+          "Charles Leclerc F1 car number #16 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/07_Oscar_Piastri",
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "number": "#81",
+      "notes": "Multi-time GP winner",
+      "search_queries": {
+        "profile_picture_reference": "Oscar Piastri McLaren Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Oscar Piastri F1 helmet livery design",
+          "Oscar Piastri Formula 1 garage pit wall team",
+          "Oscar Piastri F1 paddock press conference",
+          "Oscar Piastri Formula 1 simulator training",
+          "Oscar Piastri F1 car number #81 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/08_Isack_Hadjar",
+      "name": "Isack Hadjar",
+      "team": "Oracle Red Bull Racing",
+      "number": "#6",
+      "notes": "Promoted to Red Bull in 2026",
+      "search_queries": {
+        "profile_picture_reference": "Isack Hadjar Oracle Red Bull Racing Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Isack Hadjar F1 helmet livery design",
+          "Isack Hadjar Formula 1 garage pit wall team",
+          "Isack Hadjar F1 paddock press conference",
+          "Isack Hadjar Formula 1 simulator training",
+          "Isack Hadjar F1 car number #6 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/09_Liam_Lawson",
+      "name": "Liam Lawson",
+      "team": "Racing Bulls / Red Bull",
+      "number": "#30",
+      "notes": "2026 grid driver",
+      "search_queries": {
+        "profile_picture_reference": "Liam Lawson Racing Bulls / Red Bull Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Liam Lawson F1 helmet livery design",
+          "Liam Lawson Formula 1 garage pit wall team",
+          "Liam Lawson F1 paddock press conference",
+          "Liam Lawson Formula 1 simulator training",
+          "Liam Lawson F1 car number #30 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/10_Pierre_Gasly",
+      "name": "Pierre Gasly",
+      "team": "BWT Alpine",
+      "number": "#10",
+      "notes": "Race winner & Alpine lead",
+      "search_queries": {
+        "profile_picture_reference": "Pierre Gasly BWT Alpine Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Pierre Gasly F1 helmet livery design",
+          "Pierre Gasly Formula 1 garage pit wall team",
+          "Pierre Gasly F1 paddock press conference",
+          "Pierre Gasly Formula 1 simulator training",
+          "Pierre Gasly F1 car number #10 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/11_Arvid_Lindblad",
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "number": "#41",
+      "notes": "2026 full-time rookie",
+      "search_queries": {
+        "profile_picture_reference": "Arvid Lindblad Racing Bulls Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Arvid Lindblad F1 helmet livery design",
+          "Arvid Lindblad Formula 1 garage pit wall team",
+          "Arvid Lindblad F1 paddock press conference",
+          "Arvid Lindblad Formula 1 simulator training",
+          "Arvid Lindblad F1 car number #41 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/12_Franco_Colapinto",
+      "name": "Franco Colapinto",
+      "team": "BWT Alpine",
+      "number": "#43",
+      "notes": "2026 full-time Alpine driver",
+      "search_queries": {
+        "profile_picture_reference": "Franco Colapinto BWT Alpine Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Franco Colapinto F1 helmet livery design",
+          "Franco Colapinto Formula 1 garage pit wall team",
+          "Franco Colapinto F1 paddock press conference",
+          "Franco Colapinto Formula 1 simulator training",
+          "Franco Colapinto F1 car number #43 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/13_Oliver_Bearman",
+      "name": "Oliver Bearman",
+      "team": "TGR Haas",
+      "number": "#87",
+      "notes": "2026 full-time Haas driver",
+      "search_queries": {
+        "profile_picture_reference": "Oliver Bearman TGR Haas Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Oliver Bearman F1 helmet livery design",
+          "Oliver Bearman Formula 1 garage pit wall team",
+          "Oliver Bearman F1 paddock press conference",
+          "Oliver Bearman Formula 1 simulator training",
+          "Oliver Bearman F1 car number #87 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/14_Gabriel_Bortoleto",
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "number": "#5",
+      "notes": "2026 Audi driver",
+      "search_queries": {
+        "profile_picture_reference": "Gabriel Bortoleto Audi Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Gabriel Bortoleto F1 helmet livery design",
+          "Gabriel Bortoleto Formula 1 garage pit wall team",
+          "Gabriel Bortoleto F1 paddock press conference",
+          "Gabriel Bortoleto Formula 1 simulator training",
+          "Gabriel Bortoleto F1 car number #5 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/15_Nico_Hulkenberg",
+      "name": "Nico Hulkenberg",
+      "team": "Audi",
+      "number": "#27",
+      "notes": "2026 Audi driver",
+      "search_queries": {
+        "profile_picture_reference": "Nico Hulkenberg Audi Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Nico Hulkenberg F1 helmet livery design",
+          "Nico Hulkenberg Formula 1 garage pit wall team",
+          "Nico Hulkenberg F1 paddock press conference",
+          "Nico Hulkenberg Formula 1 simulator training",
+          "Nico Hulkenberg F1 car number #27 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/16_Carlos_Sainz_Jr",
+      "name": "Carlos Sainz Jr",
+      "team": "Atlassian Williams",
+      "number": "#55",
+      "notes": "Multi-time GP winner at Williams",
+      "search_queries": {
+        "profile_picture_reference": "Carlos Sainz Jr Atlassian Williams Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Carlos Sainz Jr F1 helmet livery design",
+          "Carlos Sainz Jr Formula 1 garage pit wall team",
+          "Carlos Sainz Jr F1 paddock press conference",
+          "Carlos Sainz Jr Formula 1 simulator training",
+          "Carlos Sainz Jr F1 car number #55 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/17_Esteban_Ocon",
+      "name": "Esteban Ocon",
+      "team": "TGR Haas",
+      "number": "#31",
+      "notes": "Race winner & 2026 grid driver",
+      "search_queries": {
+        "profile_picture_reference": "Esteban Ocon TGR Haas Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Esteban Ocon F1 helmet livery design",
+          "Esteban Ocon Formula 1 garage pit wall team",
+          "Esteban Ocon F1 paddock press conference",
+          "Esteban Ocon Formula 1 simulator training",
+          "Esteban Ocon F1 car number #31 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/18_Fernando_Alonso",
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "number": "#14",
+      "notes": "2x World Champion",
+      "search_queries": {
+        "profile_picture_reference": "Fernando Alonso Aston Martin Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Fernando Alonso F1 helmet livery design",
+          "Fernando Alonso Formula 1 garage pit wall team",
+          "Fernando Alonso F1 paddock press conference",
+          "Fernando Alonso Formula 1 simulator training",
+          "Fernando Alonso F1 car number #14 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/19_Alexander_Albon",
+      "name": "Alexander Albon",
+      "team": "Atlassian Williams",
+      "number": "#23",
+      "notes": "2026 Williams driver",
+      "search_queries": {
+        "profile_picture_reference": "Alexander Albon Atlassian Williams Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Alexander Albon F1 helmet livery design",
+          "Alexander Albon Formula 1 garage pit wall team",
+          "Alexander Albon F1 paddock press conference",
+          "Alexander Albon Formula 1 simulator training",
+          "Alexander Albon F1 car number #23 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/20_Yuki_Tsunoda",
+      "name": "Yuki Tsunoda",
+      "team": "Racing Bulls / Red Bull",
+      "number": "#22",
+      "notes": "2026 grid / reserve driver",
+      "search_queries": {
+        "profile_picture_reference": "Yuki Tsunoda Racing Bulls / Red Bull Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Yuki Tsunoda F1 helmet livery design",
+          "Yuki Tsunoda Formula 1 garage pit wall team",
+          "Yuki Tsunoda F1 paddock press conference",
+          "Yuki Tsunoda Formula 1 simulator training",
+          "Yuki Tsunoda F1 car number #22 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/21_Ryo_Hirakawa",
+      "name": "Ryo Hirakawa",
+      "team": "TGR Haas",
+      "number": "#50",
+      "notes": "2026 Haas race/reserve driver",
+      "search_queries": {
+        "profile_picture_reference": "Ryo Hirakawa TGR Haas Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Ryo Hirakawa F1 helmet livery design",
+          "Ryo Hirakawa Formula 1 garage pit wall team",
+          "Ryo Hirakawa F1 paddock press conference",
+          "Ryo Hirakawa Formula 1 simulator training",
+          "Ryo Hirakawa F1 car number #50 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/22_Lance_Stroll",
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "number": "#18",
+      "notes": "2026 Aston Martin driver",
+      "search_queries": {
+        "profile_picture_reference": "Lance Stroll Aston Martin Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Lance Stroll F1 helmet livery design",
+          "Lance Stroll Formula 1 garage pit wall team",
+          "Lance Stroll F1 paddock press conference",
+          "Lance Stroll Formula 1 simulator training",
+          "Lance Stroll F1 car number #18 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/23_Valtteri_Bottas",
+      "name": "Valtteri Bottas",
+      "team": "Cadillac Formula 1 Team",
+      "number": "#77",
+      "notes": "10x GP winner, 2026 Cadillac driver",
+      "search_queries": {
+        "profile_picture_reference": "Valtteri Bottas Cadillac Formula 1 Team Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Valtteri Bottas F1 helmet livery design",
+          "Valtteri Bottas Formula 1 garage pit wall team",
+          "Valtteri Bottas F1 paddock press conference",
+          "Valtteri Bottas Formula 1 simulator training",
+          "Valtteri Bottas F1 car number #77 studio"
+        ]
+      }
+    },
+    {
+      "folder": "current_24_drivers/24_Sergio_Perez",
+      "name": "Sergio Perez",
+      "team": "Cadillac Formula 1 Team",
+      "number": "#11",
+      "notes": "6x GP winner, 2026 Cadillac driver",
+      "search_queries": {
+        "profile_picture_reference": "Sergio Perez Cadillac Formula 1 Team Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Sergio Perez F1 helmet livery design",
+          "Sergio Perez Formula 1 garage pit wall team",
+          "Sergio Perez F1 paddock press conference",
+          "Sergio Perez Formula 1 simulator training",
+          "Sergio Perez F1 car number #11 studio"
+        ]
+      }
+    }
+  ],
+  "legacy_24_drivers": [
+    {
+      "folder": "legacy_24_drivers/01_Ayrton_Senna",
+      "name": "Ayrton Senna",
+      "notes": "3x World Champion (1988, 1990, 1991)",
+      "search_queries": {
+        "profile_picture": "Ayrton Senna Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Ayrton Senna F1 classic helmet",
+          "Ayrton Senna Formula 1 pit lane garage",
+          "Ayrton Senna F1 paddock portrait",
+          "Ayrton Senna Formula 1 career tribute",
+          "Ayrton Senna F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/02_Michael_Schumacher",
+      "name": "Michael Schumacher",
+      "notes": "7x World Champion (1994, 1995, 2000-2004)",
+      "search_queries": {
+        "profile_picture": "Michael Schumacher Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Michael Schumacher F1 classic helmet",
+          "Michael Schumacher Formula 1 pit lane garage",
+          "Michael Schumacher F1 paddock portrait",
+          "Michael Schumacher Formula 1 career tribute",
+          "Michael Schumacher F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/03_Alain_Prost",
+      "name": "Alain Prost",
+      "notes": "4x World Champion (1985, 1986, 1989, 1993)",
+      "search_queries": {
+        "profile_picture": "Alain Prost Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Alain Prost F1 classic helmet",
+          "Alain Prost Formula 1 pit lane garage",
+          "Alain Prost F1 paddock portrait",
+          "Alain Prost Formula 1 career tribute",
+          "Alain Prost F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/04_Niki_Lauda",
+      "name": "Niki Lauda",
+      "notes": "3x World Champion (1975, 1977, 1984)",
+      "search_queries": {
+        "profile_picture": "Niki Lauda Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Niki Lauda F1 classic helmet",
+          "Niki Lauda Formula 1 pit lane garage",
+          "Niki Lauda F1 paddock portrait",
+          "Niki Lauda Formula 1 career tribute",
+          "Niki Lauda F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/05_Juan_Manuel_Fangio",
+      "name": "Juan Manuel Fangio",
+      "notes": "5x World Champion (1951, 1954-1957)",
+      "search_queries": {
+        "profile_picture": "Juan Manuel Fangio Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Juan Manuel Fangio F1 classic helmet",
+          "Juan Manuel Fangio Formula 1 pit lane garage",
+          "Juan Manuel Fangio F1 paddock portrait",
+          "Juan Manuel Fangio Formula 1 career tribute",
+          "Juan Manuel Fangio F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/06_Jim_Clark",
+      "name": "Jim Clark",
+      "notes": "2x World Champion (1963, 1965)",
+      "search_queries": {
+        "profile_picture": "Jim Clark Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Jim Clark F1 classic helmet",
+          "Jim Clark Formula 1 pit lane garage",
+          "Jim Clark F1 paddock portrait",
+          "Jim Clark Formula 1 career tribute",
+          "Jim Clark F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/07_Jackie_Stewart",
+      "name": "Jackie Stewart",
+      "notes": "3x World Champion (1969, 1971, 1973)",
+      "search_queries": {
+        "profile_picture": "Jackie Stewart Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Jackie Stewart F1 classic helmet",
+          "Jackie Stewart Formula 1 pit lane garage",
+          "Jackie Stewart F1 paddock portrait",
+          "Jackie Stewart Formula 1 career tribute",
+          "Jackie Stewart F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/08_Sebastian_Vettel",
+      "name": "Sebastian Vettel",
+      "notes": "4x World Champion (2010-2013)",
+      "search_queries": {
+        "profile_picture": "Sebastian Vettel Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Sebastian Vettel F1 classic helmet",
+          "Sebastian Vettel Formula 1 pit lane garage",
+          "Sebastian Vettel F1 paddock portrait",
+          "Sebastian Vettel Formula 1 career tribute",
+          "Sebastian Vettel F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/09_Kimi_Raikkonen",
+      "name": "Kimi Raikkonen",
+      "notes": "2007 World Champion",
+      "search_queries": {
+        "profile_picture": "Kimi Raikkonen Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Kimi Raikkonen F1 classic helmet",
+          "Kimi Raikkonen Formula 1 pit lane garage",
+          "Kimi Raikkonen F1 paddock portrait",
+          "Kimi Raikkonen Formula 1 career tribute",
+          "Kimi Raikkonen F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/10_Nelson_Piquet",
+      "name": "Nelson Piquet",
+      "notes": "3x World Champion (1981, 1983, 1987)",
+      "search_queries": {
+        "profile_picture": "Nelson Piquet Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Nelson Piquet F1 classic helmet",
+          "Nelson Piquet Formula 1 pit lane garage",
+          "Nelson Piquet F1 paddock portrait",
+          "Nelson Piquet Formula 1 career tribute",
+          "Nelson Piquet F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/11_Nigel_Mansell",
+      "name": "Nigel Mansell",
+      "notes": "1992 World Champion",
+      "search_queries": {
+        "profile_picture": "Nigel Mansell Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Nigel Mansell F1 classic helmet",
+          "Nigel Mansell Formula 1 pit lane garage",
+          "Nigel Mansell F1 paddock portrait",
+          "Nigel Mansell Formula 1 career tribute",
+          "Nigel Mansell F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/12_Mika_Hakkinen",
+      "name": "Mika Hakkinen",
+      "notes": "2x World Champion (1998, 1999)",
+      "search_queries": {
+        "profile_picture": "Mika Hakkinen Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Mika Hakkinen F1 classic helmet",
+          "Mika Hakkinen Formula 1 pit lane garage",
+          "Mika Hakkinen F1 paddock portrait",
+          "Mika Hakkinen Formula 1 career tribute",
+          "Mika Hakkinen F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/13_Gilles_Villeneuve",
+      "name": "Gilles Villeneuve",
+      "notes": "Iconic 6-time GP winner",
+      "search_queries": {
+        "profile_picture": "Gilles Villeneuve Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Gilles Villeneuve F1 classic helmet",
+          "Gilles Villeneuve Formula 1 pit lane garage",
+          "Gilles Villeneuve F1 paddock portrait",
+          "Gilles Villeneuve Formula 1 career tribute",
+          "Gilles Villeneuve F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/14_James_Hunt",
+      "name": "James Hunt",
+      "notes": "1976 World Champion",
+      "search_queries": {
+        "profile_picture": "James Hunt Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "James Hunt F1 classic helmet",
+          "James Hunt Formula 1 pit lane garage",
+          "James Hunt F1 paddock portrait",
+          "James Hunt Formula 1 career tribute",
+          "James Hunt F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/15_Emerson_Fittipaldi",
+      "name": "Emerson Fittipaldi",
+      "notes": "2x World Champion (1972, 1974)",
+      "search_queries": {
+        "profile_picture": "Emerson Fittipaldi Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Emerson Fittipaldi F1 classic helmet",
+          "Emerson Fittipaldi Formula 1 pit lane garage",
+          "Emerson Fittipaldi F1 paddock portrait",
+          "Emerson Fittipaldi Formula 1 career tribute",
+          "Emerson Fittipaldi F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/16_Jochen_Rindt",
+      "name": "Jochen Rindt",
+      "notes": "1970 Posthumous World Champion",
+      "search_queries": {
+        "profile_picture": "Jochen Rindt Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Jochen Rindt F1 classic helmet",
+          "Jochen Rindt Formula 1 pit lane garage",
+          "Jochen Rindt F1 paddock portrait",
+          "Jochen Rindt Formula 1 career tribute",
+          "Jochen Rindt F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/17_Graham_Hill",
+      "name": "Graham Hill",
+      "notes": "2x World Champion (1962, 1968)",
+      "search_queries": {
+        "profile_picture": "Graham Hill Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Graham Hill F1 classic helmet",
+          "Graham Hill Formula 1 pit lane garage",
+          "Graham Hill F1 paddock portrait",
+          "Graham Hill Formula 1 career tribute",
+          "Graham Hill F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/18_Mario_Andretti",
+      "name": "Mario Andretti",
+      "notes": "1978 World Champion",
+      "search_queries": {
+        "profile_picture": "Mario Andretti Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Mario Andretti F1 classic helmet",
+          "Mario Andretti Formula 1 pit lane garage",
+          "Mario Andretti F1 paddock portrait",
+          "Mario Andretti Formula 1 career tribute",
+          "Mario Andretti F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/19_Carlos_Reutemann",
+      "name": "Carlos Reutemann",
+      "notes": "12-time GP winner & championship runner-up",
+      "search_queries": {
+        "profile_picture": "Carlos Reutemann Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Carlos Reutemann F1 classic helmet",
+          "Carlos Reutemann Formula 1 pit lane garage",
+          "Carlos Reutemann F1 paddock portrait",
+          "Carlos Reutemann Formula 1 career tribute",
+          "Carlos Reutemann F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/20_Jules_Bianchi",
+      "name": "Jules Bianchi",
+      "notes": "Iconic Monaco points scorer",
+      "search_queries": {
+        "profile_picture": "Jules Bianchi Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Jules Bianchi F1 classic helmet",
+          "Jules Bianchi Formula 1 pit lane garage",
+          "Jules Bianchi F1 paddock portrait",
+          "Jules Bianchi Formula 1 career tribute",
+          "Jules Bianchi F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/21_Stirling_Moss",
+      "name": "Stirling Moss",
+      "notes": "16-time GP winner, 4x runner-up",
+      "search_queries": {
+        "profile_picture": "Stirling Moss Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Stirling Moss F1 classic helmet",
+          "Stirling Moss Formula 1 pit lane garage",
+          "Stirling Moss F1 paddock portrait",
+          "Stirling Moss Formula 1 career tribute",
+          "Stirling Moss F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/22_Damon_Hill",
+      "name": "Damon Hill",
+      "notes": "1996 World Champion",
+      "search_queries": {
+        "profile_picture": "Damon Hill Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Damon Hill F1 classic helmet",
+          "Damon Hill Formula 1 pit lane garage",
+          "Damon Hill F1 paddock portrait",
+          "Damon Hill Formula 1 career tribute",
+          "Damon Hill F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/23_Nico_Rosberg",
+      "name": "Nico Rosberg",
+      "notes": "2016 World Champion",
+      "search_queries": {
+        "profile_picture": "Nico Rosberg Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "Nico Rosberg F1 classic helmet",
+          "Nico Rosberg Formula 1 pit lane garage",
+          "Nico Rosberg F1 paddock portrait",
+          "Nico Rosberg Formula 1 career tribute",
+          "Nico Rosberg F1 championship era"
+        ]
+      }
+    },
+    {
+      "folder": "legacy_24_drivers/24_John_Surtees",
+      "name": "John Surtees",
+      "notes": "1964 World Champion (land & motorcycle champion)",
+      "search_queries": {
+        "profile_picture": "John Surtees Formula 1 portrait",
+        "non_profile_related_images_5": [
+          "John Surtees F1 classic helmet",
+          "John Surtees Formula 1 pit lane garage",
+          "John Surtees F1 paddock portrait",
+          "John Surtees Formula 1 career tribute",
+          "John Surtees F1 championship era"
+        ]
+      }
+    }
+  ]
+}

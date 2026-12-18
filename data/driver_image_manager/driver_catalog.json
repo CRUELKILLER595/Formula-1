@@ -1,0 +1,1184 @@
+{
+  "schema_version": 1,
+  "source_audit_zip": "trackside_driver_media_audit(1).zip",
+  "driver_count": 48,
+  "slots_per_driver": 6,
+  "drivers": [
+    {
+      "scope": "current",
+      "name": "Alexander Albon",
+      "slug": "alexander-albon",
+      "team_or_era": "Atlassian Williams",
+      "number": "#23",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Alexander Albon Formula One driver portrait",
+        "gallery-1": "Alexander Albon Formula One driver on track race weekend",
+        "gallery-2": "Alexander Albon Formula One driver helmet racing suit",
+        "gallery-3": "Alexander Albon Formula One driver podium interview press conference",
+        "gallery-4": "Alexander Albon Formula One driver paddock garage pit lane team",
+        "gallery-5": "Alexander Albon Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid",
+      "aliases": [
+        "Alex Albon"
+      ]
+    },
+    {
+      "scope": "current",
+      "name": "Arvid Lindblad",
+      "slug": "arvid-lindblad",
+      "team_or_era": "Racing Bulls",
+      "number": "#41",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Arvid Lindblad Formula One driver portrait",
+        "gallery-1": "Arvid Lindblad Formula One driver on track race weekend",
+        "gallery-2": "Arvid Lindblad Formula One driver helmet racing suit",
+        "gallery-3": "Arvid Lindblad Formula One driver podium interview press conference",
+        "gallery-4": "Arvid Lindblad Formula One driver paddock garage pit lane team",
+        "gallery-5": "Arvid Lindblad Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Carlos Sainz Jr",
+      "slug": "carlos-sainz-jr",
+      "team_or_era": "Atlassian Williams",
+      "number": "#55",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Carlos Sainz Jr Formula One driver portrait",
+        "gallery-1": "Carlos Sainz Jr Formula One driver on track race weekend",
+        "gallery-2": "Carlos Sainz Jr Formula One driver helmet racing suit",
+        "gallery-3": "Carlos Sainz Jr Formula One driver podium interview press conference",
+        "gallery-4": "Carlos Sainz Jr Formula One driver paddock garage pit lane team",
+        "gallery-5": "Carlos Sainz Jr Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid",
+      "aliases": [
+        "Carlos Sainz"
+      ]
+    },
+    {
+      "scope": "current",
+      "name": "Charles Leclerc",
+      "slug": "charles-leclerc",
+      "team_or_era": "Scuderia Ferrari",
+      "number": "#16",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Charles Leclerc Formula One driver portrait",
+        "gallery-1": "Charles Leclerc Formula One driver on track race weekend",
+        "gallery-2": "Charles Leclerc Formula One driver helmet racing suit",
+        "gallery-3": "Charles Leclerc Formula One driver podium interview press conference",
+        "gallery-4": "Charles Leclerc Formula One driver paddock garage pit lane team",
+        "gallery-5": "Charles Leclerc Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Esteban Ocon",
+      "slug": "esteban-ocon",
+      "team_or_era": "TGR Haas",
+      "number": "#31",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Esteban Ocon Formula One driver portrait",
+        "gallery-1": "Esteban Ocon Formula One driver on track race weekend",
+        "gallery-2": "Esteban Ocon Formula One driver helmet racing suit",
+        "gallery-3": "Esteban Ocon Formula One driver podium interview press conference",
+        "gallery-4": "Esteban Ocon Formula One driver paddock garage pit lane team",
+        "gallery-5": "Esteban Ocon Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Fernando Alonso",
+      "slug": "fernando-alonso",
+      "team_or_era": "Aston Martin",
+      "number": "#14",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Fernando Alonso Formula One driver portrait",
+        "gallery-1": "Fernando Alonso Formula One driver on track race weekend",
+        "gallery-2": "Fernando Alonso Formula One driver helmet racing suit",
+        "gallery-3": "Fernando Alonso Formula One driver podium interview press conference",
+        "gallery-4": "Fernando Alonso Formula One driver paddock garage pit lane team",
+        "gallery-5": "Fernando Alonso Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Franco Colapinto",
+      "slug": "franco-colapinto",
+      "team_or_era": "BWT Alpine",
+      "number": "#43",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Franco Colapinto Formula One driver portrait",
+        "gallery-1": "Franco Colapinto Formula One driver on track race weekend",
+        "gallery-2": "Franco Colapinto Formula One driver helmet racing suit",
+        "gallery-3": "Franco Colapinto Formula One driver podium interview press conference",
+        "gallery-4": "Franco Colapinto Formula One driver paddock garage pit lane team",
+        "gallery-5": "Franco Colapinto Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Gabriel Bortoleto",
+      "slug": "gabriel-bortoleto",
+      "team_or_era": "Audi",
+      "number": "#5",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Gabriel Bortoleto Formula One driver portrait",
+        "gallery-1": "Gabriel Bortoleto Formula One driver on track race weekend",
+        "gallery-2": "Gabriel Bortoleto Formula One driver helmet racing suit",
+        "gallery-3": "Gabriel Bortoleto Formula One driver podium interview press conference",
+        "gallery-4": "Gabriel Bortoleto Formula One driver paddock garage pit lane team",
+        "gallery-5": "Gabriel Bortoleto Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "George Russell",
+      "slug": "george-russell",
+      "team_or_era": "Mercedes",
+      "number": "#63",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "George Russell Formula One driver portrait",
+        "gallery-1": "George Russell Formula One driver on track race weekend",
+        "gallery-2": "George Russell Formula One driver helmet racing suit",
+        "gallery-3": "George Russell Formula One driver podium interview press conference",
+        "gallery-4": "George Russell Formula One driver paddock garage pit lane team",
+        "gallery-5": "George Russell Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Isack Hadjar",
+      "slug": "isack-hadjar",
+      "team_or_era": "Oracle Red Bull Racing",
+      "number": "#6",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Isack Hadjar Formula One driver portrait",
+        "gallery-1": "Isack Hadjar Formula One driver on track race weekend",
+        "gallery-2": "Isack Hadjar Formula One driver helmet racing suit",
+        "gallery-3": "Isack Hadjar Formula One driver podium interview press conference",
+        "gallery-4": "Isack Hadjar Formula One driver paddock garage pit lane team",
+        "gallery-5": "Isack Hadjar Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Kimi Antonelli",
+      "slug": "kimi-antonelli",
+      "team_or_era": "Mercedes",
+      "number": "#12",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Kimi Antonelli Formula One driver portrait",
+        "gallery-1": "Kimi Antonelli Formula One driver on track race weekend",
+        "gallery-2": "Kimi Antonelli Formula One driver helmet racing suit",
+        "gallery-3": "Kimi Antonelli Formula One driver podium interview press conference",
+        "gallery-4": "Kimi Antonelli Formula One driver paddock garage pit lane team",
+        "gallery-5": "Kimi Antonelli Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid",
+      "aliases": [
+        "Andrea Kimi Antonelli"
+      ]
+    },
+    {
+      "scope": "current",
+      "name": "Lance Stroll",
+      "slug": "lance-stroll",
+      "team_or_era": "Aston Martin",
+      "number": "#18",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Lance Stroll Formula One driver portrait",
+        "gallery-1": "Lance Stroll Formula One driver on track race weekend",
+        "gallery-2": "Lance Stroll Formula One driver helmet racing suit",
+        "gallery-3": "Lance Stroll Formula One driver podium interview press conference",
+        "gallery-4": "Lance Stroll Formula One driver paddock garage pit lane team",
+        "gallery-5": "Lance Stroll Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Lando Norris",
+      "slug": "lando-norris",
+      "team_or_era": "McLaren",
+      "number": "#1",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Lando Norris Formula One driver portrait",
+        "gallery-1": "Lando Norris Formula One driver on track race weekend",
+        "gallery-2": "Lando Norris Formula One driver helmet racing suit",
+        "gallery-3": "Lando Norris Formula One driver podium interview press conference",
+        "gallery-4": "Lando Norris Formula One driver paddock garage pit lane team",
+        "gallery-5": "Lando Norris Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Lewis Hamilton",
+      "slug": "lewis-hamilton",
+      "team_or_era": "Scuderia Ferrari",
+      "number": "#44",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Lewis Hamilton Formula One driver portrait",
+        "gallery-1": "Lewis Hamilton Formula One driver on track race weekend",
+        "gallery-2": "Lewis Hamilton Formula One driver helmet racing suit",
+        "gallery-3": "Lewis Hamilton Formula One driver podium interview press conference",
+        "gallery-4": "Lewis Hamilton Formula One driver paddock garage pit lane team",
+        "gallery-5": "Lewis Hamilton Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Liam Lawson",
+      "slug": "liam-lawson",
+      "team_or_era": "Racing Bulls / Red Bull",
+      "number": "#30",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Liam Lawson Formula One driver portrait",
+        "gallery-1": "Liam Lawson Formula One driver on track race weekend",
+        "gallery-2": "Liam Lawson Formula One driver helmet racing suit",
+        "gallery-3": "Liam Lawson Formula One driver podium interview press conference",
+        "gallery-4": "Liam Lawson Formula One driver paddock garage pit lane team",
+        "gallery-5": "Liam Lawson Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Max Verstappen",
+      "slug": "max-verstappen",
+      "team_or_era": "Oracle Red Bull Racing",
+      "number": "#3",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Max Verstappen Formula One driver portrait",
+        "gallery-1": "Max Verstappen Formula One driver on track race weekend",
+        "gallery-2": "Max Verstappen Formula One driver helmet racing suit",
+        "gallery-3": "Max Verstappen Formula One driver podium interview press conference",
+        "gallery-4": "Max Verstappen Formula One driver paddock garage pit lane team",
+        "gallery-5": "Max Verstappen Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Nico Hulkenberg",
+      "slug": "nico-hulkenberg",
+      "team_or_era": "Audi",
+      "number": "#27",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Nico Hulkenberg Formula One driver portrait",
+        "gallery-1": "Nico Hulkenberg Formula One driver on track race weekend",
+        "gallery-2": "Nico Hulkenberg Formula One driver helmet racing suit",
+        "gallery-3": "Nico Hulkenberg Formula One driver podium interview press conference",
+        "gallery-4": "Nico Hulkenberg Formula One driver paddock garage pit lane team",
+        "gallery-5": "Nico Hulkenberg Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid",
+      "aliases": [
+        "Nico Hülkenberg"
+      ]
+    },
+    {
+      "scope": "current",
+      "name": "Oliver Bearman",
+      "slug": "oliver-bearman",
+      "team_or_era": "TGR Haas",
+      "number": "#87",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Oliver Bearman Formula One driver portrait",
+        "gallery-1": "Oliver Bearman Formula One driver on track race weekend",
+        "gallery-2": "Oliver Bearman Formula One driver helmet racing suit",
+        "gallery-3": "Oliver Bearman Formula One driver podium interview press conference",
+        "gallery-4": "Oliver Bearman Formula One driver paddock garage pit lane team",
+        "gallery-5": "Oliver Bearman Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Oscar Piastri",
+      "slug": "oscar-piastri",
+      "team_or_era": "McLaren",
+      "number": "#81",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Oscar Piastri Formula One driver portrait",
+        "gallery-1": "Oscar Piastri Formula One driver on track race weekend",
+        "gallery-2": "Oscar Piastri Formula One driver helmet racing suit",
+        "gallery-3": "Oscar Piastri Formula One driver podium interview press conference",
+        "gallery-4": "Oscar Piastri Formula One driver paddock garage pit lane team",
+        "gallery-5": "Oscar Piastri Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Pierre Gasly",
+      "slug": "pierre-gasly",
+      "team_or_era": "BWT Alpine",
+      "number": "#10",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Pierre Gasly Formula One driver portrait",
+        "gallery-1": "Pierre Gasly Formula One driver on track race weekend",
+        "gallery-2": "Pierre Gasly Formula One driver helmet racing suit",
+        "gallery-3": "Pierre Gasly Formula One driver podium interview press conference",
+        "gallery-4": "Pierre Gasly Formula One driver paddock garage pit lane team",
+        "gallery-5": "Pierre Gasly Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Ryo Hirakawa",
+      "slug": "ryo-hirakawa",
+      "team_or_era": "TGR Haas",
+      "number": "#50",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Ryo Hirakawa Formula One driver portrait",
+        "gallery-1": "Ryo Hirakawa Formula One driver on track race weekend",
+        "gallery-2": "Ryo Hirakawa Formula One driver helmet racing suit",
+        "gallery-3": "Ryo Hirakawa Formula One driver podium interview press conference",
+        "gallery-4": "Ryo Hirakawa Formula One driver paddock garage pit lane team",
+        "gallery-5": "Ryo Hirakawa Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Sergio Perez",
+      "slug": "sergio-perez",
+      "team_or_era": "Cadillac Formula 1 Team",
+      "number": "#11",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Sergio Perez Formula One driver portrait",
+        "gallery-1": "Sergio Perez Formula One driver on track race weekend",
+        "gallery-2": "Sergio Perez Formula One driver helmet racing suit",
+        "gallery-3": "Sergio Perez Formula One driver podium interview press conference",
+        "gallery-4": "Sergio Perez Formula One driver paddock garage pit lane team",
+        "gallery-5": "Sergio Perez Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid",
+      "aliases": [
+        "Sergio Pérez"
+      ]
+    },
+    {
+      "scope": "current",
+      "name": "Valtteri Bottas",
+      "slug": "valtteri-bottas",
+      "team_or_era": "Cadillac Formula 1 Team",
+      "number": "#77",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Valtteri Bottas Formula One driver portrait",
+        "gallery-1": "Valtteri Bottas Formula One driver on track race weekend",
+        "gallery-2": "Valtteri Bottas Formula One driver helmet racing suit",
+        "gallery-3": "Valtteri Bottas Formula One driver podium interview press conference",
+        "gallery-4": "Valtteri Bottas Formula One driver paddock garage pit lane team",
+        "gallery-5": "Valtteri Bottas Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "current",
+      "name": "Yuki Tsunoda",
+      "slug": "yuki-tsunoda",
+      "team_or_era": "Racing Bulls / Red Bull",
+      "number": "#22",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Yuki Tsunoda Formula One driver portrait",
+        "gallery-1": "Yuki Tsunoda Formula One driver on track race weekend",
+        "gallery-2": "Yuki Tsunoda Formula One driver helmet racing suit",
+        "gallery-3": "Yuki Tsunoda Formula One driver podium interview press conference",
+        "gallery-4": "Yuki Tsunoda Formula One driver paddock garage pit lane team",
+        "gallery-5": "Yuki Tsunoda Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "current Formula One grid"
+    },
+    {
+      "scope": "legacy",
+      "name": "Alain Prost",
+      "slug": "alain-prost",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Alain Prost Formula One driver portrait",
+        "gallery-1": "Alain Prost Formula One driver on track race weekend",
+        "gallery-2": "Alain Prost Formula One driver helmet racing suit",
+        "gallery-3": "Alain Prost Formula One driver podium interview press conference",
+        "gallery-4": "Alain Prost Formula One driver paddock garage pit lane team",
+        "gallery-5": "Alain Prost Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Ayrton Senna",
+      "slug": "ayrton-senna",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Ayrton Senna Formula One driver portrait",
+        "gallery-1": "Ayrton Senna Formula One driver on track race weekend",
+        "gallery-2": "Ayrton Senna Formula One driver helmet racing suit",
+        "gallery-3": "Ayrton Senna Formula One driver podium interview press conference",
+        "gallery-4": "Ayrton Senna Formula One driver paddock garage pit lane team",
+        "gallery-5": "Ayrton Senna Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Carlos Reutemann",
+      "slug": "carlos-reutemann",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Carlos Reutemann Formula One driver portrait",
+        "gallery-1": "Carlos Reutemann Formula One driver on track race weekend",
+        "gallery-2": "Carlos Reutemann Formula One driver helmet racing suit",
+        "gallery-3": "Carlos Reutemann Formula One driver podium interview press conference",
+        "gallery-4": "Carlos Reutemann Formula One driver paddock garage pit lane team",
+        "gallery-5": "Carlos Reutemann Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Damon Hill",
+      "slug": "damon-hill",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Damon Hill Formula One driver portrait",
+        "gallery-1": "Damon Hill Formula One driver on track race weekend",
+        "gallery-2": "Damon Hill Formula One driver helmet racing suit",
+        "gallery-3": "Damon Hill Formula One driver podium interview press conference",
+        "gallery-4": "Damon Hill Formula One driver paddock garage pit lane team",
+        "gallery-5": "Damon Hill Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Emerson Fittipaldi",
+      "slug": "emerson-fittipaldi",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Emerson Fittipaldi Formula One driver portrait",
+        "gallery-1": "Emerson Fittipaldi Formula One driver on track race weekend",
+        "gallery-2": "Emerson Fittipaldi Formula One driver helmet racing suit",
+        "gallery-3": "Emerson Fittipaldi Formula One driver podium interview press conference",
+        "gallery-4": "Emerson Fittipaldi Formula One driver paddock garage pit lane team",
+        "gallery-5": "Emerson Fittipaldi Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Gilles Villeneuve",
+      "slug": "gilles-villeneuve",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Gilles Villeneuve Formula One driver portrait",
+        "gallery-1": "Gilles Villeneuve Formula One driver on track race weekend",
+        "gallery-2": "Gilles Villeneuve Formula One driver helmet racing suit",
+        "gallery-3": "Gilles Villeneuve Formula One driver podium interview press conference",
+        "gallery-4": "Gilles Villeneuve Formula One driver paddock garage pit lane team",
+        "gallery-5": "Gilles Villeneuve Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Graham Hill",
+      "slug": "graham-hill",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Graham Hill Formula One driver portrait",
+        "gallery-1": "Graham Hill Formula One driver on track race weekend",
+        "gallery-2": "Graham Hill Formula One driver helmet racing suit",
+        "gallery-3": "Graham Hill Formula One driver podium interview press conference",
+        "gallery-4": "Graham Hill Formula One driver paddock garage pit lane team",
+        "gallery-5": "Graham Hill Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Jackie Stewart",
+      "slug": "jackie-stewart",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Jackie Stewart Formula One driver portrait",
+        "gallery-1": "Jackie Stewart Formula One driver on track race weekend",
+        "gallery-2": "Jackie Stewart Formula One driver helmet racing suit",
+        "gallery-3": "Jackie Stewart Formula One driver podium interview press conference",
+        "gallery-4": "Jackie Stewart Formula One driver paddock garage pit lane team",
+        "gallery-5": "Jackie Stewart Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "James Hunt",
+      "slug": "james-hunt",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "James Hunt Formula One driver portrait",
+        "gallery-1": "James Hunt Formula One driver on track race weekend",
+        "gallery-2": "James Hunt Formula One driver helmet racing suit",
+        "gallery-3": "James Hunt Formula One driver podium interview press conference",
+        "gallery-4": "James Hunt Formula One driver paddock garage pit lane team",
+        "gallery-5": "James Hunt Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Jim Clark",
+      "slug": "jim-clark",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Jim Clark Formula One driver portrait",
+        "gallery-1": "Jim Clark Formula One driver on track race weekend",
+        "gallery-2": "Jim Clark Formula One driver helmet racing suit",
+        "gallery-3": "Jim Clark Formula One driver podium interview press conference",
+        "gallery-4": "Jim Clark Formula One driver paddock garage pit lane team",
+        "gallery-5": "Jim Clark Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Jochen Rindt",
+      "slug": "jochen-rindt",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Jochen Rindt Formula One driver portrait",
+        "gallery-1": "Jochen Rindt Formula One driver on track race weekend",
+        "gallery-2": "Jochen Rindt Formula One driver helmet racing suit",
+        "gallery-3": "Jochen Rindt Formula One driver podium interview press conference",
+        "gallery-4": "Jochen Rindt Formula One driver paddock garage pit lane team",
+        "gallery-5": "Jochen Rindt Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "John Surtees",
+      "slug": "john-surtees",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "John Surtees Formula One driver portrait",
+        "gallery-1": "John Surtees Formula One driver on track race weekend",
+        "gallery-2": "John Surtees Formula One driver helmet racing suit",
+        "gallery-3": "John Surtees Formula One driver podium interview press conference",
+        "gallery-4": "John Surtees Formula One driver paddock garage pit lane team",
+        "gallery-5": "John Surtees Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Juan Manuel Fangio",
+      "slug": "juan-manuel-fangio",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Juan Manuel Fangio Formula One driver portrait",
+        "gallery-1": "Juan Manuel Fangio Formula One driver on track race weekend",
+        "gallery-2": "Juan Manuel Fangio Formula One driver helmet racing suit",
+        "gallery-3": "Juan Manuel Fangio Formula One driver podium interview press conference",
+        "gallery-4": "Juan Manuel Fangio Formula One driver paddock garage pit lane team",
+        "gallery-5": "Juan Manuel Fangio Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver",
+      "aliases": [
+        "Juan Manuel Fangio"
+      ]
+    },
+    {
+      "scope": "legacy",
+      "name": "Jules Bianchi",
+      "slug": "jules-bianchi",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Jules Bianchi Formula One driver portrait",
+        "gallery-1": "Jules Bianchi Formula One driver on track race weekend",
+        "gallery-2": "Jules Bianchi Formula One driver helmet racing suit",
+        "gallery-3": "Jules Bianchi Formula One driver podium interview press conference",
+        "gallery-4": "Jules Bianchi Formula One driver paddock garage pit lane team",
+        "gallery-5": "Jules Bianchi Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Kimi Raikkonen",
+      "slug": "kimi-raikkonen",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Kimi Raikkonen Formula One driver portrait",
+        "gallery-1": "Kimi Raikkonen Formula One driver on track race weekend",
+        "gallery-2": "Kimi Raikkonen Formula One driver helmet racing suit",
+        "gallery-3": "Kimi Raikkonen Formula One driver podium interview press conference",
+        "gallery-4": "Kimi Raikkonen Formula One driver paddock garage pit lane team",
+        "gallery-5": "Kimi Raikkonen Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver",
+      "aliases": [
+        "Kimi Räikkönen"
+      ]
+    },
+    {
+      "scope": "legacy",
+      "name": "Mario Andretti",
+      "slug": "mario-andretti",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Mario Andretti Formula One driver portrait",
+        "gallery-1": "Mario Andretti Formula One driver on track race weekend",
+        "gallery-2": "Mario Andretti Formula One driver helmet racing suit",
+        "gallery-3": "Mario Andretti Formula One driver podium interview press conference",
+        "gallery-4": "Mario Andretti Formula One driver paddock garage pit lane team",
+        "gallery-5": "Mario Andretti Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Michael Schumacher",
+      "slug": "michael-schumacher",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Michael Schumacher Formula One driver portrait",
+        "gallery-1": "Michael Schumacher Formula One driver on track race weekend",
+        "gallery-2": "Michael Schumacher Formula One driver helmet racing suit",
+        "gallery-3": "Michael Schumacher Formula One driver podium interview press conference",
+        "gallery-4": "Michael Schumacher Formula One driver paddock garage pit lane team",
+        "gallery-5": "Michael Schumacher Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Mika Hakkinen",
+      "slug": "mika-hakkinen",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Mika Hakkinen Formula One driver portrait",
+        "gallery-1": "Mika Hakkinen Formula One driver on track race weekend",
+        "gallery-2": "Mika Hakkinen Formula One driver helmet racing suit",
+        "gallery-3": "Mika Hakkinen Formula One driver podium interview press conference",
+        "gallery-4": "Mika Hakkinen Formula One driver paddock garage pit lane team",
+        "gallery-5": "Mika Hakkinen Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver",
+      "aliases": [
+        "Mika Häkkinen"
+      ]
+    },
+    {
+      "scope": "legacy",
+      "name": "Nelson Piquet",
+      "slug": "nelson-piquet",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Nelson Piquet Formula One driver portrait",
+        "gallery-1": "Nelson Piquet Formula One driver on track race weekend",
+        "gallery-2": "Nelson Piquet Formula One driver helmet racing suit",
+        "gallery-3": "Nelson Piquet Formula One driver podium interview press conference",
+        "gallery-4": "Nelson Piquet Formula One driver paddock garage pit lane team",
+        "gallery-5": "Nelson Piquet Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Nico Rosberg",
+      "slug": "nico-rosberg",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Nico Rosberg Formula One driver portrait",
+        "gallery-1": "Nico Rosberg Formula One driver on track race weekend",
+        "gallery-2": "Nico Rosberg Formula One driver helmet racing suit",
+        "gallery-3": "Nico Rosberg Formula One driver podium interview press conference",
+        "gallery-4": "Nico Rosberg Formula One driver paddock garage pit lane team",
+        "gallery-5": "Nico Rosberg Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Nigel Mansell",
+      "slug": "nigel-mansell",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Nigel Mansell Formula One driver portrait",
+        "gallery-1": "Nigel Mansell Formula One driver on track race weekend",
+        "gallery-2": "Nigel Mansell Formula One driver helmet racing suit",
+        "gallery-3": "Nigel Mansell Formula One driver podium interview press conference",
+        "gallery-4": "Nigel Mansell Formula One driver paddock garage pit lane team",
+        "gallery-5": "Nigel Mansell Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Niki Lauda",
+      "slug": "niki-lauda",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Niki Lauda Formula One driver portrait",
+        "gallery-1": "Niki Lauda Formula One driver on track race weekend",
+        "gallery-2": "Niki Lauda Formula One driver helmet racing suit",
+        "gallery-3": "Niki Lauda Formula One driver podium interview press conference",
+        "gallery-4": "Niki Lauda Formula One driver paddock garage pit lane team",
+        "gallery-5": "Niki Lauda Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Sebastian Vettel",
+      "slug": "sebastian-vettel",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Sebastian Vettel Formula One driver portrait",
+        "gallery-1": "Sebastian Vettel Formula One driver on track race weekend",
+        "gallery-2": "Sebastian Vettel Formula One driver helmet racing suit",
+        "gallery-3": "Sebastian Vettel Formula One driver podium interview press conference",
+        "gallery-4": "Sebastian Vettel Formula One driver paddock garage pit lane team",
+        "gallery-5": "Sebastian Vettel Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    },
+    {
+      "scope": "legacy",
+      "name": "Stirling Moss",
+      "slug": "stirling-moss",
+      "team_or_era": "",
+      "number": "",
+      "slots": {
+        "profile": "Formula One driver portrait",
+        "gallery-1": "Formula One driver on track race weekend",
+        "gallery-2": "Formula One driver helmet racing suit",
+        "gallery-3": "Formula One driver podium interview press conference",
+        "gallery-4": "Formula One driver paddock garage pit lane team",
+        "gallery-5": "Formula One Grand Prix driver racing car circuit"
+      },
+      "queries": {
+        "profile": "Stirling Moss Formula One driver portrait",
+        "gallery-1": "Stirling Moss Formula One driver on track race weekend",
+        "gallery-2": "Stirling Moss Formula One driver helmet racing suit",
+        "gallery-3": "Stirling Moss Formula One driver podium interview press conference",
+        "gallery-4": "Stirling Moss Formula One driver paddock garage pit lane team",
+        "gallery-5": "Stirling Moss Formula One Grand Prix driver racing car circuit"
+      },
+      "era_hint": "historic Formula One driver"
+    }
+  ]
+}

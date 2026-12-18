@@ -1,0 +1,117 @@
+{
+  "createdAt": "2026-12-17T18:58:19.267181+00:00",
+  "collection": "driver_media",
+  "documents": [
+    {
+      "documentId": "current-alexander-albon",
+      "exists": true,
+      "dataBeforeApply": {
+        "schemaVersion": 3,
+        "imageHost": "local-static",
+        "driverSlug": "alexander-albon",
+        "updatedAt": "2026-12-13T11:28:24.517927+00:00",
+        "galleryImages": [
+          {
+            "license": "CC BY-SA 2.0",
+            "role": "gallery-1",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+            "scope": "current",
+            "attribution": "Takayuki Suzuki",
+            "order": 1,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Japanese_Grand_Prix_Alexander_Albon_(49028199573).jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Alexander Albon F1 helmet livery design",
+            "url": "/driver-images/current/alexander-albon/gallery-1.jpg",
+            "commonsTitle": "File:2019 Japanese Grand Prix Alexander Albon (49028199573).jpg",
+            "slug": "alexander-albon",
+            "driverName": "Alexander Albon",
+            "fileName": "gallery-1.jpg"
+          },
+          {
+            "license": "CC BY 3.0",
+            "role": "gallery-2",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+            "scope": "current",
+            "attribution": "Alberto-g-rovi",
+            "order": 2,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Albon-Red_Bull_RB16_(1).jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Alexander Albon Formula 1 garage pit wall team",
+            "url": "/driver-images/current/alexander-albon/gallery-2.jpg",
+            "commonsTitle": "File:Alexander Albon-Red Bull RB16 (1).jpg",
+            "slug": "alexander-albon",
+            "driverName": "Alexander Albon",
+            "fileName": "gallery-2.jpg"
+          },
+          {
+            "license": "CC BY-SA 2.0",
+            "role": "gallery-3",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+            "scope": "current",
+            "attribution": "Artes Max from Spain",
+            "order": 3,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Albon_Red_Bull_RB16.jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Alexander Albon F1 paddock press conference",
+            "url": "/driver-images/current/alexander-albon/gallery-3.jpg",
+            "commonsTitle": "File:Alexander Albon Red Bull RB16.jpg",
+            "slug": "alexander-albon",
+            "driverName": "Alexander Albon",
+            "fileName": "gallery-3.jpg"
+          },
+          {
+            "license": "CC BY 3.0",
+            "role": "gallery-4",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+            "scope": "current",
+            "attribution": "Alberto-g-rovi",
+            "order": 4,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Albon-Red_Bull_RB16_(2).jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Alexander Albon Formula 1 simulator training",
+            "url": "/driver-images/current/alexander-albon/gallery-4.jpg",
+            "commonsTitle": "File:Alexander Albon-Red Bull RB16 (2).jpg",
+            "slug": "alexander-albon",
+            "driverName": "Alexander Albon",
+            "fileName": "gallery-4.jpg"
+          },
+          {
+            "license": "CC BY 3.0",
+            "role": "gallery-5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+            "scope": "current",
+            "attribution": "Alberto-g-rovi",
+            "order": 5,
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Albon-Red_Bull_RB16_(3).jpg",
+            "mimeType": "image/jpeg",
+            "caption": "Alexander Albon F1 car number #23 studio",
+            "url": "/driver-images/current/alexander-albon/gallery-5.jpg",
+            "commonsTitle": "File:Alexander Albon-Red Bull RB16 (3).jpg",
+            "slug": "alexander-albon",
+            "driverName": "Alexander Albon",
+            "fileName": "gallery-5.jpg"
+          }
+        ],
+        "profileImage": {
+          "license": "CC BY-SA 2.0",
+          "scope": "current",
+          "attribution": "Marc Alvarado",
+          "mimeType": "image/jpeg",
+          "slug": "alexander-albon",
+          "order": 0,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Formula_One_tests_Barcelona,_Albon_(47200030682).jpg",
+          "role": "profile",
+          "caption": "Alexander Albon Atlassian Williams Formula 1 portrait",
+          "url": "/driver-images/current/alexander-albon/profile.jpg",
+          "commonsTitle": "File:2019 Formula One tests Barcelona, Albon (47200030682).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "driverName": "Alexander Albon",
+          "fileName": "profile.jpg"
+        },
+        "driverName": "Alexander Albon",
+        "scope": "current"
+      }
+    }
+  ],
+  "note": "Only driver_media documents are included. drivers, imageurl, stats and ELO were not read or modified."
+}
